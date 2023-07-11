@@ -48,38 +48,4 @@ if(isset($_POST['login']))
             require_once __DIR__ . '/view/login.php';        }
     }
 }
-//vec je netko logiran
-if(isset($_SESSION['username']))
-{
-    //ako je postavljen rt, dohvati
-    if(isset($_GET['rt'])) $route = $_GET['rt'];
-    else $route = 'quack';
-
-    //rastavi $route po znaku '/'
-    $parts = explode( '/', $route);
-
-    //prvi indeks oznacava tip kontrolera
-    $controllerName = $parts[0] . 'Controller';
-    //drugi indeks oznacava naredbu
-    if(isset($parts[1])) $action = $parts[1];
-    else $action = 'index';
-
-    //nadi i otvori potreban fajl
-    $controllerFileName = 'controller/' . $controllerName . '.php';
-    require_once $controllerFileName;
-
-    //stvori pripadni kontroler preko kojeg mozemo pristupati naredbama
-    $con = new $controllerName;
-
-    //ako kontroler nema trazenu naredbu
-    if(!method_exists($con, $action))
-        $action = 'index';
-
-    //izvrsi naredbu
-    $con->$action();
-}
-else
-{
-    require_once __DIR__ . '/view/login_index.php';
-}
 ?>
