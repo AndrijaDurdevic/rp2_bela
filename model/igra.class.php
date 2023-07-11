@@ -35,7 +35,6 @@ class Igra implements JsonSerializable{
         $vars = get_object_vars($this);
         return $vars;
     }
-
     function dodaj_igraca($ime){
         if($this->igraci.count() > 4) return false;
         $this->igraci.array_push($ime);

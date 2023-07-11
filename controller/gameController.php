@@ -18,6 +18,9 @@ class GameController
     //potez
     
     //cekaj potez
+
+    //baza se poziva kad trazimo stanje igre
+    //uvijek trazimo samo one podatke koje korisnik smije vidjeti(u bazi ih je vise)
 }
 
 
