@@ -9,11 +9,4 @@ class Karta {
     //fje:
     //dohvati sliku
     //
-}   
-
-
-
-
-
-
-?>
+}
