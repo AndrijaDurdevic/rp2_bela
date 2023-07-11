@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login Screen</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #006400;
+    }
+
+    .container {
+      margin: auto;
+      width: 300px;
+      padding: 20px;
+      background-color: #228b22;
+    }
+
+    .container h2 {
+      text-align: center;
+      color: white;
+    }
+
+    .container label {
+      display: block;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .container input[type="text"],
+    .container input[type="password"] {
+      width: 100%;
+      padding: 5px;
+      margin-bottom: 10px;
+      border-radius: 20%;
+      background-color: #006400;
+      color: white;
+    }
+
+    ::placeholder {
+      color: white;
+    }
+
+    .container button {
+      width: 100%;
+      padding: 10px;
+      background-color: #006400;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>Login</h2>
+  <label for="username">Username:</label>
+  <input type="text" id="username" placeholder="Enter your username">
+
+  <label for="password">Password:</label>
+  <input type="password" id="password" placeholder="Enter your password">
+
+  <button onclick="login()">Log In</button>
+</div>
+
+<script>
+  function login() {
+    var username = document.getElementById("username").value;
+    var password = document.getElementById("password").value;
+
+    // Add your login validation logic here
+    if (username === "admin" && password === "password") {
+      alert("Login successful!");
+      window.location.href = "bela.html";
+    } else {
+      alert("Invalid username or password. Please try again.");
+    }
+  }
+</script>
+</body>
+</html>
