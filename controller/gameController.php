@@ -8,6 +8,9 @@ require_once __DIR__ . '/../model/igra.class.php';
 class GameController
 {
     //po jedna metoda za sve bitnije faze(trenutke igre)
+    function index(){
+        //require_once __DIR__ . '/view/lobby.html';
+    }
 
     //djeljenje
     

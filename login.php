@@ -38,22 +38,23 @@ if(isset($_POST['login']))
             {
                 $title = 'Welcome';
                 $error = "Check the email to finish your registration.";
-                require_once __DIR__ . '/view/login.php';
+                require_once __DIR__ . '/view/login_index.php';
             }
         }
         else
         {
             $title = 'Welcome';
             $error = "Given password does not match the username.";
-            require_once __DIR__ . '/view/login.php';        }
+            require_once __DIR__ . '/view/login_index.php';        }
     }
 }
+
 //vec je netko logiran
 if(isset($_SESSION['username']))
 {
     //ako je postavljen rt, dohvati
     if(isset($_GET['rt'])) $route = $_GET['rt'];
-    else $route = 'quack';
+    else $route = 'game';
 
     //rastavi $route po znaku '/'
     $parts = explode( '/', $route);
@@ -80,6 +81,7 @@ if(isset($_SESSION['username']))
 }
 else
 {
-    require_once __DIR__ . '/view/login_index.php';
+    $_SESSION['username'] = 'jaki';
+    require_once __DIR__ . '/view/login.html';
+    //posalji ga da se logira
 }
-?>
