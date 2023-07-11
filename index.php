@@ -1,11 +1,85 @@
 <?php
-//preusmjerujemo prema route, sad keljim tu svoj sa quacka, tam je napravljen login prema marijinom
-//prepisi login moj/quacka // marijin za login da skuzis kak funkcionira
-//prvo moj uzmi jer je na njemu napravljena samo provjera jel user vec postoji i prikladno preusmjeravanje
-//na tom preusmjeravanju za login sam ja skuzio kak organizirat vieowe pa brijem da je dobro a zapravo moze ostat isto
-//mozes onda marijin(2.dz) da se omoguci dodavanje novih korisnika(tam je napravljeno prek maila sve kak treba)
-//(taj dio s marijinog moze i kasnije bez beda)
-//stavio sam tvoju bazu u app/database/db.class.php jer je prazna da bude preglednije
-//mozes rucno kreirat bazu na https://rp2.studenti.math.hr/phpmyadmin/index.php?route=/database/structure&server=1&db=milinkovic
-//u mojoj bazi je idalje ta baza korisnika pa mozes sve na prste sredit da funkcionira
+
+require_once __DIR__ . '/app/database/db.class.php';
+
+session_start();
+function check($username, $password)
+{
+    $ls = new belaService();
+    $userList = $ls->getAllUsers();
+
+    foreach ($userList as $user) {
+        if (($user->username === $username) && password_verify($password, $user->password_hash)) {
+            header("Location: view/bela.html");
+            return true;
+        }
+    }
+    return false;
+}
+
+function registered($username)
+{
+    $ls = new belaService();
+    return true;
+}
+
+
+if(isset($_POST['login']))
+{
+    if(isset($_POST['username']) && isset($_POST['password']))
+    {
+        if(check($_POST['username'], $_POST['password']))
+        {
+            if(registered($_POST['username']))
+            {
+                $_SESSION['username'] = $_POST['username'];
+            }
+            else
+            {
+                $title = 'Welcome';
+                $error = "Check the email to finish your registration.";
+                require_once __DIR__ . '/view/login_index.php';
+            }
+        }
+        else
+        {
+            $title = 'Welcome';
+            $error = "Given password does not match the username.";
+            require_once __DIR__ . '/view/login_index.php';        }
+    }
+}
+//vec je netko logiran
+if(isset($_SESSION['username']))
+{
+    //ako je postavljen rt, dohvati
+    if(isset($_GET['rt'])) $route = $_GET['rt'];
+    else $route = 'quack';
+
+    //rastavi $route po znaku '/'
+    $parts = explode( '/', $route);
+
+    //prvi indeks oznacava tip kontrolera
+    $controllerName = $parts[0] . 'Controller';
+    //drugi indeks oznacava naredbu
+    if(isset($parts[1])) $action = $parts[1];
+    else $action = 'index';
+
+    //nadi i otvori potreban fajl
+    $controllerFileName = 'controller/' . $controllerName . '.php';
+    require_once $controllerFileName;
+
+    //stvori pripadni kontroler preko kojeg mozemo pristupati naredbama
+    $con = new $controllerName;
+
+    //ako kontroler nema trazenu naredbu
+    if(!method_exists($con, $action))
+        $action = 'index';
+
+    //izvrsi naredbu
+    $con->$action();
+}
+else
+{
+    require_once __DIR__ . '/view/login_index.php';
+}
 ?>
