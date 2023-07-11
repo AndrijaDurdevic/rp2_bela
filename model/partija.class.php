@@ -1,13 +1,13 @@
 <?php
 
-class Partija {
+class Partija implements JsonSerializable{
 
     protected $partija_pobjeda; // 501, 701, 1001
     protected $rezultat; // rezultat[0], rezultat[1]
     protected $spil; //tip Spil
     //da je bas dobra simulacija bi imali dva spila kao talon za svaki(sluzilo bi samo za simulirat odrzavanja poretka karata)
     protected $spil_odigrane; //ovo ce bit za bolju implementciju spila karata
-    protected $igraci; //Igrac[4]
+    protected $igraci; //string ime[4]
 
     //fje:
     //odigraj_dijeljenje(); //instancira dijeljenje koje uzima spil i vraca izmjenjen
@@ -25,6 +25,11 @@ class Partija {
 
     function __set($prop, $val) {
         if(property_exists($this, $prop)) $this->$prop = $val;
+    }
+    public function jsonSerialize() {
+
+        $vars = get_object_vars($this);
+        return $vars;
     }
 
 }
