@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/app/database/db.class.php';
+require_once __DIR__ . '/model/belaService.class.php';
 
 session_start();
 function check($username, $password)
@@ -9,8 +10,7 @@ function check($username, $password)
     $userList = $ls->getUserByUsername($username);
 
     foreach ($userList as $user) {
-        if (($user['username'] === $username) && password_verify($password, $user['password_hash'])) {
-            header("Location: view/bela.html");
+        if (($user->username === $username) && password_verify($password, $user->password_hash)) {
             return true;
         }
     }
