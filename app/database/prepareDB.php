@@ -77,4 +77,19 @@ catch( PDOException $e ) { exit( "PDO error [insert users]: " . $e->getMessage()
 echo "Ubacio u tablicu users.<br />";
 
 
-?> 
+
+
+// // Ubaci neke followere unutra (ovo nije baš pametno ovako raditi, preko hardcodiranih id-eva usera)
+// try
+// {
+// 	$st = $db->prepare( 'INSERT INTO dz2_follows(id_user, id_followed_user) VALUES (:id1, :id2)' );
+
+// 	$st->execute( array( 'id1' => '1', 'id2' => '2' ) ); // elon -> KingJames
+// 	$st->execute( array( 'id1' => '2', 'id2' => '1' ) ); // KingJames -> elon
+// 	$st->execute( array( 'id1' => '3', 'id2' => '1' ) ); // StephenCurry30 -> elon
+//  	$st->execute( array( 'id1' => '1', 'id2' => '4' ) ); // elon -> billgates
+// 	$st->execute( array( 'id1' => '4', 'id2' => '1' ) ); // billgates -> elon
+// }
+// catch( PDOException $e ) { exit( "PDO error [dz2_follows]: " . $e->getMessage() ); }
+
+// echo "Ubacio u tablicu dz2_follows.<br />";
