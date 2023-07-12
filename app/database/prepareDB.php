@@ -10,16 +10,16 @@ $has_tables = false;
 try
 {
 	$st = $db->prepare( 
-		"SHOW TABLES LIKE: users"
+		"SHOW TABLES LIKE :tblname"
 	);
 
 	$st->execute( array( 'tblname' => 'users' ) );
 	if( $st->rowCount() > 0 )
 		$has_tables = true;
 
-	// $st->execute( array( 'tblname' => 'games' ) );
-	// if( $st->rowCount() > 0 )
-	// 	$has_tables = true;
+	$st->execute( array( 'tblname' => 'games' ) );
+	if( $st->rowCount() > 0 )
+		$has_tables = true;
 }
 catch( PDOException $e ) { exit( "PDO error [show tables]: " . $e->getMessage() ); }
 
@@ -48,19 +48,35 @@ catch( PDOException $e ) { exit( "PDO error [create users]: " . $e->getMessage()
 
 echo "Napravio tablicu users.<br />";
 
-// try
-// {
-// 	$st = $db->prepare( 
-// 		'CREATE TABLE IF NOT EXISTS games (' .
-// 		'id_user int NOT NULL,' .
-// 		'id_followed_user int NOT NULL)'
-// 	);
+try
+{
+	//skoro sve su ajaxirane strukture
+	//koj je zapravo red velicine tih struktura? moze se izracunat
+	$st = $db->prepare( 
+		'CREATE TABLE IF NOT EXISTS games (' .
+		'id int PRIMARY KEY,' .
+		'na_potezu int NOT NULL,' .
+		'mjesa int NOT NULL,' .
+		'imena_igraca varchar(1000) NOT NULL,' .
+		'rezultat varchar(500) NOT NULL,' .
+		'zvanja varchar(500) NOT NULL,' .
+		'karte_na_stolu varchar(500) NOT NULL,' .
+		'karte_0 varchar(5000) NOT NULL,' .
+		'karte_1 varchar(500) NOT NULL,' .
+		'karte_2 varchar(500) NOT NULL,' .
+		'karte_3 varchar(500) NOT NULL)'
+	);
+	//vidi kak se koristi i jel ima smisla izvadit na_potezu
+	//javno stanje ima atribute:
+		//string[4] imena
+		//int mjesa
+		//int[2] zvanja
 
-// 	$st->execute();
-// }
-// catch( PDOException $e ) { exit( "PDO error [create dz2_follows]: " . $e->getMessage() ); }
+	$st->execute();
+}
+catch( PDOException $e ) { exit( "PDO error [create games]: " . $e->getMessage() ); }
 
-// echo "Napravio tablicu dz2_follows.<br />";
+echo "Napravio tablicu games.<br />";
 
 // Ubaci neke korisnike unutra
 try

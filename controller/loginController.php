@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../model/imdbservice.class.php';
+require_once __DIR__ . '/../model/belaService.class.php';
 
 //ovo bi mozda trebalo nakrcat umjesto login.php
 class LoginController
