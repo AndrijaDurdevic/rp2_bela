@@ -6,10 +6,10 @@ session_start();
 function check($username, $password)
 {
     $ls = new belaService();
-    $userList = $ls->getAllUsers();
+    $userList = $ls->getUserByUsername($username);
 
     foreach ($userList as $user) {
-        if (($user->username === $username) && password_verify($password, $user->password_hash)) {
+        if (($user['username'] === $username) && password_verify($password, $user['password_hash'])) {
             header("Location: view/bela.html");
             return true;
         }
@@ -85,3 +85,8 @@ else
     require_once __DIR__ . '/view/login.html';
     //posalji ga da se logira
 }
+
+// session_unset();
+// session_destroy();
+
+?>
