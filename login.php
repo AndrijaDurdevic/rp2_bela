@@ -1,18 +1,16 @@
 <?php
 
 require_once __DIR__ . '/app/database/db.class.php';
+require_once __DIR__ . '/model/belaService.class.php';
 
 session_start();
 function check($username, $password)
 {
     $ls = new belaService();
-    $userList = $ls->getUserByUsername($username);
-
-    foreach ($userList as $user) {
-        if (($user['username'] === $username) && password_verify($password, $user['password_hash'])) {
-            header("Location: view/bela.html");
-            return true;
-        }
+    $user = $ls->getUserByUsername($username);
+    if(!$user) return false;
+    if (($user['username'] === $username) && password_verify($password, $user['password_hash'])) {
+        return true;
     }
     return false;
 }
@@ -38,14 +36,14 @@ if(isset($_POST['login']))
             {
                 $title = 'Welcome';
                 $error = "Check the email to finish your registration.";
-                require_once __DIR__ . '/view/login_index.php';
+                require_once __DIR__ . '/view/login.html';
             }
         }
         else
         {
             $title = 'Welcome';
             $error = "Given password does not match the username.";
-            require_once __DIR__ . '/view/login_index.php';        }
+            require_once __DIR__ . '/view/login.html';        }
     }
 }
 
@@ -89,4 +87,3 @@ else
 // session_unset();
 // session_destroy();
 
-?>

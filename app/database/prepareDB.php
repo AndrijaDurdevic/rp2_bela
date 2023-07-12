@@ -91,6 +91,3 @@ echo "Ubacio u tablicu users.<br />";
 // catch( PDOException $e ) { exit( "PDO error [dz2_follows]: " . $e->getMessage() ); }
 
 // echo "Ubacio u tablicu dz2_follows.<br />";
-
-
-?> 
