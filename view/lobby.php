@@ -1,0 +1,20 @@
+<?php require_once __DIR__ . '/_header_user.php'; ?>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="view/bela.css">
+</head>
+<body>
+<div class="container">
+    <div class="inner-container1" id="team1">
+        <h1>tim 1</h1>
+    </div>
+    <div class="inner-container2" id="team2">
+        <h1>tim 2</h1>
+    </div>
+</div>
+<script src="lobby.js"></script>
+</body>
+</html>
