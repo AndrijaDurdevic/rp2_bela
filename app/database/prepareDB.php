@@ -33,7 +33,7 @@ if( $has_tables )
 try
 {
 	$st = $db->prepare( 
-		'CREATE TABLE IF NOT EXISTS dz2_users (' .
+		'CREATE TABLE IF NOT EXISTS users (' .
 		'id int NOT NULL PRIMARY KEY AUTO_INCREMENT,' .
 		'username varchar(50) NOT NULL,' .
 		'password_hash varchar(255) NOT NULL,'.
@@ -44,7 +44,7 @@ try
 
 	$st->execute();
 }
-catch( PDOException $e ) { exit( "PDO error [create dz2_users]: " . $e->getMessage() ); }
+catch( PDOException $e ) { exit( "PDO error [create users]: " . $e->getMessage() ); }
 
 echo "Napravio tablicu users.<br />";
 
@@ -65,16 +65,16 @@ echo "Napravio tablicu users.<br />";
 // Ubaci neke korisnike unutra
 try
 {
-	$st = $db->prepare( 'INSERT INTO dz2_users(username, password_hash, email, registration_sequence, has_registered) VALUES (:username, :password, \'a@b.com\', \'abc\', \'1\')' );
+	$st = $db->prepare( 'INSERT INTO users(username, password_hash, email, registration_sequence, has_registered) VALUES (:username, :password, \'a@b.com\', \'abc\', \'1\')' );
 
 	$st->execute( array( 'username' => 'branac', 'password' => password_hash( 'tesla', PASSWORD_DEFAULT ) ) );
 	$st->execute( array( 'username' => 'marko', 'password' => password_hash( 'lebron', PASSWORD_DEFAULT ) ) );
 	$st->execute( array( 'username' => 'jaki', 'password' => password_hash( 'saozjaitko', PASSWORD_DEFAULT ) ) );
 	$st->execute( array( 'username' => 'dras', 'password' => password_hash( 'gras', PASSWORD_DEFAULT ) ) );
 }
-catch( PDOException $e ) { exit( "PDO error [insert dz2_users]: " . $e->getMessage() ); }
+catch( PDOException $e ) { exit( "PDO error [insert users]: " . $e->getMessage() ); }
 
-echo "Ubacio u tablicu dz2_users.<br />";
+echo "Ubacio u tablicu users.<br />";
 
 
 // // Ubaci neke followere unutra (ovo nije baš pametno ovako raditi, preko hardcodiranih id-eva usera)
