@@ -7,12 +7,10 @@ session_start();
 function check($username, $password)
 {
     $ls = new belaService();
-    $userList = $ls->getUserByUsername($username);
-
-    foreach ($userList as $user) {
-        if (($user->username === $username) && password_verify($password, $user->password_hash)) {
-            return true;
-        }
+    $user = $ls->getUserByUsername($username);
+    if(!$user) return false;
+    if (($user['username'] === $username) && password_verify($password, $user['password_hash'])) {
+        return true;
     }
     return false;
 }
@@ -89,4 +87,3 @@ else
 // session_unset();
 // session_destroy();
 
-?>

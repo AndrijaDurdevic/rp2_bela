@@ -10,6 +10,21 @@ class Igra implements JsonSerializable{
     protected $igraci; //string ime[4]
     protected $id;
 
+    /*
+    struktura koju zelim imat u bazi:
+        int id;
+        int na_potezu;
+        int mjesa;
+        int zvanja;
+        int[2] rezultat;
+        //Spil spil_karata; //njih 32 //ak hocemo
+        Karte na_stolu; //kak ih bacamo pune spil_karata ponovo(nije tak bitno)
+        string[4] imena_igraca
+
+        //jedino ovo je tajna pa cemo drzat zasebno
+        Karte[4] karte_igraca; //! moraju bit zasebne
+    */
+
     //fje:
     //odigraj_partiju();
     //load($id); bazu podataka
