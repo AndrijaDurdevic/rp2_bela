@@ -38,14 +38,14 @@ if(isset($_POST['login']))
             {
                 $title = 'Welcome';
                 $error = "Check the email to finish your registration.";
-                require_once __DIR__ . '/view/login_index.php';
+                require_once __DIR__ . '/view/login.html';
             }
         }
         else
         {
             $title = 'Welcome';
             $error = "Given password does not match the username.";
-            require_once __DIR__ . '/view/login_index.php';        }
+            require_once __DIR__ . '/view/login.html';        }
     }
 }
 
