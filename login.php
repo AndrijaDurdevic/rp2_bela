@@ -88,3 +88,4 @@ else
 // session_unset();
 // session_destroy();
 
+// $nova_igra = new Igra();

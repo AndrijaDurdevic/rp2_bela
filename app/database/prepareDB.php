@@ -52,13 +52,18 @@ try
 {
 	//skoro sve su ajaxirane strukture
 	//koj je zapravo red velicine tih struktura? moze se izracunat
+	//treba pamtiti tri vrste bodova: u igri, u partiji, u djeljenju(zadnje se posebno drzi jer se moze past)
+	//maksimalno se jedna partija odvija u nekom trenu u nekoj igri pa drzat na jednom mjestu
 	$st = $db->prepare( 
 		'CREATE TABLE IF NOT EXISTS games (' .
 		'id int PRIMARY KEY,' .
 		'na_potezu int NOT NULL,' .
 		'mjesa int NOT NULL,' .
+		'auzmes int NOT NULL,' .
 		'imena_igraca varchar(1000) NOT NULL,' .
-		'rezultat varchar(500) NOT NULL,' .
+		'rezultat_igre varchar(500) NOT NULL,' .
+		'rezultat_partije varchar(500) NOT NULL,' .
+		'rezultat_djeljenja varchar(500) NOT NULL,' .
 		'zvanja varchar(500) NOT NULL,' .
 		'karte_na_stolu varchar(500) NOT NULL,' .
 		'karte_0 varchar(5000) NOT NULL,' .
