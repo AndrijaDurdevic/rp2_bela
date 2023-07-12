@@ -10,7 +10,7 @@ $has_tables = false;
 try
 {
 	$st = $db->prepare( 
-		'SHOW TABLES LIKE :tblname'
+		"SHOW TABLES LIKE: users"
 	);
 
 	$st->execute( array( 'tblname' => 'users' ) );

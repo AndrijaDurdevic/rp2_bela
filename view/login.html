@@ -64,15 +64,33 @@
 
 <script>
   function login() {
+
+    var xhr = new XMLHttpRequest();
+
     var username = document.getElementById("username").value;
     var password = document.getElementById("password").value;
 
-    // Add your login validation logic here
-    if (username === "admin" && password === "password") {
-      alert("Login successful!");
-      window.location.href = "bela.html";
-    } else {
-      alert("Invalid username or password. Please try again.");
+    var url = '../index.php?username=' + username + '&password=' + password + '&function=' + check;
+
+
+    xhr.open('GET', url, true);
+
+    xhr.send();
+
+    // Register a callback function to handle the AJAX response
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === XMLHttpRequest.DONE) {
+        if (xhr.status === 200) {
+          // Retrieve the result from the PHP function
+          var result = xhr.responseText;
+          if (result === true) {
+            alert("Login successful!");
+            window.location.href = "bela.html";
+          }
+        }
+      } else {
+        console.error('AJAX request failed with status ' + xhr.status);
+      }
     }
   }
 </script>

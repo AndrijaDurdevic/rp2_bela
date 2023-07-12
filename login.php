@@ -81,7 +81,7 @@ if(isset($_SESSION['username']))
 }
 else
 {
-    $_SESSION['username'] = 'jaki';
+    //$_SESSION['username'] = 'jaki';
     require_once __DIR__ . '/view/login.html';
     //posalji ga da se logira
 }
