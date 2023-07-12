@@ -85,3 +85,8 @@ else
     require_once __DIR__ . '/view/login.html';
     //posalji ga da se logira
 }
+
+// session_unset();
+// session_destroy();
+
+?>
