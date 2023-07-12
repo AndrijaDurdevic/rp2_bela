@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/spil.class.php';
 
 class Igra implements JsonSerializable{
 
@@ -40,6 +41,34 @@ class Igra implements JsonSerializable{
         $this->dupla = false;
         $this->igraci = [];
         $this->id = 0;
+
+    //novi red tablice:
+        //trebamo proslijedit
+        $j_id = $this->id;  //id(int)
+        $j_na_potezu = 1; //na_potezu(int)
+        $j_mjesa = 0; //mjesa(int)
+        $j_imena_igraca = json_encode($this->igraci);  //imena(array string)
+        $j_rezultat = json_encode($this->rezultat);    //rezultat(array int)
+        $zvanja = [];   //zvanja(array int)
+        $j_zvanja = json_encode($zvanja);   //zvanja(array int)
+        $karte_na_stolu = [];   //karte_na_stolu(array Karte)
+        $j_karte_na_stolu = json_encode($karte_na_stolu);
+        $karte_0 = [];   //karte_0(array Karte)
+        $j_karte_0 = json_encode($karte_0);
+        $karte_1 = [];   //karte_1(array Karte)
+        $j_karte_1 = json_encode($karte_1);
+        $karte_2 = [];   //karte_2(array Karte)
+        $j_karte_2 = json_encode($karte_2);
+        $karte_3 = [];   //karte_3(array Karte)
+        $j_karte_3 = json_encode($karte_3);
+		try
+		{
+			$db = DB::getConnection();
+			$st = $db->prepare( 'INSERT INTO games (id, na_potezu, mjesa, imena_igraca, rezultat, zvanja, karte_na_stolu, karte_0, karte_1, karte_2, karte_3) VALUES (:id, :na_potezu, :mjesa, :imena_igraca, :rezultat, :zvanja, :karte_na_stolu, :karte_0, :karte_1, :karte_2, :karte_3)' );
+
+			$st->execute( array('id' => $j_id, 'na_potezu' => $j_na_potezu, 'mjesa' => $j_mjesa, 'imena_igraca' => $j_imena_igraca, 'rezultat' => $j_rezultat, 'zvanja' => $j_zvanja, 'karte_na_stolu' => $j_karte_na_stolu, 'karte_0' => $j_karte_0, 'karte_1' => $j_karte_1, 'karte_2' => $j_karte_2, 'karte_3' => $j_karte_3) );
+		}
+		catch( PDOException $e ) { exit( "PDO error [games]: " . $e->getMessage() ); }
     }
 
     function __set($prop, $val){
@@ -51,8 +80,8 @@ class Igra implements JsonSerializable{
         return $vars;
     }
     function dodaj_igraca($ime){
-        if($this->igraci.count() > 4) return false;
-        $this->igraci.array_push($ime);
+        if(count($this->igraci) > 4) return false;
+        array_push($this->igraci, $ime);
         return true;
     }
 
@@ -73,7 +102,13 @@ class Igra implements JsonSerializable{
     }
 
     function load(){
-        
+        //u konstruktoru se stvara redak u tablici
+        //tu treba dohvatit (vjvr podjelit ovo na vise fja)
+    }
+
+    function save(){
+        //azurirat
+        //vjvr isto podjelit u vise(nisam siguran sad)
     }
 }
 
