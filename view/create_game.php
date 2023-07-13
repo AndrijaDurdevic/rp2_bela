@@ -4,7 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="../styles/all.css">
+    <link rel="stylesheet" href="/styles/all.css">
 </head>
 <body>
 <div class="container">
