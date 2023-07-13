@@ -87,6 +87,9 @@ try
 }
 catch( PDOException $e ) { exit( "PDO error [create games]: " . $e->getMessage() ); }
 
+echo "Napravio tablicu games.<br />";
+
+
 try
 {
 	$st = $db->prepare( 
@@ -98,14 +101,10 @@ try
 
 	$st->execute();
 }
-catch( PDOException $e ) { exit( "PDO error [create users]: " . $e->getMessage() ); }
+catch( PDOException $e ) { exit( "PDO error [create lobby]: " . $e->getMessage() ); }
 
 echo "Napravio tablicu lobby.<br />";
 
-
-
-
-echo "Napravio tablicu games.<br />";
 
 // Ubaci neke korisnike unutra
 try
