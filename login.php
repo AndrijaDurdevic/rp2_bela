@@ -90,6 +90,7 @@ else if (isset($_GET['rt']) && $_GET['rt']=='login/signup') {
     // Pozovi odgovarajuću akciju
     $con->signup();
 }
+
 else
 {
     unset($error);
@@ -102,4 +103,4 @@ else
 // }
 
 
-// $nova_igra = new Igra();
+ $nova_igra = new Igra();

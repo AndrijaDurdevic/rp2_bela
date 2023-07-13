@@ -86,9 +86,17 @@ class Igra implements JsonSerializable{
             if( $row === false )
                 exit("trebali bi imat ovu igru vec alociranu");
 
-            
+            $this->igraci = [];
+            $this->rezultat = [];
             $this->igraci = json_decode($row['imena_igraca']);  //imena(array string)
             $this->rezultat = json_decode($row['rezultat_igre']);    //rezultat(array int)
+
+
+            //OVAJ KOD CE BIT BITAN ZA UBACIVANJE PODATAKA U KLASU
+            // $data = json_decode($json, true);
+
+            // $class = new Whatever();
+            // foreach ($data as $key => $value) $class->{$key} = $value;
 
             //TODO ZAVRSI OVAJ KONSTRUKTOR
 

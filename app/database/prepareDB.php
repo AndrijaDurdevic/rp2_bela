@@ -20,6 +20,10 @@ try
 	$st->execute( array( 'tblname' => 'games' ) );
 	if( $st->rowCount() > 0 )
 		$has_tables = true;
+
+	$st->execute( array( 'tblname' => 'lobby' ) );
+	if( $st->rowCount() > 0 )
+		$has_tables = true;
 }
 catch( PDOException $e ) { exit( "PDO error [show tables]: " . $e->getMessage() ); }
 
@@ -54,6 +58,7 @@ try
 	//koj je zapravo red velicine tih struktura? moze se izracunat
 	//treba pamtiti tri vrste bodova: u igri, u partiji, u djeljenju(zadnje se posebno drzi jer se moze past)
 	//maksimalno se jedna partija odvija u nekom trenu u nekoj igri pa drzat na jednom mjestu
+	//NEDOSTAJU: do kolko pobjeda se igra, do kolko se partija igra(sve iz postavki!!)
 	$st = $db->prepare( 
 		'CREATE TABLE IF NOT EXISTS games (' .
 		'id int PRIMARY KEY,' .
@@ -81,6 +86,24 @@ try
 	$st->execute();
 }
 catch( PDOException $e ) { exit( "PDO error [create games]: " . $e->getMessage() ); }
+
+try
+{
+	$st = $db->prepare( 
+		'CREATE TABLE IF NOT EXISTS lobby (' .
+		'id int NOT NULL PRIMARY KEY AUTO_INCREMENT,' .
+		'broj_igraca int NOT NULL,' .
+		'igraci varchar(1000) NOT NULL)'.
+	);
+
+	$st->execute();
+}
+catch( PDOException $e ) { exit( "PDO error [create users]: " . $e->getMessage() ); }
+
+echo "Napravio tablicu lobby.<br />";
+
+
+
 
 echo "Napravio tablicu games.<br />";
 

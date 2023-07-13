@@ -18,4 +18,7 @@ class lobbyController
             require_once __DIR__ . '/../view/lobby.php';
         }
     }
+    function createGame(){
+        require_once __DIR__ . '/../view/create_game.php';
+    }
 }
