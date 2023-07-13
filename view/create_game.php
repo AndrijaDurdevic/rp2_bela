@@ -4,7 +4,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="view/bela.css">
 </head>
 <body>
 <div class="container">

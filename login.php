@@ -53,7 +53,7 @@ if(isset($_SESSION['username']))
 {
     //ako je postavljen rt, dohvati
     if(isset($_GET['rt'])) $route = $_GET['rt'];
-    else $route = 'lobby';
+    else $route = 'login';
 
     //rastavi $route po znaku '/'
     $parts = explode( '/', $route);
@@ -78,7 +78,6 @@ if(isset($_SESSION['username']))
     //izvrsi naredbu
     $con->$action();
 }
-
 else if (isset($_GET['rt']) && $_GET['rt']=='login/signup') {
 
     // Includeaj tu datoteku
@@ -98,9 +97,9 @@ else
     //posalji ga da se logira
 }
 
-// if (isset($_POST['napraviNovu'])){
-//     require_once __DIR__ . '/view/create_game.php';
-// }
+if (isset($_POST['napraviNovu'])){
+    require_once __DIR__ . '/view/create_game.php';
+}
 
 
  $nova_igra = new Igra();
