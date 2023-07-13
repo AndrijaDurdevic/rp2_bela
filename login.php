@@ -96,9 +96,5 @@ else
     //posalji ga da se logira
 }
 
-if (isset($_POST['napraviNovu'])){
-    require_once __DIR__ . '/view/create_game.php';
-}
-
 
 // $nova_igra = new Igra();
