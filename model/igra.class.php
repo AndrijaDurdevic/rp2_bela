@@ -11,20 +11,6 @@ class Igra implements JsonSerializable{
     protected $igraci; //string ime[4]
     protected $id;
 
-    /*
-    struktura koju zelim imat u bazi:
-        int id;
-        int na_potezu;
-        int mjesa;
-        int zvanja;
-        int[2] rezultat;
-        //Spil spil_karata; //njih 32 //ak hocemo
-        Karte na_stolu; //kak ih bacamo pune spil_karata ponovo(nije tak bitno)
-        string[4] imena_igraca
-
-        //jedino ovo je tajna pa cemo drzat zasebno
-        Karte[4] karte_igraca; //! moraju bit zasebne
-    */
 
     //fje:
     //odigraj_partiju();
@@ -51,6 +37,7 @@ class Igra implements JsonSerializable{
             //trebamo proslijedit
             $j_id = $this->id;  //id(int)
             $j_na_potezu = 1; //na_potezu(int)
+            $j_game_type = 1; //1 - public, 0 - private
             $j_mjesa = 0; //mjesa(int)
             $j_auzmes = 0; //auzmes(int)
             $j_imena_igraca = json_encode($this->igraci);  //imena(array string)
@@ -74,9 +61,9 @@ class Igra implements JsonSerializable{
             try
             {
                 $db = DB::getConnection();
-                $st = $db->prepare( 'INSERT INTO games (id, na_potezu, mjesa, auzmes, imena_igraca, rezultat_igre, rezultat_partije, rezultat_djeljenja, zvanja, karte_na_stolu, karte_0, karte_1, karte_2, karte_3) VALUES (:id, :na_potezu, :mjesa, :auzmes, :imena_igraca, :rezultat_igre, :rezultat_partije, :rezultat_djeljenja, :zvanja, :karte_na_stolu, :karte_0, :karte_1, :karte_2, :karte_3)' );
+                $st = $db->prepare( 'INSERT INTO games (id, game_type, na_potezu, mjesa, auzmes, imena_igraca, rezultat_igre, rezultat_partije, rezultat_djeljenja, zvanja, karte_na_stolu, karte_0, karte_1, karte_2, karte_3) VALUES (:id, :game_type, :na_potezu, :mjesa, :auzmes, :imena_igraca, :rezultat_igre, :rezultat_partije, :rezultat_djeljenja, :zvanja, :karte_na_stolu, :karte_0, :karte_1, :karte_2, :karte_3)' );
 
-                $st->execute( array('id' => $j_id, 'na_potezu' => $j_na_potezu, 'mjesa' => $j_mjesa, 'auzmes' => $j_auzmes, 'imena_igraca' => $j_imena_igraca, 'rezultat_igre' => $j_rezultat_igre, 'rezultat_partije' => $j_rezultat_partije, 'rezultat_djeljenja' => $j_rezultat_djeljenja, 'zvanja' => $j_zvanja, 'karte_na_stolu' => $j_karte_na_stolu, 'karte_0' => $j_karte_0, 'karte_1' => $j_karte_1, 'karte_2' => $j_karte_2, 'karte_3' => $j_karte_3) );
+                $st->execute( array('id' => $j_id, 'game_type'=>$j_game_type, 'na_potezu' => $j_na_potezu, 'mjesa' => $j_mjesa, 'auzmes' => $j_auzmes, 'imena_igraca' => $j_imena_igraca, 'rezultat_igre' => $j_rezultat_igre, 'rezultat_partije' => $j_rezultat_partije, 'rezultat_djeljenja' => $j_rezultat_djeljenja, 'zvanja' => $j_zvanja, 'karte_na_stolu' => $j_karte_na_stolu, 'karte_0' => $j_karte_0, 'karte_1' => $j_karte_1, 'karte_2' => $j_karte_2, 'karte_3' => $j_karte_3) );
             }
             catch( PDOException $e ) { exit( "PDO error [games]: " . $e->getMessage() ); }
         }

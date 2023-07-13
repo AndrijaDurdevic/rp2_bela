@@ -57,6 +57,7 @@ try
 	$st = $db->prepare( 
 		'CREATE TABLE IF NOT EXISTS games (' .
 		'id int PRIMARY KEY,' .
+		'game_type int,' .
 		'na_potezu int NOT NULL,' .
 		'mjesa int NOT NULL,' .
 		'auzmes int NOT NULL,' .
