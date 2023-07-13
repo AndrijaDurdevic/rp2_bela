@@ -85,5 +85,28 @@ else
     //posalji ga da se logira
 }
 
-
-$nova_igra = new Igra();
+if(isset($_POST['login']))
+{
+    if(isset($_POST['username']) && isset($_POST['password']))
+    {
+        if(check($_POST['username'], $_POST['password']))
+        {
+            if(registered($_POST['username']))
+            {
+                $_SESSION['username'] = $_POST['username'];
+            }
+            else
+            {
+                $title = 'Welcome';
+                $error = "Check the email to finish your registration.";
+                require_once __DIR__ . '/view/login_index.php';
+            }
+        }
+        else
+        {
+            $title = 'Welcome';
+            $error = "Given password does not match the username.";
+            require_once __DIR__ . '/view/login_index.php';        }
+    }
+}
+//$nova_igra = new Igra();
