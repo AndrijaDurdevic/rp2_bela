@@ -58,21 +58,12 @@
 </head>
 <body>
 <div class="column" style="background-color: #228b22;">
-    <?php
-    if (array_key_exists('napraviNovu', $_POST)) {
-        napraviNovuIgru();
-        function napraviNovuIgru()
-        {
-            header('Location: view/create_game.php');
-        }
-    }
-    ?>
-    <form method="post" action="login.php">
+    <form method="post" action="login.php" href="login.php?rt=lobby/createGame">
         <button type="submit" name="napraviNovu">napravi novu partiju</button>
         <br><br><br><br>
         <label for="kod" style="color:white">unesi kod za pridruživanje</label><br><br>
         <input type="text"><br><br>
-        <button type="submit">Pridruži se!</button>
+        <button type="submit" name="join">Pridruži se!</button>
     </form>
 </div>
 <div class="column">
