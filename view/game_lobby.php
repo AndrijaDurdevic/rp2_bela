@@ -4,7 +4,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="bela.css">
     <style>
         .container {
             top: 90px;
@@ -45,6 +44,7 @@
             transition: background-color 0.5s ease;
         }
     </style>
+    <title></title>
 </head>
 <body>
 <div class="container">

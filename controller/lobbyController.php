@@ -28,12 +28,10 @@ class lobbyController
         require_once __DIR__ . '/../view/create_game.php';
         //kad izademo iz ovoga idemo u game lobby
     }
-
-    function joinLobby(){
+    function joinGameLobby(){
         //igrac se stavi u lobby u kojem moze birat tim
         //igrac sad ima game id negdje spremljen i stavi ga se u bazu lobija
         //js - klik na neki tim stavlja igraca u bazu za tu igru
         //iz lobbyja se ode ravno u igru
     }
-
 }
