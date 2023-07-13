@@ -78,6 +78,17 @@ if(isset($_SESSION['username']))
     //izvrsi naredbu
     $con->$action();
 }
+else if (isset($_GET['rt']) && $_GET['rt']=='login/signup') {
+
+    // Includeaj tu datoteku
+    require_once 'controller/loginController.php';
+
+    // Stvori pripadni kontroler
+    $con = new loginController;
+
+    // Pozovi odgovarajuću akciju
+    $con->signup();
+}
 else
 {
     unset($error);
@@ -85,28 +96,5 @@ else
     //posalji ga da se logira
 }
 
-if(isset($_POST['login']))
-{
-    if(isset($_POST['username']) && isset($_POST['password']))
-    {
-        if(check($_POST['username'], $_POST['password']))
-        {
-            if(registered($_POST['username']))
-            {
-                $_SESSION['username'] = $_POST['username'];
-            }
-            else
-            {
-                $title = 'Welcome';
-                $error = "Check the email to finish your registration.";
-                require_once __DIR__ . '/view/login_index.php';
-            }
-        }
-        else
-        {
-            $title = 'Welcome';
-            $error = "Given password does not match the username.";
-            require_once __DIR__ . '/view/login_index.php';        }
-    }
-}
-//$nova_igra = new Igra();
+
+// $nova_igra = new Igra();
