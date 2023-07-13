@@ -8,12 +8,11 @@
 <header>
     <div class="header-content">
         <h1>
-            Bela!
+            welcome <?php echo $_SESSION['username']; ?>
         </h1>
         <div class="top">
             <u1>
-                <p style="top=0px">welcome <?php echo $_SESSION['username']; ?> </p>
-                <p id='logout'><a href="login.php?rt=login/logout" style="color=white">logout</a></p>
+                <p id='logout'><a href="login.php?rt=login/logout">logout</a></p>
             </u1>
         </div>
     </div>

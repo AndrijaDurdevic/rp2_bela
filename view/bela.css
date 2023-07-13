@@ -1,8 +1,6 @@
 body {
     background-color: #006400;
     display: flex;
-    justify-content: center;
-    align-items: center;
     height: 100vh;
     margin: 0;
     font-family: "Lato", sans-serif;
@@ -18,6 +16,8 @@ header {
     color: #fff;
     display: inline-block;
 }
+
+
 
 .bela-table {
     width: 80%;

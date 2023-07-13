@@ -15,6 +15,5 @@
         <h1>tim 2</h1>
     </div>
 </div>
-<script src="lobby.js"></script>
 </body>
 </html>

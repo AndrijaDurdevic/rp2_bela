@@ -63,7 +63,7 @@ class belaService
 
             $st->execute( array( 'username' => $username, 'password_hash' => password_hash( $password, PASSWORD_DEFAULT ), 'email' => $email, 'reg_seq' => $reg_seq ) );
         }
-        catch( PDOException $e ) { exit( "PDO error [insert imdb_users]: " . $e->getMessage() ); }
+        catch( PDOException $e ) { exit( "PDO error [insert users]: " . $e->getMessage() ); }
     }
 	// function getUserByUsername( $username )
 	// {
