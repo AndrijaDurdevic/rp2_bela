@@ -58,7 +58,7 @@
 </head>
 <body>
 <div class="column" style="background-color: #228b22;">
-    <form method="post" action="login.php">
+    <form method="post" action="login.php" href="login.php?rt=lobby/createGame">
         <button type="submit" name="napraviNovu">napravi novu partiju</button>
         <br><br><br><br>
         <label for="kod" style="color:white">unesi kod za pridruživanje</label><br><br>
