@@ -78,6 +78,17 @@ if(isset($_SESSION['username']))
     //izvrsi naredbu
     $con->$action();
 }
+else if (isset($_GET['rt']) && $_GET['rt']=='login/signup') {
+
+    // Includeaj tu datoteku
+    require_once 'controller/loginController.php';
+
+    // Stvori pripadni kontroler
+    $con = new loginController;
+
+    // Pozovi odgovarajuću akciju
+    $con->signup();
+}
 else
 {
     unset($error);
@@ -86,4 +97,4 @@ else
 }
 
 
-//$nova_igra = new Igra();
+// $nova_igra = new Igra();
