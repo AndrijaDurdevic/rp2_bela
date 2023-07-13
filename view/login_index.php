@@ -8,11 +8,6 @@ if (isset($error))
     <head>
         <title>Login Screen</title>
         <style>
-            body {
-                font-family: Arial, sans-serif;
-                background-color: #006400;
-            }
-
             .container {
                 margin: auto;
                 width: 300px;

@@ -1,0 +1,39 @@
+@import "all.css";
+.container {
+    top: 90px;
+    height: 100%;
+    width: 950px;
+    height: 220px;
+    display: inline;
+    background-color: #228B22FF;
+    border-radius: 10px;
+}
+
+.inner-container1 {
+    display: inline-block;
+    width: 450px;
+    height: 200px;
+    background-color: #006400;
+    margin: 10px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.inner-container1:hover {
+    background: #686803;
+    transition: background-color 0.5s ease;
+}
+
+.inner-container2 {
+    display: inline-block;
+    width: 450px;
+    height: 200px;
+    background-color: #006400;
+    margin: 10px;
+    text-align: center;
+    border-radius: 10px;
+}
+.inner-container2:hover {
+    background: #650202;
+    transition: background-color 0.5s ease;
+}

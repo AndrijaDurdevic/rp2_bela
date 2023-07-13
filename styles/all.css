@@ -5,8 +5,6 @@ body {
     margin: 0;
     font-family: "Lato", sans-serif;
 }
-
-
 .header {
     display: flex;
     padding: 20px;
@@ -16,14 +14,17 @@ body {
     padding: 20px;
     color: #fff;
 }
-
-.button {
-    width: 50%;
+button {
+    width: 100px;
     padding: 10px;
-    background-color: #006400;
+    background-color: #686803;
     color: white;
     border: none;
+    border-radius: 20px ;
     cursor: pointer;
+    transition: 0.5s;
 }
-/* Button styles */
+button:hover {
+    background-color: #650202;
+}
 

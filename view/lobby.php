@@ -4,47 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href= /styles/all.css>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #006400;
-            box-sizing: border-box;
-        }
-
-
-        .column {
-            float: left;
-            width: 50%;
-            padding: 10px;
-            text-align: center;
-        }
-
-        input[type="text"] {
-            width: 50%;
-            padding: 5px;
-            margin-bottom: 10px;
-            border-radius: 20%;
-            background-color: #006400;
-            color: white;
-        }
-
-        table {
-            width: 100%;
-            border: 1px solid black;
-            color: white;
-        }
-
-        .name {
-            width: 70%;
-            border: 1px solid black;
-        }
-
-        .players {
-            width: 30%;
-            border: 1px solid black;
-        }
-    </style>
+    <link rel="stylesheet" href="styles/lobby.css">
 </head>
 <body>
 <div class="column" style="background-color: #228b22;">
