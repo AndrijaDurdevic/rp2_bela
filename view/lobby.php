@@ -52,8 +52,9 @@
             onclick="window.location.href='login.php?rt=lobby/createGame';">napravi novu partiju</button>
     <br><br><br><br>
     <label for="kod" style="color:white">unesi kod za pridruživanje</label><br><br>
-    <input type="text"><br><br>
-    <button type="submit" name="join">Pridruži se!</button>
+    <input type="text"  id="id" name="id"><br><br>
+    <button type="submit" name="join"
+            onclick="window.location.href='login.php?rt=lobby/joinGame';">Pridruži se!</button>
 </div>
 <div class="column">
     <table>

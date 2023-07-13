@@ -25,4 +25,10 @@ class lobbyController
         $name = $_SESSION['username'];
         require_once __DIR__ . '/../view/create_game.php';
     }
+
+    function joinGame(){
+        if (isset($_POST['id'])){
+            require_once __DIR__ . '/../view/game_lobby.php';
+        }
+    }
 }
