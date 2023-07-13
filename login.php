@@ -86,4 +86,4 @@ else
 }
 
 
-//$nova_igra = new Igra();
+$nova_igra = new Igra();

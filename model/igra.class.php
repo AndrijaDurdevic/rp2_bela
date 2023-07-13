@@ -30,8 +30,10 @@ class Igra implements JsonSerializable{
             $this->dupla = false;
             $this->igraci = [];
 
-            //nadi s randomom neki 6 znamenkast broj koj ne postoji u tablici
             $this->id = 0;
+            do {
+                $this->id = rand(100000, 999999);
+            } while ( $this->game_exists($this->id) === true);
 
         //novi red tablice:
             //trebamo proslijedit
