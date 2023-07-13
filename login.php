@@ -80,7 +80,7 @@ if(isset($_SESSION['username']))
 }
 else
 {
-    //$_SESSION['username'] = 'jaki';
+    unset($error);
     require_once __DIR__ . '/view/login_index.php';
     //posalji ga da se logira
 }

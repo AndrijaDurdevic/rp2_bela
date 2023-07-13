@@ -10,7 +10,7 @@ class belaService
 		try
 		{
 			$db = DB::getConnection();
-			$st = $db->prepare( 'SELECT id, username, password_hash FROM users WHERE username=:username' );
+			$st = $db->prepare( 'SELECT * FROM users WHERE username=:username' );
 			$st->execute( array( 'username' => $username ) );
 		}
 		catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }

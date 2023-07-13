@@ -16,7 +16,7 @@ class GameController
             // $userId = $user->id;
             // $myQuacks = array();
             // $myQuacks = $ls->getAllQuacksByUser($userId);
-            require_once __DIR__ . '/../view/lobby.php';
+            require_once __DIR__ . '/../view/game_lobby.php';
         }
     }
 
