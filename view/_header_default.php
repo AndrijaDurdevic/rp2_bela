@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quack</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Bela</title>
+    <link rel="stylesheet" href="bela.css">
 </head>
 <body>
     <header>
         <div class="header-content">
             <h1>
-                Quack!
+                Bela
             </h1>
         </div>
     </header>

@@ -19,7 +19,7 @@ function check($username, $password)
 function registered($username)
 {
     $ls = new belaService();
-    return true;
+    return $ls->has_registered($username);
 }
 
 
@@ -37,14 +37,14 @@ if(isset($_POST['login']))
             {
                 $title = 'Welcome';
                 $error = "Check the email to finish your registration.";
-                require_once __DIR__ . '/view/login.html';
+                require_once __DIR__ . '/view/login_index.php';
             }
         }
         else
         {
             $title = 'Welcome';
             $error = "Given password does not match the username.";
-            require_once __DIR__ . '/view/login.html';        }
+            require_once __DIR__ . '/view/login_index.php';        }
     }
 }
 
@@ -80,12 +80,10 @@ if(isset($_SESSION['username']))
 }
 else
 {
-    //$_SESSION['username'] = 'jaki';
-    require_once __DIR__ . '/view/login.html';
+    unset($error);
+    require_once __DIR__ . '/view/login_index.php';
     //posalji ga da se logira
 }
 
-// session_unset();
-// session_destroy();
 
 // $nova_igra = new Igra();
