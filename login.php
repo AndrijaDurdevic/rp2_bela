@@ -53,7 +53,7 @@ if(isset($_SESSION['username']))
 {
     //ako je postavljen rt, dohvati
     if(isset($_GET['rt'])) $route = $_GET['rt'];
-    else $route = 'lobby';
+    else $route = 'login';
 
     //rastavi $route po znaku '/'
     $parts = explode( '/', $route);

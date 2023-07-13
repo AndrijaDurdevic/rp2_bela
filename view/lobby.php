@@ -4,15 +4,14 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet" href="/view/bela.css">
     <style>
         body {
             font-family: Arial, sans-serif;
             background-color: #006400;
-        }
-
-        * {
             box-sizing: border-box;
         }
+
 
         .column {
             float: left;
@@ -28,15 +27,6 @@
             border-radius: 20%;
             background-color: #006400;
             color: white;
-        }
-
-        button {
-            width: 50%%;
-            padding: 10px;
-            background-color: #006400;
-            color: white;
-            border: none;
-            cursor: pointer;
         }
 
         table {
@@ -58,20 +48,19 @@
 </head>
 <body>
 <div class="column" style="background-color: #228b22;">
-    <form method="post" action="login.php" href="login.php?rt=lobby/createGame">
-        <button type="submit" name="napraviNovu">napravi novu partiju</button>
-        <br><br><br><br>
-        <label for="kod" style="color:white">unesi kod za pridruživanje</label><br><br>
-        <input type="text"><br><br>
-        <button type="submit" name="join">Pridruži se!</button>
-    </form>
+    <button type="submit" name="napraviNovu"
+            onclick="window.location.href='login.php?rt=lobby/createGame';">napravi novu partiju</button>
+    <br><br><br><br>
+    <label for="kod" style="color:white">unesi kod za pridruživanje</label><br><br>
+    <input type="text"><br><br>
+    <button type="submit" name="join">Pridruži se!</button>
 </div>
 <div class="column">
     <table>
-        <th>
+        <tr>
         <td class="name">ime igre</td>
         <td class="players">broj igrača</td>
-        </th>
+        </tr>
     </table>
 </div>
 </body>
