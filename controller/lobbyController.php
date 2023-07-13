@@ -7,15 +7,11 @@ require_once __DIR__ . '/../model/igra.class.php';
 
 class lobbyController
 {
-    function createGame(){
-        if(isset($_SESSION['username']))
-        {
-            $name = $_SESSION['username'];
-            new Igra();
-            require_once __DIR__ . '/../view/create_game.php';
-        }
-    }
-    function createGame(){
+    function createGame()
+    {
+        $name = $_SESSION['username'];
+        new Igra();
         require_once __DIR__ . '/../view/create_game.php';
+
     }
 }

@@ -4,7 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="bela.css">
+    <link rel="stylesheet" href="../styles/all.css">
     <style>
         .container {
             top: 90px;

@@ -4,7 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="/view/bela.css">
+    <link rel="stylesheet" href="/styles/all.css">
     <style>
         body {
             font-family: Arial, sans-serif;
