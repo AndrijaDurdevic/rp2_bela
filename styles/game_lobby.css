@@ -1,14 +1,8 @@
 @import "all.css";
-.container {
-    top: 90px;
-    height: 100%;
-    width: 950px;
-    height: 220px;
-    display: inline;
-    background-color: #228B22FF;
-    border-radius: 10px;
-}
 
+.container {
+    width: 200px;
+}
 .inner-container1 {
     width: 450px;
     height: 200px;

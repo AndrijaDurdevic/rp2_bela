@@ -25,19 +25,6 @@ class lobbyController
         //kad izademo iz ovoga idemo u game lobby
     }
     function createGameLobby(){
-        //$_POST['id'];
-        //u postu opcije za kreiranje igre
-
-        //imamo sve informacije za napravit novu igru -> tu se u konstruktoru stvaraju novi retci u tablicama
-
-        //stvori igru
-
-        //spremi njen id u SESSION
-
-        //stvori tip objekta lobby
-
-        //dodaj igraca u lobby
-
        $igra = new Igra($_POST['privatnost'], $_POST['dupla'], $_POST['max_bodova'], $_POST['max_pobjeda']);
        $_SESSION['id'] = $igra->getId();
        $lobby = new Lobby($_SESSION['id']);
@@ -129,10 +116,12 @@ class lobbyController
                 return;
             }
         } 
+        $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
+        echo json_encode(new Message($raspored, $message));
 
+    }
 
-        //ako je igrac u tom timu vec makni ga
+    public function getTeam(){
 
-        //inace ga ubaci u tim
     }
 }

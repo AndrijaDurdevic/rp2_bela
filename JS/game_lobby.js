@@ -60,12 +60,42 @@ function isTeamFull(team) {
     }
 }
 
-function joinTeam(team) {
-    wantedTeam = document.getElementById(team);
+function joinTeam0() {
+    var tim = 0;
+    var data = {
+        tim: tim.value // Assuming `tim` is an input element
+    };
 
-    if (isTeamFull(wantedTeam)) {
-    }
+    $.ajax({
+        url: "index.php?rt=lobby/setTeam",
+        data: data,
+        method: "POST",
+        dataType: "json",
+        success: function (response) {
+            console.log(response.message);
+            update_game_lobby(response.object);
+        }
+    });
 }
+
+function joinTeam1() {
+    var tim = 1;
+    var data = {
+        tim: tim.value // Assuming `tim` is an input element
+    };
+
+    $.ajax({
+        url: "index.php?rt=lobby/setTeam",
+        data: data,
+        method: "POST",
+        dataType: "json",
+        success: function (response) {
+            console.log(response.message);
+            update_game_lobby(response.object);
+        }
+    });
+}
+
 
 function main() {
 
