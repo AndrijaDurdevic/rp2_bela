@@ -72,13 +72,9 @@ function isTeamFull(team) {
 
 function joinTeam0() {
     var tim = 0;
-    var data = {
-        tim: tim // Assuming `tim` is an input element
-    };
-    console.log("try join team 0");
     $.ajax({
         url: "index.php?rt=lobby/setTeam",
-        data: data,
+        data: { tim: tim },
         method: "POST",
         dataType: "json",
         success: function (response) {
@@ -89,15 +85,10 @@ function joinTeam0() {
 }
 
 function joinTeam1() {
-    console.log("try join team 1");
     var tim = 1;
-    var data = {
-        tim: tim // Assuming `tim` is an input element
-    };
-
     $.ajax({
         url: "index.php?rt=lobby/setTeam",
-        data: data,
+        data: { tim: tim },
         method: "POST",
         dataType: "json",
         success: function (response) {
@@ -106,6 +97,7 @@ function joinTeam1() {
         }
     });
 }
+
 
 
 
