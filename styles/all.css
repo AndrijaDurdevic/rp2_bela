@@ -52,6 +52,22 @@ button:hover {
     color: white;
 }
 
+input[type=submit] {
+    width: 100px;
+    margin:10px;
+    padding: 10px;
+    background-color: #686803;
+    color: white;
+    border: none;
+    border-radius: 20px ;
+    cursor: pointer;
+    transition: 0.5s;
+
+}
+input[type=submit]:hover {
+     background-color: #650202;
+}
+
 ::placeholder {
     color: white;
 }
