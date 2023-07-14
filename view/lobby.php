@@ -43,4 +43,3 @@
     </body>
     </html>
 
-<?php require_once __DIR__ . '/_footer_user.php'; ?>

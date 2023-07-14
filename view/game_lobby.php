@@ -9,7 +9,7 @@
 </head>
 <body>
 <p>
-    <?php echo $_SESSION['id?']?>
+    <?php echo $_SESSION['id?'];?>
 </p>
 <table>
     <td>
