@@ -125,14 +125,14 @@ class lobbyController
     }
 
     public function getTeam1(){
-        $_POST['team'] = 1;
+        $_POST['team'] = 0;
         $message =$_POST['team'];
         echo json_encode(new Message($_POST['team'], $message));
 
     }
 
     public function getTeam2(){
-        $_POST['team'] = 2;
+        $_POST['team'] = 1;
         $message =$_POST['team'];
         echo json_encode(new Message($_POST['team'], $message));
 
