@@ -7,9 +7,9 @@
     <link rel="stylesheet" href="styles/lobby.css">
 </head>
 <body>
-<div class="container" style="background-color: #228b22;">
+<div class="container">
     <button type="submit"
-            onclick="window.location.href='login.php?rt=lobby/createGame';">napravi novu partiju</button>
+            onclick="window.location.href='login.php?rt=lobby/createGameLobby';">napravi novu partiju</button>
     <br><br><br><br>
     <label style="color:white">unesi kod za pridruživanje</label><br><br>
     <form method="post" action="login.php?rt=lobby/joinGameLobby">

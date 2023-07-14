@@ -20,7 +20,6 @@ if (isset($error))
             <input type="password" id="password" name="password" placeholder="Enter your password">
             <button type="submit" name="login">Log In</button>
         </form>
-
     </div>
     </body>
     </div>
