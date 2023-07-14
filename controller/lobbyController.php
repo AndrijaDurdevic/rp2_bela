@@ -4,6 +4,7 @@ require_once __DIR__ . '/../model/spil.class.php';
 require_once __DIR__ . '/../model/karta.class.php';
 require_once __DIR__ . '/../model/partija.class.php';
 require_once __DIR__ . '/../model/igra.class.php';
+require_once __DIR__ . '/../model/lobby.class.php';
 
 class lobbyController
 {
@@ -28,10 +29,44 @@ class lobbyController
         require_once __DIR__ . '/../view/create_game.php';
         //kad izademo iz ovoga idemo u game lobby
     }
+    function createGameLobby(){
+        //$_POST['id'];
+        //u postu opcije za kreiranje igre
+
+        //imamo sve informacije za napravit novu igru -> tu se u konstruktoru stvaraju novi retci u tablicama
+
+        //stvori igru
+
+        //spremi njen id u SESSION
+
+        //stvori tip objekta lobby
+
+        //dodaj igraca u lobby
+
+
+        require_once __DIR__ . '/../view/game_lobby.php';
+    }
     function joinGameLobby(){
+        //provjeri je li dostupna igra s tim id-em(postoji lobby i nije puna)
+        $id = $_POST['id'];
+        echo "<script>console.log('{$id}' );</script>";
+        if(!Lobby::isAvailable($_POST['id'])){
+            require_once __DIR__ . '/../view/lobby.php';
+            return;
+        }
+
+        //stavi id iz posta u session
+
+        //stvori objekt tipa lobby sa zadanim id-em
+
+        //dodaj igraca u lobby
+
         //igrac se stavi u lobby u kojem moze birat tim
         //igrac sad ima game id negdje spremljen i stavi ga se u bazu lobija
         //js - klik na neki tim stavlja igraca u bazu za tu igru
         //iz lobbyja se ode ravno u igru
+        //$_POST['id'];
+        //stavi post u session 
+        require_once __DIR__ . '/../view/game_lobby.php';
     }
 }
