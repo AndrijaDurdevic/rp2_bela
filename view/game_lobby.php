@@ -5,11 +5,13 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js">  </script>
     <link rel="stylesheet" href="styles/game_lobby.css">
 </head>
 <body>
+<script src="JS/game_lobby.js"></script>
 <p>
-    <?php echo $_SESSION['id?'];?>
+    <?php echo $_SESSION['id'];?>
 </p>
 <table>
     <td>

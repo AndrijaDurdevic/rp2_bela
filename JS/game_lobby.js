@@ -3,7 +3,7 @@ let team2 = [];
 
 function start() {
     $.ajax({
-        url : "index.php?rt=lobby/getPlayers",
+        url : "index.php?rt=lobby/getPlayerTeams",
         data : {},
         method : "POST",
         dataType : "json",
@@ -27,7 +27,6 @@ function joinTeam(team) {
     if (isTeamFull(wantedTeam)) {
     }
 }
-
 function main() {
 
     start();    // create an new table in the database
