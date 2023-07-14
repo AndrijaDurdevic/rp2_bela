@@ -4,16 +4,31 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="styles/game_lobby.css">
+    <link rel="stylesheet" href="styles/all.css">
 </head>
 <body>
 <div class="container">
-    <div class="inner-container1" id="team1">
-        <h1>tim 1</h1>
-    </div>
-    <div class="inner-container2" id="team2">
-        <h1>tim 2</h1>
-    </div>
+    <form>
+        <p>
+            <input type="radio" id="duplo" name="radio" value="duplo">
+            <label for="duplo">duplo</label>
+        </p>
+        <p>
+            <input type="radio" id="ništa" name="radio" value="ništa">
+            <label for="ništa">ništa</label>
+        </p>
+
+        <p>
+            <label for="dropdown">igra se do:</label>
+            <select id="max_bodovi" name="max_bodovi">
+                <option value="501">501</option>
+                <option value="701">701</option>
+                <option value="1001">1001</option>
+            </select>
+        </p>
+
+        <button type="button" onclick="//funkcija">NAPRAVI!</button>
+    </form>
 </div>
 </body>
 </html>

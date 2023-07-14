@@ -44,12 +44,12 @@ class lobbyController
         //dodaj igraca u lobby
 
 
-        require_once __DIR__ . '/../view/game_lobby.php';
+        require_once __DIR__ . '/../view/create_game.php';
     }
+
+
     function joinGameLobby(){
         //provjeri je li dostupna igra s tim id-em(postoji lobby i nije puna)
-        $id = $_POST['id'];
-        echo "<script>console.log('{$id}' );</script>";
         if(!Lobby::isAvailable($_POST['id'])){
             require_once __DIR__ . '/../view/lobby.php';
             return;
