@@ -60,14 +60,15 @@ class lobbyController
         //stvori objekt tipa lobby sa zadanim id-em
         $lobby = new Lobby($id);
         $lobby->dodajIgraca();
-        //dodaj igraca u lobby
 
-        //igrac se stavi u lobby u kojem moze birat tim
-        //igrac sad ima game id negdje spremljen i stavi ga se u bazu lobija
-        //js - klik na neki tim stavlja igraca u bazu za tu igru
-        //iz lobbyja se ode ravno u igru
-        //$_POST['id'];
-        //stavi post u session 
+        $igra = new Igra($id);
+
+        $igrac0 = $igra->getIgraci()[0];
+        $igrac1 = $igra->getIgraci()[1];
+        $igrac2 = $igra->getIgraci()[2];
+        $igrac3 = $igra->getIgraci()[3];
+
+        //$lobby->igraci;
         require_once __DIR__ . '/../view/game_lobby.php';
     }
 }

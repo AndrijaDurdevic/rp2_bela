@@ -10,12 +10,12 @@
 <div class="container">
     <form>
         <p>
-            <input type="radio" id="duplo" name="radio" value="duplo">
+            <input type="radio" id="duplo" name="radio" value="1">
             <label for="duplo">duplo</label>
         </p>
         <p>
-            <input type="radio" id="ništa" name="radio" value="ništa">
-            <label for="ništa">ništa</label>
+            <input type="radio" id="obicno" name="radio" value="0">
+            <label for="obicno">za jedan</label>
         </p>
 
         <p>

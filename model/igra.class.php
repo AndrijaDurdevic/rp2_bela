@@ -17,7 +17,7 @@ class Igra implements JsonSerializable{
     //load($id); bazu podataka
     //dodaj_igraca()
 
-    function __construct($id = -1){
+    function __construct($game_type = 'public', $dupla = 1, $max_bodova = 1001, $max_pobjeda = 2,$id = -1){
     
         if($id == -1)
         {
@@ -120,6 +120,9 @@ class Igra implements JsonSerializable{
         }
     }
 
+    function getIgraci(){
+        return $this->igraci;
+    }
 
 
 
