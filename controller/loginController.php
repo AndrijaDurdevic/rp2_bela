@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../model/belaService.class.php';
 
-//ovo bi mozda trebalo nakrcat umjesto login.php
+//ovo bi mozda trebalo nakrcat umjesto index.php
 class LoginController
 {
 
@@ -9,7 +9,7 @@ class LoginController
     {
         session_unset();
         session_destroy();
-        header( 'Location: login.php' );
+        header( 'Location: index.php' );
         exit();
     }
     function index(){

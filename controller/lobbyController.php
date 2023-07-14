@@ -57,7 +57,7 @@ class lobbyController
         $_SESSION['id'] = $_POST['id'];
         //stvori objekt tipa lobby sa zadanim id-em
         $lobby = new Lobby($_SESSION['id']);
-        //$lobby->dodajIgraca();
+        $lobby->dodajIgraca();
 
         //php ne da overridat pa ne znam bolje
         //da al ovo nam ne treba tu? sve ce ic preko ajaxa i js
@@ -90,13 +90,14 @@ class lobbyController
                 echo json_encode(new Message($novi_raspored, $message));
                 break;
             }
-            usleep(10000);
+            usleep(100000);
         }
     }
 
-    function getPlayerTeams(){
+    public function getPlayerTeams(){
         $raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
-        $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s,", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
+        $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
         echo json_encode(new Message($raspored, $message));
+        die();
     }
 }

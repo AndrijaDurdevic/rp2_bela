@@ -2,20 +2,20 @@ let team1 = [];
 let team2 = [];
 
 function start() {
-    console.log("barem ulazi u funkciju");
     $.ajax({
         url : "index.php?rt=lobby/getPlayerTeams",
         data : {},
         method : "POST",
         dataType : "json",
         success : function(response) {
-            console.log("uspjesno zvanje");
-            //update_game_lobby(response.object);
+            console.log(response.message);
+            update_game_lobby(response.object);
         }
     });
 }
 
-function update_game_lobby(positions){
+function update_game_lobby(pozicija){
+    //mozes radit s njima kao npr pozicija[2]
 
 }
 

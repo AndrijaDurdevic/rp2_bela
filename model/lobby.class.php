@@ -40,7 +40,7 @@ class Lobby implements JsonSerializable{
     }
 
     function dodajIgraca(){
-        $this->imena_igraca[] = $_SESSION['username'];
+        $this->imena_igraca[$this->broj_igraca] = $_SESSION['username'];
         $imena_igraca = json_encode($this->imena_igraca);
         try {
             $db = DB::getConnection();
@@ -85,7 +85,7 @@ class Lobby implements JsonSerializable{
 		if( $row === false )
 			return null;
 		else
-			return $row['imena_igraca'];
+			return json_decode($row['imena_igraca']);
     }
 
 }

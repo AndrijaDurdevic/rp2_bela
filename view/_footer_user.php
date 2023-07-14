@@ -8,7 +8,7 @@
 
 <body>
 <footer class="footer1">
-    <button onclick="window.location.href='login.php?rt=lobby/index';">Natrag</button>
+    <button onclick="window.location.href='index.php?rt=lobby/index';">Natrag</button>
 </footer>
 </body>
 </html>
