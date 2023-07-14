@@ -16,14 +16,22 @@
 <table>
     <td>
         <div class="container">
+<<<<<<< HEAD
             <div class="inner-container1" id="team1" onclick="joinTeam0())">
+=======
+            <div class="inner-container1" id="team1" onclick="sendData('team2')">
+>>>>>>> b2a0aa140a37665c85c22ccf1d1bbcd5729c44cc
                 <h1>tim 1</h1>
             </div>
         </div>
     </td>
     <td>
         <div class="container">
+<<<<<<< HEAD
             <div class="inner-container2" id="team2" onclick="joinTeam1())">
+=======
+            <div class="inner-container2" id="team2" onclick="sendData('team2')">
+>>>>>>> b2a0aa140a37665c85c22ccf1d1bbcd5729c44cc
                 <h1>tim 2</h1>
             </div>
         </div>
