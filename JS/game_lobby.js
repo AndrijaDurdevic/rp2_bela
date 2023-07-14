@@ -3,7 +3,7 @@ let team2 = [];
 
 function start() {
     $.ajax({
-        url : "login.php?rt=lobby/getPlayerTeams",
+        url : "index.php?rt=lobby/getPlayerTeams",
         data : {},
         method : "POST",
         dataType : "json",

@@ -12,19 +12,19 @@
             <td>
                 <div class="container">
                     <button type="submit"
-                            onclick="window.location.href='login.php?rt=lobby/createGame';">napravi novu
+                            onclick="window.location.href='index.php?rt=lobby/createGame';">napravi novu
                         partiju
                     </button>
                     <br><br><br><br>
                     <label style="color:white">unesi kod za pridruživanje</label><br><br>
-                    <form method="post" action="login.php?rt=lobby/joinGameLobby">
+                    <form method="post" action="index.php?rt=lobby/joinGameLobby">
                         <input type="text" name="id"><br><br>
                         <input type="submit" value="join" name="join">
                     </form>
                     <!-- <form method="POST" action="login?rt=lobby/joinGameLobby.php">
                         <input type="text"  id="id" name="id"><br><br>
                         <button type="submit" name="join"
-                                onclick="window.location.href='login.php?rt=lobby/joinGameLobby';">Pridruži se!</button>
+                                onclick="window.location.href='index.php?rt=lobby/joinGameLobby';">Pridruži se!</button>
                     </form> -->
                 </div>
             </td>

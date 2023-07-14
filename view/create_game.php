@@ -7,7 +7,7 @@
 </head>
 <body>
     <div class="container">
-        <form method="post" action="login.php?rt=lobby/createGameLobby">
+        <form method="post" action="index.php?rt=lobby/createGameLobby">
             <table>
                 <tr>
                     <td>

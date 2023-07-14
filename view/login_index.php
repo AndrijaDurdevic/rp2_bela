@@ -10,7 +10,7 @@ if (isset($error))
     <body>
     <div class="container">
         <h2>Login</h2>
-        <form method="post" action="login.php">
+        <form method="post" action="index.php">
             <label for="username">Username:</label>
             <input type="text" id="username" name="username" placeholder="Enter your username">
 
@@ -25,5 +25,5 @@ if (isset($error))
     <hr>
     <br><br>
     <div class="create">
-        Don't have an account yet? <a href="login.php?rt=login/signup"> Create one here!</a>
+        Don't have an account yet? <a href="index.php?rt=login/signup"> Create one here!</a>
     </div>
