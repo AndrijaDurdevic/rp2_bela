@@ -67,6 +67,22 @@ function joinTeam(team) {
     }
 }
 
+function sendData(team) {
+    var data = {
+        team: team
+    };
+
+    $.ajax({
+        url: 'index.php?rt=lobby/getTeam',
+        method: 'POST',
+        data: data,
+        success: function(response) {
+            console.log(response);
+        }
+    });
+}
+
+
 function main() {
 
     start();    // create an new table in the database

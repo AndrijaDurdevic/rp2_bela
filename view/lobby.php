@@ -16,7 +16,7 @@
                         partiju
                     </button>
                     <br><br><br><br>
-                    <label style="color:white">unesi kod za pridruživanje</label><br><br>
+                    <label style="color:white; margin: 10px" >unesi kod za pridruživanje</label><br><br>
                     <form method="post" action="index.php?rt=lobby/joinGameLobby">
                         <input type="text" name="id"><br><br>
                         <input type="submit" value="join" name="join">

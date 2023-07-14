@@ -135,4 +135,8 @@ class lobbyController
 
         //inace ga ubaci u tim
     }
+
+    public function getTeam(){
+
+    }
 }
