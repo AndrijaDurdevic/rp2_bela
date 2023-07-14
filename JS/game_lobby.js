@@ -31,7 +31,6 @@ function joinTeam(team) {
     if (isTeamFull(wantedTeam)) {
     }
 }
-
 function main() {
 
     start();    // create an new table in the database
