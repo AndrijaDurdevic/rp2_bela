@@ -10,9 +10,9 @@
 </head>
 <body>
 <script src="JS/game_lobby.js"></script>
-<p>
-    <?php echo $_SESSION['id'];?>
-</p>
+<div class="textcontainer">
+    kod za djeljenje: <?php echo $_SESSION['id'];?>
+</div>
 <table>
     <td>
         <div class="container">

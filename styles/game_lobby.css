@@ -29,3 +29,11 @@
     background: #650202;
     transition: background-color 0.5s ease;
 }
+
+. {
+    margin: 30px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 3px solid #650202;
+    width: max-content;
+}
