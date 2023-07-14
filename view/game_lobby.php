@@ -16,14 +16,14 @@
 <table>
     <td>
         <div class="container">
-            <div class="inner-container1" id="team1" onclick="sendData('team2')">
+            <div class="inner-container1" id="team1" onclick="joinTeam('team1')">
                 <h1>tim 1</h1>
             </div>
         </div>
     </td>
     <td>
         <div class="container">
-            <div class="inner-container2" id="team2" onclick="sendData('team2')">
+            <div class="inner-container2" id="team2" onclick="joinTeam('team2')">
                 <h1>tim 2</h1>
             </div>
         </div>

@@ -136,7 +136,7 @@ class lobbyController
         //inace ga ubaci u tim
     }
 
-    public function getTeam(){
-
+    public function getTeam($wantedTeam){
+        $_POST['team'] = $wantedTeam;
     }
 }

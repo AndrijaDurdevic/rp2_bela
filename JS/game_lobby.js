@@ -31,6 +31,16 @@ function update_game_lobby(pozicija) {
 
     igrac11.textContent = team1[0];
     igrac12.textContent = team1[1];
+    if (isTeamFull(tim1)){
+        tim1.addEventListener('click', function (){
+            joinTeam(tim1);
+        });
+    }
+    if (isTeamFull(tim2)){
+        tim2.addEventListener('click',  function (){
+            joinTeam(tim2);
+        });
+    }
 
     igrac21.textContent = team2[0];
     igrac22.textContent = team2[1];
@@ -61,25 +71,7 @@ function isTeamFull(team) {
 }
 
 function joinTeam(team) {
-    wantedTeam = document.getElementById(team);
 
-    if (isTeamFull(wantedTeam)) {
-    }
-}
-
-function sendData(team) {
-    var data = {
-        team: team
-    };
-
-    $.ajax({
-        url: 'index.php?rt=lobby/getTeam',
-        method: 'POST',
-        data: data,
-        success: function(response) {
-            console.log(response);
-        }
-    });
 }
 
 
