@@ -43,10 +43,10 @@ class lobbyController
 
         //dodaj igraca u lobby
 
-        //$igra = new Igra($_POST['privatnost'], $_POST['dupla'], $_POST['max_bodova'], $_POST['max_pobjeda']);
-        //$id = $igra->getId();
-        //$lobby = new Lobby($id);
-        //$lobby->dodajIgraca();
+//        $igra = new Igra($_POST['privatnost'], $_POST['dupla'], $_POST['max_bodova'], $_POST['max_pobjeda']);
+//        $id = $igra->getId();
+//        $lobby = new Lobby($id);
+//        $lobby->dodajIgraca();
 
         require_once __DIR__ . '/../view/game_lobby.php';
     }
@@ -63,16 +63,20 @@ class lobbyController
         $_SESSION['id'] = $id;
         //stvori objekt tipa lobby sa zadanim id-em
         $lobby = new Lobby($id);
-        $lobby->dodajIgraca();
+//        $lobby->dodajIgraca();
 
-        $igra = new Igra($id);
-
-        $igrac0 = $igra->getIgraci()[0];
-        $igrac1 = $igra->getIgraci()[1];
-        $igrac2 = $igra->getIgraci()[2];
-        $igrac3 = $igra->getIgraci()[3];
+//        $igra = new Igra($id);
+//
+//        $igrac0 = $igra->getIgraci()[0];
+//        $igrac1 = $igra->getIgraci()[1];
+//        $igrac2 = $igra->getIgraci()[2];
+//        $igrac3 = $igra->getIgraci()[3];
 
         //$lobby->igraci;
         require_once __DIR__ . '/../view/game_lobby.php';
+    }
+
+    function goToLobby (){
+
     }
 }
