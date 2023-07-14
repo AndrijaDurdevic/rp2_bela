@@ -75,7 +75,7 @@ function joinTeam0() {
     var data = {
         tim: tim.value // Assuming `tim` is an input element
     };
-
+    console.log("try join team 0");
     $.ajax({
         url: "index.php?rt=lobby/setTeam",
         data: data,
@@ -89,6 +89,7 @@ function joinTeam0() {
 }
 
 function joinTeam1() {
+    console.log("try join team 1");
     var tim = 1;
     var data = {
         tim: tim.value // Assuming `tim` is an input element
