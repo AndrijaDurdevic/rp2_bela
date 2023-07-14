@@ -12,17 +12,18 @@
                 <tr>
                     <td>
                         <p>
-                            <input type="radio" id="dupla1" name="dupla" value="1">
-                            <label for="dupla1">duplo</label>
+                            <input type="radio" id="dupla0" name="dupla" value="0" checked="checked">
+                            <label for="dupla0">za jedan</label>
+
                         </p>
                         <p>
-                            <input type="radio" id="dupla0" name="dupla" value="0">
-                            <label for="dupla0">za jedan</label>
+                            <input type="radio" id="dupla1" name="dupla" value="1">
+                            <label for="dupla1">duplo</label>
                         </p>
                     </td>
                     <td>
                         <p>
-                            <input type="radio" id="privatnost1" name="privatnost" value="1">
+                            <input type="radio" id="privatnost1" name="privatnost" value="1" checked="checked">
                             <label for="privatnost1">javna</label>
                         </p>
                         <p>
@@ -50,6 +51,7 @@
                     </td>
                 </tr>
             </table>
+            <br><br>
             <input type="submit" value="Napravi!" name="napravi">
         </form>
     </div>
