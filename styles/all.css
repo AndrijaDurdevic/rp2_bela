@@ -14,6 +14,8 @@ body {
 }
 button {
     width: 100px;
+    margin-left: auto;
+    margin-right: auto;
     padding: 10px;
     background-color: #686803;
     color: white;
@@ -22,7 +24,43 @@ button {
     cursor: pointer;
     transition: 0.5s;
 }
+
 button:hover {
     background-color: #650202;
+}
+
+.container {
+    align-content: center;
+    margin: 10px;
+    width: 300px;
+    padding: 20px;
+    display: inline-block;
+    background-color: #228b22;
+    border-radius: 20px;
+}
+
+.container label {
+    display: block;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.container h2 {
+    text-align: center;
+    color: white;
+}
+
+.container input[type="text"],
+.container input[type="password"]{
+    width: 100%;
+    padding: 5px;
+    margin-bottom: 10px;
+    border-radius: 20%;
+    background-color: #686803;
+    color: white;
+}
+
+::placeholder {
+    color: white;
 }
 

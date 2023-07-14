@@ -13,10 +13,11 @@
     display: inline-block;
     width: 450px;
     height: 200px;
-    background-color: #006400;
+    background-color: transparent;
     margin: 10px;
     text-align: center;
     border-radius: 10px;
+    border-color: #686803;
 }
 
 .inner-container1:hover {
@@ -28,10 +29,11 @@
     display: inline-block;
     width: 450px;
     height: 200px;
-    background-color: #006400;
+    background-color: transparent;
     margin: 10px;
     text-align: center;
     border-radius: 10px;
+    border-color: #650202;
 }
 .inner-container2:hover {
     background: #650202;

@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="styles/lobby.css">
 </head>
 <body>
-<div class="column" style="background-color: #228b22;">
+<div class="container" style="background-color: #228b22;">
     <button type="submit"
             onclick="window.location.href='login.php?rt=lobby/createGame';">napravi novu partiju</button>
     <br><br><br><br>
@@ -22,10 +22,10 @@
                 onclick="window.location.href='login.php?rt=lobby/joinGameLobby';">Pridruži se!</button>
     </form> -->
 </div>
-<div class="column">
+<div class="container">
     <table>
         <tr>
-        <td class="name">ime igre</td>
+        <td class="name">id igre</td>
         <td class="players">broj igrača</td>
         </tr>
     </table>
