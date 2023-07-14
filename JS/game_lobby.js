@@ -3,15 +3,19 @@ let team2 = [];
 
 function start() {
     $.ajax({
-        url : "index.php?rt=lobby/getPlayers",
+        url : "index.php?rt=lobby/getPlayerTeams",
         data : {},
         method : "POST",
         dataType : "json",
         success : function(response) {
             console.log(response.message);
-            update_game_lobby(response.object);
+            //update_game_lobby(response.object);
         }
     });
+}
+
+function update_game_lobby(positions){
+
 }
 
 
@@ -31,6 +35,8 @@ function joinTeam(team) {
 function main() {
 
     start();    // create an new table in the database
-    clickable();    // make cards clickable
-    callable();     // button for akužavanje (for now just skips turn)
+    // clickable();    // make cards clickable
+    // callable();     // button for akužavanje (for now just skips turn)
 }
+
+start();
