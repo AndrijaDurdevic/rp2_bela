@@ -71,4 +71,21 @@ class Lobby implements JsonSerializable{
         return true;
     }
 
+    //dohvaca u db igra imena_igraca(tamo su uredeni po timovima)
+    public static function dohvati_raspored_igraca($id){
+		try
+		{
+			$db = DB::getConnection();
+			$st = $db->prepare( 'SELECT imena_igraca FROM games WHERE id=:id' );
+			$st->execute( array( 'id' => $id ) );
+		}
+		catch( PDOException $e ) { exit("trebao bi postojati redak s ovim id-em"); }
+
+		$row = $st->fetch();
+		if( $row === false )
+			return null;
+		else
+			return $row['imena_igraca'];
+    }
+
 }

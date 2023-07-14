@@ -5,15 +5,10 @@ require_once __DIR__ . '/../model/karta.class.php';
 require_once __DIR__ . '/../model/partija.class.php';
 require_once __DIR__ . '/../model/igra.class.php';
 require_once __DIR__ . '/../model/lobby.class.php';
+require_once __DIR__ . '/../model/message.class.php';
 
 class lobbyController
 {
-    //sta sve mozemo u lobiju:
-    //biramo izmedu nove partije i postojece
-    //ako piknemo novu partiju, stavlja nas u formu za odabir postavki
-    //iz nje prelazimo u game_lobby(stvara se novi redak u tablici games i lobby)
-    //ako smo piknuli postojece, odmah predi u game_lobby
-
     function index(){
         $name = $_SESSION['username'];
         // $user = $ls->getUserByUsername($name);
@@ -59,18 +54,14 @@ class lobbyController
             return;
         }
         //stavi id iz posta u session
-        $id = $_POST['id'];
-        $_SESSION['id'] = $id;
+        $_SESSION['id'] = $_POST['id'];
         //stvori objekt tipa lobby sa zadanim id-em
-        $lobby = new Lobby($id);
-//        $lobby->dodajIgraca();
+        $lobby = new Lobby($_SESSION['id']);
+        //$lobby->dodajIgraca();
 
-//        $igra = new Igra($id);
-//
-//        $igrac0 = $igra->getIgraci()[0];
-//        $igrac1 = $igra->getIgraci()[1];
-//        $igrac2 = $igra->getIgraci()[2];
-//        $igrac3 = $igra->getIgraci()[3];
+        //php ne da overridat pa ne znam bolje
+        //da al ovo nam ne treba tu? sve ce ic preko ajaxa i js
+        //$igra = new Igra(-1, -1, -1, -1, $_SESSION['id']);
 
         //$lobby->igraci;
         require_once __DIR__ . '/../view/game_lobby.php';
@@ -78,5 +69,34 @@ class lobbyController
 
     function goToLobby (){
 
+    }
+
+    //long pooling funkcija koja ceka promjenu u bazi podataka za igrace u lobbiju
+    //prima id, array s imenima koji se usporeduju s imena_igraca u tablici igra(tamo se drze informacije koje odgovaraju rasporedu u timove)
+    //poziva static funkciju dohvati_raspored_igraca($id) iz lobby.class
+    function awaitChange($stari_raspored){
+        $promjena = false;
+        while(true) {
+            $novi_raspored = [];
+            $novi_raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
+            for($i = 0; $i < 4; $i++){
+                if($stari_raspored != $novi_raspored){
+                    $promjena = true;
+                    break;
+                }
+            }
+            if($promjena){
+                $message = sprintf("novi raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s,", $novi_raspored[0], $novi_raspored[1], $novi_raspored[2], $novi_raspored[3]);
+                echo json_encode(new Message($novi_raspored, $message));
+                break;
+            }
+            usleep(10000);
+        }
+    }
+
+    function getPlayerTeams(){
+        $raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
+        $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s,", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
+        echo json_encode(new Message($raspored, $message));
     }
 }
