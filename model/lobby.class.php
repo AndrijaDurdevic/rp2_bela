@@ -3,7 +3,8 @@
 class Lobby implements JsonSerializable{
 
     protected $id;
-    protected $igraci;
+    protected $broj_igraca;
+    protected $imena_igraca;
 
     //fje:
     //dohvati sliku
@@ -11,7 +12,22 @@ class Lobby implements JsonSerializable{
 
     function __construct($id){
         $this->id = $id;
-        $this->igraci = [];
+        try
+        {
+            $db = DB::getConnection();
+            $st = $db->prepare( 'SELECT id, broj_igraca, imena_igraca FROM lobby WHERE id=:id' );
+            $st->execute( array( 'id' => $id ) );
+        }
+        catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }
+
+        $row = $st->fetch();
+
+        if( $row === false )
+            exit("trebali bi imat ovaj lobby vec alociran");
+
+        $this->broj_igraca = $row['broj_igraca'];
+        $this->imena_igraca = [];   //ne treba brijem
+        $this->imena_igraca = json_decode($row['imena_igraca']);    //rezultat(array int)
     }
 
     function __set($prop, $val) {
@@ -21,6 +37,18 @@ class Lobby implements JsonSerializable{
 
         $vars = get_object_vars($this);
         return $vars;
+    }
+
+    function dodajIgraca(){
+        $this->imena_igraca[] = $_SESSION['username'];
+        $imena_igraca = json_encode($this->imena_igraca);
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('UPDATE lobby SET imena_igraca = :imena_igraca, broj_igraca = broj_igraca + 1 WHERE id = :id');
+            $st->execute(array('imena_igraca' => $imena_igraca, 'id' => $this->id));
+        } catch (PDOException $e) {
+            exit("PDO error [update lobby]: " . $e->getMessage());
+        }
     }
 
     public static function isAvailable($id){

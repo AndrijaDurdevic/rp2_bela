@@ -96,7 +96,7 @@ try
 		'CREATE TABLE IF NOT EXISTS lobby (' .
 		'id int NOT NULL PRIMARY KEY AUTO_INCREMENT,' .
 		'broj_igraca int,' .
-		'igraci varchar(1000) NOT NULL)'
+		'imena_igraca varchar(1000) NOT NULL)'
 	);
 
 	$st->execute();

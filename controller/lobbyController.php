@@ -48,17 +48,16 @@ class lobbyController
     }
     function joinGameLobby(){
         //provjeri je li dostupna igra s tim id-em(postoji lobby i nije puna)
-        $id = $_POST['id'];
-        echo "<script>console.log('{$id}' );</script>";
         if(!Lobby::isAvailable($_POST['id'])){
             require_once __DIR__ . '/../view/lobby.php';
             return;
         }
-
         //stavi id iz posta u session
-
+        $id = $_POST['id'];
+        $_SESSION['id'] = $id;
         //stvori objekt tipa lobby sa zadanim id-em
-
+        $lobby = new Lobby($id);
+        $lobby->dodajIgraca();
         //dodaj igraca u lobby
 
         //igrac se stavi u lobby u kojem moze birat tim

@@ -35,7 +35,7 @@ class Igra implements JsonSerializable{
                 $this->id = rand(100000, 999999);
             } while ( $this->game_exists($this->id) === true);
 
-        //novi red tablice:
+                //novi red tablice games:
             //trebamo proslijedit
             $j_id = $this->id;  //id(int)
             $j_na_potezu = 1; //na_potezu(int)
@@ -68,6 +68,22 @@ class Igra implements JsonSerializable{
                 $st->execute( array('id' => $j_id, 'game_type'=>$j_game_type, 'na_potezu' => $j_na_potezu, 'mjesa' => $j_mjesa, 'auzmes' => $j_auzmes, 'imena_igraca' => $j_imena_igraca, 'rezultat_igre' => $j_rezultat_igre, 'rezultat_partije' => $j_rezultat_partije, 'rezultat_djeljenja' => $j_rezultat_djeljenja, 'zvanja' => $j_zvanja, 'karte_na_stolu' => $j_karte_na_stolu, 'karte_0' => $j_karte_0, 'karte_1' => $j_karte_1, 'karte_2' => $j_karte_2, 'karte_3' => $j_karte_3) );
             }
             catch( PDOException $e ) { exit( "PDO error [games]: " . $e->getMessage() ); }
+
+                //novi red tablice lobby:
+            //trebamo proslijedit
+            $j_id = $this->id;  //id(int)
+            $j_broj_igraca = 0; //mjesa(int)
+            $j_imena_igraca = json_encode($this->igraci);
+
+            try
+            {
+                $db = DB::getConnection();
+                $st = $db->prepare( 'INSERT INTO lobby (id, broj_igraca, imena_igraca) VALUES (:id, :broj_igraca, :imena_igraca)' );
+
+                $st->execute( array('id' => $j_id, 'broj_igraca'=>$j_broj_igraca, 'imena_igraca' => $j_imena_igraca));
+            }
+            catch( PDOException $e ) { exit( "PDO error [games]: " . $e->getMessage() ); }
+
         }
         else    //dobili smo neki legitimni id
         {
