@@ -8,13 +8,19 @@
 </head>
 <body>
 <div class="column" style="background-color: #228b22;">
-    <button type="submit" name="napraviNovu"
+    <button type="submit"
             onclick="window.location.href='login.php?rt=lobby/createGame';">napravi novu partiju</button>
     <br><br><br><br>
-    <label for="kod" style="color:white">unesi kod za pridruživanje</label><br><br>
-    <input type="text"  id="id" name="id"><br><br>
-    <button type="submit" name="join"
-            onclick="window.location.href='login.php?rt=lobby/joinGame';">Pridruži se!</button>
+    <label style="color:white">unesi kod za pridruživanje</label><br><br>
+    <form method="post" action="login.php?rt=lobby/joinGameLobby">
+        <input type="text" name="id"><br><br>
+        <input type="submit" value="join" name="join">
+    </form>
+    <!-- <form method="POST" action="login?rt=lobby/joinGameLobby.php">
+        <input type="text"  id="id" name="id"><br><br>
+        <button type="submit" name="join"
+                onclick="window.location.href='login.php?rt=lobby/joinGameLobby';">Pridruži se!</button>
+    </form> -->
 </div>
 <div class="column">
     <table>
