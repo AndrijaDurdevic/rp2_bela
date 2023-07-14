@@ -19,7 +19,7 @@
 <div class="container">
     <table>
         <tr>
-        <td class="name">ime igre</td>
+        <td class="name">id igre</td>
         <td class="players">broj igrača</td>
         </tr>
     </table>
