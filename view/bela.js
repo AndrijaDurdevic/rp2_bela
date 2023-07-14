@@ -221,6 +221,7 @@ function throwCard(card) {
     let rotaiton = Math.random() * 10 - 5;
     table.appendChild(card);
     cardTrown = true;
+    console.log("jakov");
 }
 
 function oneGame() {

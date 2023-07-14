@@ -6,49 +6,8 @@ if (isset($error))
 ?>
     <br>
     <head>
-        <title>Login Screen</title>
-        <style>
-            .container {
-                margin: auto;
-                width: 300px;
-                padding: 20px;
-                background-color: #228b22;
-            }
-
-            .container h2 {
-                text-align: center;
-                color: white;
-            }
-
-            .container label {
-                display: block;
-                margin-bottom: 10px;
-                color: white;
-            }
-
-            .container input[type="text"],
-            .container input[type="password"] {
-                width: 100%;
-                padding: 5px;
-                margin-bottom: 10px;
-                border-radius: 20%;
-                background-color: #006400;
-                color: white;
-            }
-
-            ::placeholder {
-                color: white;
-            }
-
-            .container button {
-                width: 100%;
-                padding: 10px;
-                background-color: #006400;
-                color: white;
-                border: none;
-                cursor: pointer;
-            }
-        </style>
+        <link>
+        <link rel="stylesheet" href="styles/all.css">
     </head>
     <body>
     <div class="container">

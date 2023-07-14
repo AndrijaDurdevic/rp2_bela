@@ -5,7 +5,6 @@
 <html>
 <head>
     <link rel="stylesheet" href="styles/game_lobby.css">
-    <title></title>
 </head>
 <body>
 <div class="container">
