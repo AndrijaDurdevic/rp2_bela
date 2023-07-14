@@ -14,16 +14,16 @@
 <table>
     <td>
         <div class="container">
-            <object class="inner-container1" id="team1" name="team1">
+            <div class="inner-container1" id="team1" onclick="pickedTeam(team1)">
                 <h1>tim 1</h1>
-            </object>
+            </div>
         </div>
     </td>
     <td>
         <div class="container">
-            <object class="inner-container2" id="team2" name="team2">
+            <div class="inner-container2" id="team2" onclick="pickedTeam(team2)">
                 <h1>tim 2</h1>
-            </object>
+            </div>
         </div>
     </td>
 </table>
