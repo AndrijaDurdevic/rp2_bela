@@ -70,11 +70,35 @@ function isTeamFull(team) {
     }
 }
 
+function pickedTeam (team) {
+
+    if ( team === team1) {
+        $.ajax({
+            url: 'index.php?rt=lobby/getTeam1',
+            data: {},
+            method: 'POST',
+            dataType: "json",
+            success: function (response) {
+                console.log(response.message)
+            }
+        });
+    }
+    if ( team === team2) {
+        $.ajax({
+            url: 'index.php?rt=lobby/getTeam2',
+            data: {},
+            method: 'POST',
+            dataType: "json",
+            success: function (response) {
+                console.log(response.message)
+            }
+        });
+    }
+}
 function joinTeam0() {
-    var tim = 0;
     $.ajax({
         url: "index.php?rt=lobby/setTeam",
-        data: { tim: tim },
+        data: {},
         method: "POST",
         dataType: "json",
         success: function (response) {
@@ -85,10 +109,9 @@ function joinTeam0() {
 }
 
 function joinTeam1() {
-    var tim = 1;
     $.ajax({
         url: "index.php?rt=lobby/setTeam",
-        data: { tim: tim },
+        data: {},
         method: "POST",
         dataType: "json",
         success: function (response) {

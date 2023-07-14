@@ -124,7 +124,13 @@ class lobbyController
         }
     }
 
-    public function getTeam($wantedTeam){
-        $_POST['team'] = $wantedTeam;
+    public function getTeam1(){
+        $_POST['tim'] = 0;
+        $this->setTeam();
+    }
+
+    public function getTeam2(){
+        $_POST['tim'] = 1;
+        $this->setTeam();
     }
 }

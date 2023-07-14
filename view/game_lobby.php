@@ -9,19 +9,19 @@
 <body>
 <script src="JS/game_lobby.js"></script>
 <p>
-    <?php echo $_SESSION['id'];?>
+    kod za pridruživanje: <?php echo $_SESSION['id'];?>
 </p>
 <table>
     <td>
         <div class="container">
-            <div class="inner-container1" id="team1" onclick="joinTeam0()">
+            <div class="inner-container1" id="team1" onclick="pickedTeam(team1)">
                 <h1>tim 1</h1>
             </div>
         </div>
     </td>
     <td>
         <div class="container">
-            <div class="inner-container2" id="team2" onclick="joinTeam1()">
+            <div class="inner-container2" id="team2" onclick="pickedTeam(team2)">
                 <h1>tim 2</h1>
             </div>
         </div>
