@@ -2,13 +2,14 @@ let team1 = [];
 let team2 = [];
 
 function start() {
+    console.log("barem ulazi u funkciju");
     $.ajax({
-        url : "login.php?rt=lobby/getPlayerTeams",
+        url : "index.php?rt=lobby/getPlayerTeams",
         data : {},
         method : "POST",
         dataType : "json",
         success : function(response) {
-            console.log(response.message);
+            console.log("uspjesno zvanje");
             //update_game_lobby(response.object);
         }
     });
