@@ -170,7 +170,7 @@ class Igra implements JsonSerializable{
         $j_imena_igraca = json_encode($this->imena_igraca);
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('UPDATE lobby SET imena_igraca = :imena_igraca, broj_igraca = broj_igraca + 1 WHERE id = :id');
+            $st = $db->prepare('UPDATE games SET imena_igraca = :imena_igraca WHERE id = :id');
             $st->execute(array('imena_igraca' => $j_imena_igraca, 'id' => $this->id));
         } catch (PDOException $e) {
             exit("PDO error [update lobby]: " . $e->getMessage());
@@ -198,7 +198,7 @@ class Igra implements JsonSerializable{
         $j_imena_igraca = json_encode($this->imena_igraca);
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('UPDATE lobby SET imena_igraca = :imena_igraca, broj_igraca = broj_igraca + 1 WHERE id = :id');
+            $st = $db->prepare('UPDATE games SET imena_igraca = :imena_igraca WHERE id = :id');
             $st->execute(array('imena_igraca' => $j_imena_igraca, 'id' => $this->id));
         } catch (PDOException $e) {
             exit("PDO error [update lobby]: " . $e->getMessage());

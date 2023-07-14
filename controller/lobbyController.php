@@ -102,8 +102,6 @@ class lobbyController
                     return;
                 }
             }
-        }
-        else{
             for($i = 0; $i < 4; $i += 2){
                 if($raspored[$i] == $username){
                     $igra->makni_igraca($username);
@@ -111,25 +109,45 @@ class lobbyController
                     echo json_encode(new Message($raspored, $message));
                     return;
                 }
-            } 
-        }
-
-        for($i = $tim; $i < 4; $i += 2){
-            if($raspored[$i] == '-'){
-                $igra->dodaj_igraca($username, $tim);
-                $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
-                echo json_encode(new Message($raspored, $message));
-                return;
             }
         }
+        else{
+            for($i = 0; $i < 4; $i += 2){
+                if($raspored[$i] == $username){
+                    $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
+                    echo json_encode(new Message($raspored, $message));
+                    return;
+                }
+            }
+            for($i = 1; $i < 4; $i += 2){
+                if($raspored[$i] == $username){
+                    $igra->makni_igraca($username);
+                    $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
+                    echo json_encode(new Message($raspored, $message));
+                    return;
+                }
+            }
+        }
+        $igra->dodaj_igraca($username, $tim);
+        $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
+        echo json_encode(new Message($raspored, $message));
+        return;
+        // for($i = $tim; $i < 4; $i += 2){
+        //     if($raspored[$i] == '-'){
+        //         $igra->dodaj_igraca($username, $tim);
+        //         $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
+        //         echo json_encode(new Message($raspored, $message));
+        //         return;
+        //     }
+        // }
     }
 
-    public function getTeam1(){
+    public function setTeam0(){
         $_POST['tim'] = 0;
         $this->setTeam();
     }
 
-    public function getTeam2(){
+    public function setTeam1(){
         $_POST['tim'] = 1;
         $this->setTeam();
     }

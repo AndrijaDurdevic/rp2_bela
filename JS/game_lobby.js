@@ -53,7 +53,7 @@ function update_game_lobby(pozicija) {
 
 function start() {
     $.ajax({
-        url: "index.php?rt=lobby/setTeam",
+        url: "index.php?rt=lobby/getPlayerTeams",
         data: {},
         method: "POST",
         dataType: "json",
@@ -74,7 +74,7 @@ function pickedTeam (team) {
 
     if ( team === team1) {
         $.ajax({
-            url: 'index.php?rt=lobby/getTeam1',
+            url: 'index.php?rt=lobby/setTeam0',
             data: {},
             method: 'POST',
             dataType: "json",
@@ -85,7 +85,7 @@ function pickedTeam (team) {
     }
     if ( team === team2) {
         $.ajax({
-            url: 'index.php?rt=lobby/getTeam2',
+            url: 'index.php?rt=lobby/setTeam1',
             data: {},
             method: 'POST',
             dataType: "json",
@@ -95,31 +95,31 @@ function pickedTeam (team) {
         });
     }
 }
-function joinTeam0() {
-    $.ajax({
-        url: "index.php?rt=lobby/setTeam",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function (response) {
-            console.log(response.message);
-            update_game_lobby(response.object);
-        }
-    });
-}
+// function joinTeam0() {
+//     $.ajax({
+//         url: "index.php?rt=lobby/setTeam0",
+//         data: {},
+//         method: "POST",
+//         dataType: "json",
+//         success: function (response) {
+//             console.log(response.message);
+//             update_game_lobby(response.object);
+//         }
+//     });
+// }
 
-function joinTeam1() {
-    $.ajax({
-        url: "index.php?rt=lobby/setTeam",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function (response) {
-            console.log(response.message);
-            update_game_lobby(response.object);
-        }
-    });
-}
+// function joinTeam1() {
+//     $.ajax({
+//         url: "index.php?rt=lobby/setTeam1",
+//         data: {},
+//         method: "POST",
+//         dataType: "json",
+//         success: function (response) {
+//             console.log(response.message);
+//             update_game_lobby(response.object);
+//         }
+//     });
+// }
 
 
 
