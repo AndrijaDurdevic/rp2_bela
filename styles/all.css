@@ -3,6 +3,13 @@ body {
     background-color: #006400;
     margin: 0;
     font-family: "Lato", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    height: 80%;
 }
 button {
     width: 100px;
@@ -25,7 +32,7 @@ button:hover {
     margin: 30px;
     width: 300px;
     height: 300px;
-    padding: 20px;
+    padding: 40px;
     display: inline-block;
     background-color: #003300;
     border-radius: 20px;
@@ -71,4 +78,5 @@ input[type=submit]:hover {
 ::placeholder {
     color: white;
 }
+
 

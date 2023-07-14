@@ -1,0 +1,7 @@
+@import "all.css";
+.footer1 {
+    width: 100%;
+    height: 10%;
+    background-color: red;
+    color: #fff;
+}
