@@ -8,7 +8,7 @@ class Igra implements JsonSerializable{
     //protected $spil; //tip Spil
     protected $partija_pobjeda; // 501, 701, 1001
     protected $dupla; //bool jel se pise +2 ako protivnik ima < 501
-    protected $igraci; //string ime[4]
+    protected $imena_igraca; //string ime[4]
     protected $id;
 
 
@@ -28,7 +28,7 @@ class Igra implements JsonSerializable{
             //$this->spil = new Spil();
             $this->partija_pobjeda = 1001;
             $this->dupla = false;
-            $this->igraci = array('-','-','-','-');
+            $this->imena_igraca = array('-','-','-','-');
 
             $this->id = 0;
             do {
@@ -46,7 +46,7 @@ class Igra implements JsonSerializable{
             $j_game_type = 1; //1 - public, 0 - private
             $j_mjesa = 0; //mjesa(int)
             $j_auzmes = 0; //auzmes(int)
-            $j_imena_igraca = json_encode($this->igraci);  //imena(array string)
+            $j_imena_igraca = json_encode($this->imena_igraca);  //imena(array string)
             $j_rezultat_igre = json_encode($this->rezultat);    //rezultat(array int)
             $rezultat_partije = [];   //zvanja(array int)
             $j_rezultat_partije = json_encode($rezultat_partije);   //zvanja(array int)
@@ -77,7 +77,7 @@ class Igra implements JsonSerializable{
             //trebamo proslijedit
             $j_id = $this->id;  //id(int)
             $j_broj_igraca = 0; //mjesa(int)
-            $j_imena_igraca = json_encode($this->igraci);
+            $j_imena_igraca = json_encode($this->imena_igraca);
 
             try
             {
@@ -106,9 +106,9 @@ class Igra implements JsonSerializable{
             if( $row === false )
                 exit("trebali bi imat ovu igru vec alociranu");
 
-            $this->igraci = [];
+            $this->imena_igraca = [];
             $this->rezultat = [];
-            $this->igraci = json_decode($row['imena_igraca']);  //imena(array string)
+            $this->imena_igraca = json_decode($row['imena_igraca']);  //imena(array string)
             $this->rezultat = json_decode($row['rezultat_igre']);    //rezultat(array int)
 
 
@@ -125,7 +125,7 @@ class Igra implements JsonSerializable{
     }
 
     function getIgraci(){
-        return $this->igraci;
+        return $this->imena_igraca;
     }
     function getId(){
         return $this->id;
@@ -155,10 +155,54 @@ class Igra implements JsonSerializable{
         $vars = get_object_vars($this);
         return $vars;
     }
-    function dodaj_igraca($ime){
-        //ovo nije dobro - treba stavit na ispravnu poziciju u bazi
-        if(count($this->igraci) > 4) return false;
-        array_push($this->igraci, $ime);
+    function dodaj_igraca($ime, $tim){
+        $uspio_ubaciti = false;
+        //ovisno koj je tim provjeravas prvo manju pa vecu poziciju
+        for($i = $tim; $i < 4; $i += 2){    //smart guy
+            if($this->imena_igraca[$i] == '-'){
+                $this->imena_igraca[$i] = $_SESSION['username'];
+                $uspio_ubaciti = true;
+                break;
+            }
+        }
+        if(!$uspio_ubaciti) return false;
+
+        $j_imena_igraca = json_encode($this->imena_igraca);
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('UPDATE lobby SET imena_igraca = :imena_igraca, broj_igraca = broj_igraca + 1 WHERE id = :id');
+            $st->execute(array('imena_igraca' => $j_imena_igraca, 'id' => $this->id));
+        } catch (PDOException $e) {
+            exit("PDO error [update lobby]: " . $e->getMessage());
+        }
+        return true;
+    }
+
+    public function makni_igraca($ime){
+        $uspio_maknuti = false;
+        for($i = 0; $i < 4; $i++){
+            if($this->imena_igraca[$i] == $ime){
+                if($i > 2){
+                    $this->imena_igraca[$i] = '-';
+                    $uspio_maknuti = true;
+                }
+                else{
+                    $this->imena_igraca[$i] = $this->imena_igraca[$i + 2];
+                    $this->imena_igraca[$i + 2] = '-';
+                    $uspio_maknuti = true;
+                }
+            }
+        }
+        if(!$uspio_maknuti) return false;
+
+        $j_imena_igraca = json_encode($this->imena_igraca);
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('UPDATE lobby SET imena_igraca = :imena_igraca, broj_igraca = broj_igraca + 1 WHERE id = :id');
+            $st->execute(array('imena_igraca' => $j_imena_igraca, 'id' => $this->id));
+        } catch (PDOException $e) {
+            exit("PDO error [update lobby]: " . $e->getMessage());
+        }
         return true;
     }
 

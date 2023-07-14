@@ -100,4 +100,39 @@ class lobbyController
         echo json_encode(new Message($raspored, $message));
         die();
     }
+
+    public function setTeam(){
+        $username = $_SESSION['username'];
+        $tim = $_POST['tim'];
+        $raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
+        $igra = new Igra(-1, -1, -1, -1, $_SESSION['id']);
+        //ako je igrac u drugom timu nemoj napraviti nista
+        if($tim == 0){
+            for($i = 1; $i < 4; $i += 2){
+                if($raspored[$i] == $username) return;
+            }
+        }
+        else{
+            for($i = 0; $i < 4; $i += 2){
+                if($raspored[$i] == $username){
+                    //TODO
+                    $igra->makni_igraca($username);
+                    return;
+                }
+            } 
+        }
+
+        for($i = 0; $i < 4; $i += 2){
+            if($raspored[$i] == $username){
+                //TODO
+                $igra->dodaj_igraca($username, $tim);
+                return;
+            }
+        } 
+
+
+        //ako je igrac u tom timu vec makni ga
+
+        //inace ga ubaci u tim
+    }
 }
