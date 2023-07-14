@@ -1,4 +1,3 @@
-<?php require_once __DIR__ . '/_header_default.php'; ?>
 <?php if(isset($error))
     echo '<div class="incorrect">' . $error . '</div>';
 ?>

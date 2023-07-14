@@ -1,5 +1,3 @@
-<?php require_once __DIR__ . '/_header_default.php'; ?>
-
 <h1>
     &#x2705; <br>
     Registration completed successfully.<br><br>
