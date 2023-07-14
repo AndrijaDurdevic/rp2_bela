@@ -178,10 +178,10 @@ class Igra implements JsonSerializable{
         return true;
     }
 
-    public function makni_igraca($ime){
+    public function makni_igraca($username){
         $uspio_maknuti = false;
         for($i = 0; $i < 4; $i++){
-            if($this->imena_igraca[$i] == $ime){
+            if($this->imena_igraca[$i] == $username){
                 if($i > 2){
                     $this->imena_igraca[$i] = '-';
                     $uspio_maknuti = true;
