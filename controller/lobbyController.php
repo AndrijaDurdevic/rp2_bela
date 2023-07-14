@@ -43,8 +43,12 @@ class lobbyController
 
         //dodaj igraca u lobby
 
+        $igra = new Igra($_POST['privatnost'], $_POST['dupla'], $_POST['max_bodova'], $_POST['max_pobjeda']);
+        $id = $igra->getId();
+        $lobby = new Lobby($id);
+        $lobby->dodajIgraca();
 
-        require_once __DIR__ . '/../view/create_game.php';
+        require_once __DIR__ . '/../view/game_lobby.php';
     }
 
 

@@ -17,7 +17,7 @@ class Igra implements JsonSerializable{
     //load($id); bazu podataka
     //dodaj_igraca()
 
-    function __construct($game_type = 'public', $dupla = 1, $max_bodova = 1001, $max_pobjeda = 2,$id = -1){
+    function __construct($game_type = 0, $dupla = 1, $max_bodova = 1001, $max_pobjeda = 2, $id = -1){
     
         if($id == -1)
         {
@@ -38,6 +38,10 @@ class Igra implements JsonSerializable{
                 //novi red tablice games:
             //trebamo proslijedit
             $j_id = $this->id;  //id(int)
+            $j_game_type = $game_type;
+            $j_dupla = $dupla;
+            $j_max_bodova = $max_bodova;
+            $j_max_pobjeda = $max_pobjeda;
             $j_na_potezu = 1; //na_potezu(int)
             $j_game_type = 1; //1 - public, 0 - private
             $j_mjesa = 0; //mjesa(int)
@@ -63,9 +67,9 @@ class Igra implements JsonSerializable{
             try
             {
                 $db = DB::getConnection();
-                $st = $db->prepare( 'INSERT INTO games (id, game_type, na_potezu, mjesa, auzmes, imena_igraca, rezultat_igre, rezultat_partije, rezultat_djeljenja, zvanja, karte_na_stolu, karte_0, karte_1, karte_2, karte_3) VALUES (:id, :game_type, :na_potezu, :mjesa, :auzmes, :imena_igraca, :rezultat_igre, :rezultat_partije, :rezultat_djeljenja, :zvanja, :karte_na_stolu, :karte_0, :karte_1, :karte_2, :karte_3)' );
+                $st = $db->prepare( 'INSERT INTO games (id, game_type, dupla, max_bodova, max_pobjeda, na_potezu, mjesa, auzmes, imena_igraca, rezultat_igre, rezultat_partije, rezultat_djeljenja, zvanja, karte_na_stolu, karte_0, karte_1, karte_2, karte_3) VALUES (:id, :game_type, :dupla, :max_bodova, :max_pobjeda, :na_potezu, :mjesa, :auzmes, :imena_igraca, :rezultat_igre, :rezultat_partije, :rezultat_djeljenja, :zvanja, :karte_na_stolu, :karte_0, :karte_1, :karte_2, :karte_3)' );
 
-                $st->execute( array('id' => $j_id, 'game_type'=>$j_game_type, 'na_potezu' => $j_na_potezu, 'mjesa' => $j_mjesa, 'auzmes' => $j_auzmes, 'imena_igraca' => $j_imena_igraca, 'rezultat_igre' => $j_rezultat_igre, 'rezultat_partije' => $j_rezultat_partije, 'rezultat_djeljenja' => $j_rezultat_djeljenja, 'zvanja' => $j_zvanja, 'karte_na_stolu' => $j_karte_na_stolu, 'karte_0' => $j_karte_0, 'karte_1' => $j_karte_1, 'karte_2' => $j_karte_2, 'karte_3' => $j_karte_3) );
+                $st->execute( array('id' => $j_id, 'game_type'=>$j_game_type, 'dupla'=>$j_dupla, 'max_bodova'=>$j_max_bodova, 'max_pobjeda'=>$j_max_pobjeda, 'na_potezu' => $j_na_potezu, 'mjesa' => $j_mjesa, 'auzmes' => $j_auzmes, 'imena_igraca' => $j_imena_igraca, 'rezultat_igre' => $j_rezultat_igre, 'rezultat_partije' => $j_rezultat_partije, 'rezultat_djeljenja' => $j_rezultat_djeljenja, 'zvanja' => $j_zvanja, 'karte_na_stolu' => $j_karte_na_stolu, 'karte_0' => $j_karte_0, 'karte_1' => $j_karte_1, 'karte_2' => $j_karte_2, 'karte_3' => $j_karte_3) );
             }
             catch( PDOException $e ) { exit( "PDO error [games]: " . $e->getMessage() ); }
 
@@ -122,6 +126,9 @@ class Igra implements JsonSerializable{
 
     function getIgraci(){
         return $this->igraci;
+    }
+    function getId(){
+        return $this->id;
     }
 
 
