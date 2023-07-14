@@ -14,8 +14,8 @@
             <label for="duplo">duplo</label>
         </p>
         <p>
-            <input type="radio" id="ništa" name="radio" value="ništa">
-            <label for="ništa">ništa</label>
+            <input type="radio" id="obicno" name="radio" value="obicno">
+            <label for="obicno">obicno</label>
         </p>
 
         <p>
@@ -24,6 +24,13 @@
                 <option value="501">501</option>
                 <option value="701">701</option>
                 <option value="1001">1001</option>
+            </select>
+
+            <label for="dropdown">max pobjeda:</label>
+            <select id="max_pobjeda" name="max_bodovi">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
             </select>
         </p>
 
