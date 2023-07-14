@@ -12,7 +12,7 @@
             <td>
                 <div class="container">
                     <button type="submit"
-                            onclick="window.location.href='login.php?rt=lobby/createGameLobby';">napravi novu
+                            onclick="window.location.href='login.php?rt=lobby/createGame';">napravi novu
                         partiju
                     </button>
                     <br><br><br><br>
