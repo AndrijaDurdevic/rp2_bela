@@ -155,12 +155,12 @@ class Igra implements JsonSerializable{
         $vars = get_object_vars($this);
         return $vars;
     }
-    function dodaj_igraca($ime, $tim){
+    public function dodaj_igraca($ime, $tim){
         $uspio_ubaciti = false;
         //ovisno koj je tim provjeravas prvo manju pa vecu poziciju
         for($i = $tim; $i < 4; $i += 2){    //smart guy
             if($this->imena_igraca[$i] == '-'){
-                $this->imena_igraca[$i] = $_SESSION['username'];
+                $this->imena_igraca[$i] = $ime;
                 $uspio_ubaciti = true;
                 break;
             }

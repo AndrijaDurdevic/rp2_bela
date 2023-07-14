@@ -96,29 +96,32 @@ class lobbyController
         //ako je igrac u drugom timu nemoj napraviti nista
         if($tim == 0){
             for($i = 1; $i < 4; $i += 2){
-                if($raspored[$i] == $username) return;
+                if($raspored[$i] == $username){
+                    $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
+                    echo json_encode(new Message($raspored, $message));
+                    return;
+                }
             }
         }
         else{
             for($i = 0; $i < 4; $i += 2){
                 if($raspored[$i] == $username){
-                    //TODO
                     $igra->makni_igraca($username);
+                    $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
+                    echo json_encode(new Message($raspored, $message));
                     return;
                 }
             } 
         }
 
-        for($i = 0; $i < 4; $i += 2){
-            if($raspored[$i] == $username){
-                //TODO
+        for($i = $tim; $i < 4; $i += 2){
+            if($raspored[$i] == '-'){
                 $igra->dodaj_igraca($username, $tim);
+                $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
+                echo json_encode(new Message($raspored, $message));
                 return;
             }
-        } 
-        $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
-        echo json_encode(new Message($raspored, $message));
-
+        }
     }
 
     public function getTeam(){

@@ -63,7 +63,7 @@ function isTeamFull(team) {
 function joinTeam0() {
     var tim = 0;
     var data = {
-        tim: tim.value // Assuming `tim` is an input element
+        tim: tim // Assuming `tim` is an input element
     };
     console.log("try join team 0");
     $.ajax({
@@ -82,7 +82,7 @@ function joinTeam1() {
     console.log("try join team 1");
     var tim = 1;
     var data = {
-        tim: tim.value // Assuming `tim` is an input element
+        tim: tim // Assuming `tim` is an input element
     };
 
     $.ajax({
@@ -96,6 +96,7 @@ function joinTeam1() {
         }
     });
 }
+
 
 
 function main() {
