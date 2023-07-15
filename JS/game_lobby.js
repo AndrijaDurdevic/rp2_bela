@@ -121,7 +121,9 @@ function pickedTeam (team) {
 //     });
 // }
 
-
+function otvoriBelaHtml(){
+    window.location.href = "view/bela.html";
+}
 
 
 function main() {

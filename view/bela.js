@@ -10,18 +10,18 @@ let cardsAtStart = [
 
 
 
-//player hands
+//player hands iz baze
 let your = [];
 let enemy1 = [];
 let ally = [];
 let enemy2 = [];
 
 let pointsWe = 0;
-
 let pointsThey = 0;
 
 let dealer = 1;
 
+//dealer+1
 let currentOnTurn = 2;
 
 let adutOptions = ['../images/herc.png', '../images/karo.png', '../images/pik.png', '../images/tref.png', '../images/pass.png'];
@@ -50,11 +50,32 @@ function shuffleDeck(array) {
     return array;
 }
 
-function selectCalls() {
-    let you = document.getElementById("your-hand");
+
+
+//ovdje se dodjeljuju karte igracima
+function dealCards(cards) {
+    for (let i = 0; i < 6; i++) {
+        your.push(cards[0]);
+        cards.shift();
+    }
+    for (let i = 6; i < 12; i++) {
+        enemy1.push(cards[0]);
+        cards.shift();
+    }
+    for (let i = 12; i < 18; i++) {
+        ally.push(cards[0]);
+        cards.shift();
+    }
+    for (let i = 18; i < 24; i++) {
+        enemy2.push(cards[0]);
+        cards.shift();
+    }
 }
 
+//tu je vecina
 function displayHands() {
+
+    //uzme elemente iz bela.html preko id
     let you = document.getElementById("your-hand");
     let right = document.getElementById("opponent1");
     let top = document.getElementById("ally-hand");
@@ -66,6 +87,8 @@ function displayHands() {
     top.innerHTML = "";
     left.innerHTML = "";
 
+
+    //ovaj for je za prikazivanje slika karata i animacije
     for (let i = 0; i < your.length; i++) {
         let img = document.createElement("img");
         img.src = your[i];
@@ -89,6 +112,7 @@ function displayHands() {
         you.appendChild(img);
     }
 
+    //ovi forovi su za ostale igrace
     for (let i = 0; i < enemy1.length; i++) {
         let img = document.createElement("img");
         img.src = "../images/cardBack.jpg";
@@ -107,25 +131,9 @@ function displayHands() {
     }
 }
 
-function dealCards(cards) {
-    for (let i = 0; i < 6; i++) {
-        your.push(cards[0]);
-        cards.shift();
-    }
-    for (let i = 6; i < 12; i++) {
-        enemy1.push(cards[0]);
-        cards.shift();
-    }
-    for (let i = 12; i < 18; i++) {
-        ally.push(cards[0]);
-        cards.shift();
-    }
-    for (let i = 18; i < 24; i++) {
-        enemy2.push(cards[0]);
-        cards.shift();
-    }
-}
 
+
+//ova funkcija se treba odvijati u fazi izbora aduta
 function pickAdut() {
     // Create the container div
     let container = document.createElement("div");
@@ -178,6 +186,13 @@ function pickAdut() {
     document.getElementById("table").appendChild(container);
 }
 
+//u ovoj funkciji ce bit ono s desnim klikom na karte u fazi zvanja i za zvanje bele
+function selectCalls() {
+    let you = document.getElementById("your-hand");
+}
+
+
+//ova funkcija ce prikazazi sliku aduta na ploci kada je odabran
 function displayAdut(adut) {
     let image = document.createElement("img");
     image.style.width = "50px";
@@ -186,6 +201,8 @@ function displayAdut(adut) {
     document.getElementById("table").appendChild(image);
 }
 
+
+//kada se odabere adut onda se prikaze i talon
 function deal2Cards(cards) {
     for (let i = 24; i < 26; i++) {
         your.push(cards[0]);
@@ -205,15 +222,23 @@ function deal2Cards(cards) {
     }
 }
 
+//ova funkcija je jedno bacanje u rundi
 function oneTurn(cards) {
-    if (adut != "none" && currentTurn == 9) {
+    //odabran je adut ali igra jos nije pocela
+    if (adut !== "none" && currentTurn === 9) {
         deal2Cards(cards);
+    //nije odabran adut
     }
-    if (adut == "none" && currentTurn == 9) {
+    if (adut === "none" && currentTurn === 9) {
         pickAdut();
+    }
+    //odabran je adut i ti si na potezu
+    if (adut !== "none" && currentTurn !== 9){
+
     }
 }
 
+//ovo bi trebala bit animacija bacanja
 function throwCard(card) {
     let table = document.getElementById("table");
     let targetX = table.innerWidth;
@@ -221,10 +246,13 @@ function throwCard(card) {
     let rotaiton = Math.random() * 10 - 5;
     table.appendChild(card);
     cardTrown = true;
-    console.log("jakov");
 }
 
+//ova funkcija je main, ti razmisli kak bi to tocno trebalo funkcionirati.
+// Ja sam ovo sebi za testiranje napravio kao jednu pratiju do 162 ali nije radilo..
+//displayHands() se treba pozvati svakom korisniku kad god neko baci kartu
 function oneGame() {
+
     currentTurn = 9;
     let cards = cardsAtStart;
     dealer = (dealer + 1) % 4;

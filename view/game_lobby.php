@@ -26,6 +26,9 @@
             </div>
         </div>
     </td>
+    <td>
+        <button onclick="otvoriBelaHtml()">zapocni igru</button>
+    </td>
 </table>
 </body>
 </html>
