@@ -33,7 +33,6 @@ class Dijeljenje implements JsonSerializable{
         if(property_exists($this, $prop)) $this->$prop = $val;
     }
     public function jsonSerialize() {
-
         $vars = get_object_vars($this);
         return $vars;
     }

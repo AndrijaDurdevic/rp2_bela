@@ -62,6 +62,7 @@ try
 	$st = $db->prepare( 
 		'CREATE TABLE IF NOT EXISTS games (' .
 		'id int PRIMARY KEY,' .
+		'faza int,' .
 		'game_type int,' .
 		'dupla int,' .
 		'max_bodova int,' .
@@ -69,6 +70,7 @@ try
 		'na_potezu int NOT NULL,' .
 		'mjesa int NOT NULL,' .
 		'auzmes int NOT NULL,' .
+		'adut varchar(1) NOT NULL,' .
 		'imena_igraca varchar(1000) NOT NULL,' .
 		'rezultat_igre varchar(500) NOT NULL,' .
 		'rezultat_partije varchar(500) NOT NULL,' .

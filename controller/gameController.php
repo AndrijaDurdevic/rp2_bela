@@ -4,44 +4,100 @@ require_once __DIR__ . '/../model/spil.class.php';
 require_once __DIR__ . '/../model/karta.class.php';
 require_once __DIR__ . '/../model/partija.class.php';
 require_once __DIR__ . '/../model/igra.class.php';
+require_once __DIR__ . '/../model/message.class.php';
 
 class GameController
 {
-    //po jedna metoda za sve bitnije faze(trenutke igre)
+    //faze igre
+    //prvo se djele karte(6)
+    //redom igraci zovu boju
+    //neka animacija za zvanja(komp sam prepoznaje ko ima zvanje)
+        //(mislim da bi se moglo i prek long poolinga)(selektiras karte pa onda posaljes zahtjev)(mozda kasnije implementirat)
+    //podjele se jos dvije karte
+    //ako nisi na redu preko long poolinga cekaj svoj red ako jesi na redu baci kartu
+    //ako je netko bacio cetvrtu kartu 
+    //preko long poolinga odigraj 9. krug da svi dobe zadnju bacenu kartu
+    //djeljenje je zavrsilo, azuriraj tablicu
+    //ako nije kraj partije ponavljaj
+    //ako je kraj partije azuriraj tablicu, ako je kraj igre prekini
+
+
+    //ova klasa zapravo ima samo index i ajax upite
+
     function index(){
-        if(isset($_SESSION['username']))
-        {
-            // $name = $_SESSION['username'];
-            // // $user = $ls->getUserByUsername($name);
-            // // $userId = $user->id;
-            // // $myQuacks = array();
-            // // $myQuacks = $ls->getAllQuacksByUser($userId);
-            // require_once __DIR__ . '/../view/lobby.php';
+        $this->podijeliKarte();
+        if(isset($_SESSION['username'])){
+            require_once __DIR__ . '/../view/bela.php';
         }
     }
 
-    function dijeljenje(){
-        //pusta animaciju ako ju implementiramo, mozda cak i zabavne optimizacije mjesanja
-        //prosljeduje prema zvanju aduta
+    function podijeliKarte(){
+        if(Igra::dohvati_fazu($_SESSION['id']) > 1) return;
+        //ako je faza igre > 1, return
+        //napravi novi spil karata, promjesaj ga, podjeli
+        $spil = new Spil();
+        $spil->promjesajKarte();
+        $igra = new Igra(-1, -1, -1, -1, $_SESSION['id']);
+        $igra->podijeliKarte($spil->getKarte());
     }
-    
-    //zvanje aduta
-    function zvanje_aduta(){
-        //treba znat ko je mjesao da zna je li obavezno zvanje
-        //vraca boju ili x
-    }
-    
-    //zvanje
-    function zvanje(){
-        //mode u kojem se selektiraju karte
-        //treba posebna logika za slucaj kad postoji vise od jednog zvanja
-        //prepoznaj kad je zvanje ostvareno i dopusti jos ocitavanja dok ne prestane bit zvanje
-    }
-    
-    //potez
-    function odradiPotez(){
 
+    function initGame() {
+        $game_info = Igra::dohvati_igru($_SESSION['id']);
+        $player_game_info = [];
+    
+        $player_game_info['faza'] = $game_info['faza'];
+        $player_game_info['dupla'] = $game_info['dupla'];
+        $player_game_info['max_bodova'] = $game_info['max_bodova'];
+        $player_game_info['max_pobjeda'] = $game_info['max_pobjeda'];
+        $player_game_info['na_potezu'] = $game_info['na_potezu'];
+        $player_game_info['mjesa'] = $game_info['mjesa'];
+        $player_game_info['imena_igraca'] = json_decode($game_info['imena_igraca']);
+        $player_game_info['rezultat_igre'] = json_decode($game_info['rezultat_igre']);
+        $player_game_info['rezultat_partije'] = json_decode($game_info['rezultat_partije']);
+        $player_game_info['rezultat_djeljenja'] = json_decode($game_info['rezultat_djeljenja']);
+        $player_game_info['zvanja'] = json_decode($game_info['zvanja']);
+        $player_game_info['karte_stol'] = json_decode($game_info['karte_na_stolu']);
+    
+        // Find the index of the player's name in the array
+        $index = 0;
+        for($index = 0; $index<4; $index++){
+            if($player_game_info['imena_igraca'][$index] == $_SESSION['username'])
+                break;
+        }
+        if ($index < 4) {
+            $index_igraca = "karte_".$index;
+            if ($player_game_info['faza'] < 2) {
+                // Only take the first 6 cards
+                $player_game_info['karte_igrac'] = array_slice(json_decode($game_info[$index_igraca]), 0, 6);
+            } else {
+                $player_game_info['karte_igrac'] = $game_info[$index_igraca];
+            }
+    
+            $message = "neka poruka";
+            echo json_encode(new Message($player_game_info, $message));
+        } else {
+            // Player not found in the game
+            echo json_encode(new Message(null, "Nema korisnika u igri."));
+        }
     }
+    
+
+    // function dijeljenje(){
+    // }
+    
+    // //zvanje aduta
+    // function zvanje_aduta(){
+    // }
+    
+    // //zvanje
+    // function zvanje(){
+        
+    // }
+    
+    // //potez
+    // function odradiPotez(){
+
+    // }
 
     
     //cekaj potez - preko long poolinga

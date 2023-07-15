@@ -1,0 +1,355 @@
+let cardsAtStart = [
+    'images/ah.jpg', 'images/at.jpg', 'images/ak.jpg', 'images/ap.jpg',
+    'images/kh.jpg', 'images/kt.jpg', 'images/kk.jpg', 'images/kp.jpg',
+    'images/bh.jpg', 'images/bt.jpg', 'images/bk.jpg', 'images/bp.jpg',
+    'images/jh.jpg', 'images/jt.jpg', 'images/jk.jpg', 'images/jp.jpg',
+    'images/xh.jpg', 'images/xt.jpg', 'images/xk.jpg', 'images/xp.jpg',
+    'images/9h.jpg', 'images/9t.jpg', 'images/9k.jpg', 'images/9p.jpg',
+    'images/8h.jpg', 'images/8t.jpg', 'images/8k.jpg', 'images/8p.jpg',
+    'images/7h.jpg', 'images/7t.jpg', 'images/7k.jpg', 'images/7p.jpg'];
+
+//player hands iz baze
+//nikad ne primamo tude karte nego samo svoje i one na stolu
+let your = [];
+let enemy1 = [];
+let ally = [];
+let enemy2 = [];
+
+//sve se moze nac u bazi i azurirat prikladno(potrebna i nulinicijalizacija jer se prvi kruag na_redu koristi za biranje aduta)
+let pointsWe = 0;
+let pointsThey = 0;
+let dealer = 1;
+//dealer+1
+let currentOnTurn = 2;
+let adut = 'none';
+
+let adutOptions = ['images/herc.png', 'images/karo.png', 'images/pik.png', 'images/tref.png', 'images/pass.png'];
+
+
+let roundOver = false;
+
+//vjvr bi bilo korisno cuvat poziciju u ovom (pa se moze usporedivat u tablici s na_redu)
+let yourTurn = true;
+
+//ne treba mislim nego samo posaljemo ajax zahtjev da se karta baci
+let cardTrown = false;
+
+let currentTurn = 9;
+
+//slicno samo pozicija igraca na stolu ne mora bit 1 i mora se kontaktirat server
+function isYourTurn (currentOnTurn) {
+    if (currentOnTurn == 1){
+        yourTurn = true;
+    }
+}
+
+//ovo nije tu nego unutar klase Karte
+function shuffleDeck(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+
+//analogon ovom je valjda dohvati vlastite karte s baze
+//ovdje se dodjeljuju karte igracima
+function dealCards(cards) {
+    for (let i = 0; i < 6; i++) {
+        your.push(cards[0]);
+        cards.shift();
+    }
+    for (let i = 6; i < 12; i++) {
+        enemy1.push(cards[0]);
+        cards.shift();
+    }
+    for (let i = 12; i < 18; i++) {
+        ally.push(cards[0]);
+        cards.shift();
+    }
+    for (let i = 18; i < 24; i++) {
+        enemy2.push(cards[0]);
+        cards.shift();
+    }
+}
+
+//tu je vecina
+function displayHands() {
+
+    //uzme elemente iz bela.html preko id
+    let you = document.getElementById("your-hand");
+    let right = document.getElementById("opponent1");
+    let top = document.getElementById("ally-hand");
+    let left = document.getElementById("opponent2");
+
+    //remove all cards from display
+    you.innerHTML = "";
+    right.innerHTML = "";
+    top.innerHTML = "";
+    left.innerHTML = "";
+
+
+    //ok! moze se zadrzat puno ali se treba nekak ishendlat broj karata u tudim rukama(neki array za to bi bio ok)
+    //ovaj for je za prikazivanje slika karata i animacije
+    for (let i = 0; i < your.length; i++) {
+        let img = document.createElement("img");
+        img.src = your[i];
+        img.id = your[i];
+        img.addEventListener("mouseover", function () {
+            img.style.transform = "scale(1.2)";
+            img.style.border = "2px solid yellow";
+        })
+        img.addEventListener("mouseout", function () {
+            // Remove zoom effect on hover
+            img.style.transform = "scale(1)";
+            img.style.border = "none";
+        });
+        img.addEventListener("click", function (){
+            if (yourTurn == true && adut != "none" && cardTrown == false){
+                you.removeChild(img);
+                throwCard(img);
+                img.removeEventListener("mouseover");
+            }
+        })
+        you.appendChild(img);
+    }
+
+    //ovi forovi su za ostale igrace
+    for (let i = 0; i < enemy1.length; i++) {
+        let img = document.createElement("img");
+        img.src = "images/cardBack.jpg";
+        right.appendChild(img);
+    }
+    for (let i = 0; i < ally.length; i++) {
+        let img = document.createElement("img");
+        img.src = "images/cardBack.jpg";
+        top.appendChild(img);
+    }
+
+    for (let i = 0; i < enemy1.length; i++) {
+        let img = document.createElement("img");
+        img.src = "images/cardBack.jpg";
+        left.appendChild(img);
+    }
+}
+
+
+//izgleda ok
+//ova funkcija se treba odvijati u fazi izbora aduta
+function pickAdut() {
+    // Create the container div
+    let container = document.createElement("div");
+    container.style.width = "255px";
+    container.style.height = "50px";
+    container.style.background = "none";
+    container.style.display = "flex";
+
+    let text = document.createElement("div");
+    text.style.color = "black";
+    text.style.marginRight = "10px";
+    text.textContent = "odaberi aduta";
+
+    document.getElementById("table").appendChild(text);
+
+    // Loop through the image URLs array and create image elements
+    for (let i = 0; i < adutOptions.length; i++) {
+        let image = document.createElement("img");
+        image.src = adutOptions[i];
+        image.style.width = "50px";
+        image.style.height = "50px";
+
+        image.id = adutOptions[i];
+
+        image.addEventListener("click", function () {
+            if (image.id != "images/pass.png") {
+                adut = image.id;
+            } else {
+                //sljedeci igrac bira aduta
+            }
+
+            document.getElementById("table").removeChild(container);
+            document.getElementById("table").removeChild(text);
+        });
+        image.addEventListener("mouseover", function () {
+            image.style.transform = "scale(1.2)";
+            image.style.border = "2px solid yellow";
+        })
+        image.addEventListener("mouseout", function () {
+            // Remove zoom effect on hover
+            image.style.transform = "scale(1)";
+            image.style.border = "none";
+        });
+
+        // Append the image to the container
+        container.appendChild(image);
+    }
+
+    // Append the container to the document body or any desired parent element
+    document.getElementById("table").appendChild(container);
+}
+
+//u ovoj funkciji ce bit ono s desnim klikom na karte u fazi zvanja i za zvanje bele
+function selectCalls() {
+    let you = document.getElementById("your-hand");
+}
+
+
+//ova funkcija ce prikazazi sliku aduta na ploci kada je odabran
+function displayAdut(adut) {
+    let image = document.createElement("img");
+    image.style.width = "50px";
+    image.style.height = "50px";
+    image.src = adut;
+    document.getElementById("table").appendChild(image);
+}
+
+
+//kada se odabere adut onda se prikaze i talon
+function deal2Cards(cards) {
+    for (let i = 24; i < 26; i++) {
+        your.push(cards[0]);
+        cards.shift();
+    }
+    for (let i = 26; i < 28; i++) {
+        enemy1.push(cards[0]);
+        cards.shift();
+    }
+    for (let i = 28; i < 30; i++) {
+        ally.push(cards[0]);
+        cards.shift();
+    }
+    for (let i = 30; i < 32; i++) {
+        enemy2.push(cards[0]);
+        cards.shift();
+    }
+}
+
+//ova funkcija je jedno bacanje u rundi
+function oneTurn(cards) {
+    //odabran je adut ali igra jos nije pocela
+    if (adut !== "none" && currentTurn === 9) {
+        deal2Cards(cards);
+    //nije odabran adut
+    }
+    if (adut === "none" && currentTurn === 9) {
+        pickAdut();
+    }
+    //odabran je adut i ti si na potezu
+    if (adut !== "none" && currentTurn !== 9){
+
+    }
+}
+
+//ovo bi trebala bit animacija bacanja
+function throwCard(card) {
+    let table = document.getElementById("table");
+    let targetX = table.innerWidth;
+    let targetY = table.innerHeight;
+    let rotaiton = Math.random() * 10 - 5;
+    table.appendChild(card);
+    cardTrown = true;
+}
+
+//ova funkcija je main, ti razmisli kak bi to tocno trebalo funkcionirati.
+// Ja sam ovo sebi za testiranje napravio kao jednu pratiju do 162 ali nije radilo..
+//displayHands() se treba pozvati svakom korisniku kad god neko baci kartu
+function oneGame() {
+
+    currentTurn = 9;
+    let cards = cardsAtStart;
+    dealer = (dealer + 1) % 4;
+    currentOnTurn = (dealer + 1) % 4;
+    dealCards(shuffleDeck(cards));
+    displayHands();
+    while (currentTurn > 0){
+        oneTurn(shuffleDeck(cards));
+        currentTurn--;
+    }
+    displayHands();
+}
+
+oneGame();
+
+
+
+
+
+
+
+
+
+
+
+let faza_igre; //faza
+let dupla;
+let max_bodova;
+let max_pobjeda;
+let na_potezu;
+let mjesa;
+let imena_igraca = [];
+let rezultat_igre = [];
+let rezultat_partije = [];
+let rezultat_djeljenja = [];
+let karte_stol = [];
+let karte_igrac = [];
+let zvanja;
+
+function init(){
+    //dohvati bitne informacije iz baze(zapravo nikad ne mora dohvatit id igre, ima ga u sessionu i controller radi preko toga)
+    //ajax poziv
+    //faza(faza u kojoj se nalazimo), dupla, max_bodova, max_pobjeda, na_potezu, mjesa, (auzmes ne nego ga dohvaca na zahtjev),
+    //imena_igraca, rezultat_igre, rezultat_partije, rezultat_djeljenja, zvanja, karte_stol, karte_igrac
+    $.ajax({
+        url: "index.php?rt=game/initGame",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function (response) {
+            console.log(response.object);
+            faza_igre = objekt['faza_igre'];
+            dupla = objekt['dupla'];
+            max_bodova = objekt['max_bodova'];
+            max_pobjeda = objekt['max_pobjeda'];
+            na_potezu = objekt['na_potezu'];
+            mjesa = objekt['mjesa'];
+            imena_igraca = objekt['imena_igraca'];
+            rezultat_igre = objekt['rezultat_igre'];
+            //neke od ovih nemoj preuzet ovisno o fazi?(bilo bi besmisleno jer trebaju bit dobro azurirane)
+            rezultat_partije = objekt['rezultat_partije'];
+            rezultat_djeljenja = objekt['rezultat_djeljenja'];
+            zvanja  = objekt['zvanja'];
+            karte_stol  = objekt['karte_stol'];
+            //ovisno o fazi mozda povuci samo prvih 8 karata
+            karte_igrac = objekt['karte_igrac'];
+        }
+    });
+}
+
+//mozemo zvat fje u controller, on ce izvuc iz baze sve kaj treba skup s id-em
+function odigraj_igru(){
+    //dohvati bitne podatke iz baze
+    //while(true){
+        //ako je neki tim pobjedio ispisi i ostani na tome(dok neko ne stisne gumb(koj treba napraviti))
+        //zapocni novu partiju
+}
+
+function odigraj_partija(){
+    //while(true){
+        //ako je neki tim dosao do 1001(il kaj vec)(s nekom logikom) vrati true
+        //podjeli karte
+        //zapocni novo djeljenje
+}
+
+function odigraj_dijeljenje(){
+    //faza 0 - lobby, faza 1- u igri ali nisu podjeljene karte, faza 2 - long pooling zvanje aduta(zadnji igrac zove prelazak u novu fazu)
+    //faza 3 - podjeli jos dvije karte, faza 4 ...igraj ?
+    //tu stavi neki switch o fazi koja igre(treba za slucaj refresha, inace bi se brinulo interno)
+    //dohvati 6 karata
+    //pozovi adut
+    //zvanja(animacija-no user input)
+    //baci sve karte (kad bacis zadnju kartu nemoj skupit karte nego ju dojavi svima)
+    //skupi karte, azuriraj bazu
+}
+
+init();

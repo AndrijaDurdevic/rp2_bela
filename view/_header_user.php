@@ -9,7 +9,7 @@
 <body>
 <header class="header1">
     <h1 class="headline">welcome <?php echo $_SESSION['username']; ?> !</h1>
-    <button onclick="window.location.href='index.php?rt=login/logout';">Logout</button>
+    <button onclick="window.location.href='index.php?rt=login/return';">Logout</button>
 </header>
 </body>
 </html>

@@ -1,6 +1,7 @@
 let team1 = [];
 let team2 = [];
 
+
 function start() {
     $.ajax({
         url: "index.php?rt=lobby/getPlayerTeams",
@@ -10,11 +11,44 @@ function start() {
         success: function (response) {
             console.log(response.message);
             update_game_lobby(response.object);
+            gameFull(response.object);
+        }
+    });
+}
+
+function gameFull(object){
+    let popunjeno = true;
+    for(let i = 0; i < 4; i++){
+        if(object[i] == '-'){
+            popunjeno = false;
+            break;
+        }
+    }
+    //TODO bilo bi bolje da se u ovom slucaju pojavi gumb koji vodu u igru
+    if(popunjeno) zapocniIgru();
+}
+
+function startLongPolling() {
+    $.ajax({
+        url: "index.php?rt=lobby/awaitChange",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function (response) {
+            console.log(response.message);
+            update_game_lobby(response.object);
+            gameFull(response.object);
+        },
+        error: function (xhr, status, error) {
+            // Handle error condition if needed
         }
     });
 }
 
 function update_game_lobby(pozicija) {
+    team1 = [];
+    team2 = [];
+
     team1.push(pozicija[0]);
     team1.push(pozicija[2]);
 
@@ -24,6 +58,10 @@ function update_game_lobby(pozicija) {
     tim1 = document.getElementById("team1");
     tim2 = document.getElementById("team2");
 
+    // Clear old content
+    tim1.innerHTML = "";
+    tim2.innerHTML = "";
+
     igrac11 = document.createElement('p');
     igrac12 = document.createElement('p');
     igrac21 = document.createElement('p');
@@ -31,16 +69,6 @@ function update_game_lobby(pozicija) {
 
     igrac11.textContent = team1[0];
     igrac12.textContent = team1[1];
-    if (isTeamFull(tim1)){
-        tim1.addEventListener('click', function (){
-            joinTeam(tim1);
-        });
-    }
-    if (isTeamFull(tim2)){
-        tim2.addEventListener('click',  function (){
-            joinTeam(tim2);
-        });
-    }
 
     igrac21.textContent = team2[0];
     igrac22.textContent = team2[1];
@@ -51,84 +79,52 @@ function update_game_lobby(pozicija) {
     tim2.appendChild(igrac22);
 }
 
-function start() {
-    $.ajax({
-        url: "index.php?rt=lobby/getPlayerTeams",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function (response) {
-            console.log(response.message);
-            update_game_lobby(response.object);
-        }
-    });
-}
-
 function isTeamFull(team) {
     if (team.length < 2) {
         return true;
     }
 }
 
-function pickedTeam (team) {
-
-    if ( team === team1) {
+function pickedTeam(team) {
+    if (team === team1) {
         $.ajax({
             url: 'index.php?rt=lobby/setTeam0',
             data: {},
             method: 'POST',
             dataType: "json",
             success: function (response) {
-                console.log(response.message)
+                console.log(response.message);
+                update_game_lobby(response.object);
+                gameFull(response.object);
             }
         });
     }
-    if ( team === team2) {
+    if (team === team2) {
         $.ajax({
             url: 'index.php?rt=lobby/setTeam1',
             data: {},
             method: 'POST',
             dataType: "json",
             success: function (response) {
-                console.log(response.message)
+                console.log(response.message);
+                update_game_lobby(response.object);
+                gameFull(response.object);
             }
         });
     }
 }
-// function joinTeam0() {
-//     $.ajax({
-//         url: "index.php?rt=lobby/setTeam0",
-//         data: {},
-//         method: "POST",
-//         dataType: "json",
-//         success: function (response) {
-//             console.log(response.message);
-//             update_game_lobby(response.object);
-//         }
-//     });
-// }
 
-// function joinTeam1() {
-//     $.ajax({
-//         url: "index.php?rt=lobby/setTeam1",
-//         data: {},
-//         method: "POST",
-//         dataType: "json",
-//         success: function (response) {
-//             console.log(response.message);
-//             update_game_lobby(response.object);
-//         }
-//     });
-// }
-
-
-
-
-function main() {
-
-    start();    // create an new table in the database
-    // clickable();    // make cards clickable
-    // callable();     // button for akužavanje (for now just skips turn)
+function zapocniIgru() {
+    //TODO CALL 'index.php?rt=game'
+    window.location.href = "index.php?rt=game";
+    // window.location.href = "view/bela.html";
 }
 
-start();
+function main() {
+    start();
+    setInterval(start, 2000); // Call the start function every second
+}
+
+$(document).ready(function() {
+    main();
+});

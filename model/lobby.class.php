@@ -24,7 +24,6 @@ class Lobby implements JsonSerializable{
 
         if( $row === false )
             exit("trebali bi imat ovaj lobby vec alociran");
-
         $this->broj_igraca = $row['broj_igraca'];
         $this->imena_igraca = [];   //ne treba brijem
         $this->imena_igraca = json_decode($row['imena_igraca']);    //rezultat(array int)
@@ -50,6 +49,31 @@ class Lobby implements JsonSerializable{
             exit("PDO error [update lobby]: " . $e->getMessage());
         }
     }
+
+    static function isInLobby($username, $id) {
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('SELECT imena_igraca FROM lobby WHERE id=:id');
+            $st->execute(array('id' => $id));
+        } catch (PDOException $e) {
+            exit('PDO error ' . $e->getMessage());
+        }
+    
+        $row = $st->fetch();
+    
+        if ($row === false)
+            return false;
+    
+        $imena_igraca = json_decode($row['imena_igraca']);
+    
+        foreach ($imena_igraca as $igrac) {
+            if ($igrac == $username)
+                return true;
+        }
+    
+        return false;
+    }
+    
 
     public static function isAvailable($id){
         //dohvati redak i ako postoji provjeri brojnost

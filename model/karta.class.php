@@ -3,7 +3,7 @@
 class Karta implements JsonSerializable{
 
     protected $boja; //t,k,h,p
-    protected $snaga; //0(7),...7(as)
+    protected $vrijednost; //0(7),...7(as)
     protected $slika; //[oznaka][boja][ekstenzija]
 
     //fje:
@@ -13,22 +13,22 @@ class Karta implements JsonSerializable{
     function __construct($boja, $vrijednost){
         $this->boja = $boja;
         $this->vrijednost = $vrijednost;
-        if($vrijednost < 3) $this->slika = (string)($vrijednost+7).$boja."jpg";
+        if($vrijednost < 3) $this->slika = (string)($vrijednost+7).$boja.".jpg";
         else switch($vrijednost){
             case 3:
-                $this->slika = "x".$boja."jpg";
+                $this->slika = "x".$boja.".jpg";
                 break;
             case 4:
-                $this->slika = "j".$boja."jpg";
+                $this->slika = "j".$boja.".jpg";
                 break;
             case 5:
-                $this->slika = "b".$boja."jpg";
+                $this->slika = "b".$boja.".jpg";
                 break;
             case 6:
-                $this->slika = "k".$boja."jpg";
+                $this->slika = "k".$boja.".jpg";
                 break;
             case 7:
-                $this->slika = "a".$boja."jpg";
+                $this->slika = "a".$boja.".jpg";
         }
     }
 

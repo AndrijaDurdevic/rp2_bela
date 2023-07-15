@@ -10,36 +10,60 @@ require_once __DIR__ . '/../model/message.class.php';
 class lobbyController
 {
     function index(){
-        $name = $_SESSION['username'];
-        // $user = $ls->getUserByUsername($name);
-        // $userId = $user->id;
-        // $myQuacks = array();
-        // $myQuacks = $ls->getAllQuacksByUser($userId);
+        if(!isset($_SESSION['username'])) $name = $_SESSION['username'];
+        if($this->isInGame()) return;
         require_once __DIR__ . '/../view/lobby.php';
-        //kad smo izasli iz ovoga smo ili na gamelobbiju ili u izborniku za stvaranje nove igre
+    }
+    function return(){
+        if(isset($_SESSION['id'])) unset($_SESSION['id']);
+        require_once __DIR__ . '/../view/lobby.php';
     }
     function createGame(){
+        if($this->isInGame()) return;
+
         //u izborniku za stvranje nove igre
         $name = $_SESSION['username'];
         require_once __DIR__ . '/../view/create_game.php';
         //kad izademo iz ovoga idemo u game lobby
     }
+    function isInGame(){
+        if(isset($_SESSION['id'])){
+            if(Lobby::isInLobby($_SESSION['username'], $_SESSION['id'])){
+                require_once __DIR__ . '/../view/game_lobby.php';
+                return true;
+            }
+        }
+        return false;
+    }
     function createGameLobby(){
-       $igra = new Igra($_POST['privatnost'], $_POST['dupla'], $_POST['max_bodova'], $_POST['max_pobjeda']);
-       $_SESSION['id'] = $igra->getId();
-       $lobby = new Lobby($_SESSION['id']);
-       $lobby->dodajIgraca();
+        if($this->isInGame()) return;
+
+        $igra = new Igra($_POST['privatnost'], $_POST['dupla'], $_POST['max_bodova'], $_POST['max_pobjeda']);
+        $_SESSION['id'] = $igra->getId();
+        $lobby = new Lobby($_SESSION['id']);
+        $lobby->dodajIgraca();
 
         require_once __DIR__ . '/../view/game_lobby.php';
     }
 
 
     function joinGameLobby(){
+        if($this->isInGame()) return;
+
         //provjeri je li dostupna igra s tim id-em(postoji lobby i nije puna)
-        if(!Lobby::isAvailable($_POST['id'])){
-            require_once __DIR__ . '/../view/lobby.php';
-            return;
+        if(isset($_POST['id'])){
+            if(!Lobby::isAvailable($_POST['id'])){
+                require_once __DIR__ . '/../view/lobby.php';
+                return;
+                //stavi id iz posta u session
+                $_SESSION['id'] = $_POST['id'];
+            }
         }
+        else
+            if(!Lobby::isAvailable($_SESSION['id'])){
+                require_once __DIR__ . '/../view/lobby.php';
+                return;
+            }
         //stavi id iz posta u session
         $_SESSION['id'] = $_POST['id'];
         //stvori objekt tipa lobby sa zadanim id-em
@@ -54,17 +78,13 @@ class lobbyController
         require_once __DIR__ . '/../view/game_lobby.php';
     }
 
-    function goToLobby (){
-
-    }
-
     //long pooling funkcija koja ceka promjenu u bazi podataka za igrace u lobbiju
     //prima id, array s imenima koji se usporeduju s imena_igraca u tablici igra(tamo se drze informacije koje odgovaraju rasporedu u timove)
     //poziva static funkciju dohvati_raspored_igraca($id) iz lobby.class
-    function awaitChange($stari_raspored){
+    function awaitChange(){
+        $stari_raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
         $promjena = false;
         while(true) {
-            $novi_raspored = [];
             $novi_raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
             for($i = 0; $i < 4; $i++){
                 if($stari_raspored != $novi_raspored){
@@ -75,7 +95,7 @@ class lobbyController
             if($promjena){
                 $message = sprintf("novi raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s,", $novi_raspored[0], $novi_raspored[1], $novi_raspored[2], $novi_raspored[3]);
                 echo json_encode(new Message($novi_raspored, $message));
-                break;
+                return;
             }
             usleep(100000);
         }
@@ -85,7 +105,6 @@ class lobbyController
         $raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
         $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
         echo json_encode(new Message($raspored, $message));
-        die();
     }
 
     public function setTeam(){
@@ -105,6 +124,7 @@ class lobbyController
             for($i = 0; $i < 4; $i += 2){
                 if($raspored[$i] == $username){
                     $igra->makni_igraca($username);
+                    $raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
                     $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
                     echo json_encode(new Message($raspored, $message));
                     return;
@@ -122,6 +142,7 @@ class lobbyController
             for($i = 1; $i < 4; $i += 2){
                 if($raspored[$i] == $username){
                     $igra->makni_igraca($username);
+                    $raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
                     $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
                     echo json_encode(new Message($raspored, $message));
                     return;
@@ -129,17 +150,10 @@ class lobbyController
             }
         }
         $igra->dodaj_igraca($username, $tim);
+        $raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
         $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
         echo json_encode(new Message($raspored, $message));
         return;
-        // for($i = $tim; $i < 4; $i += 2){
-        //     if($raspored[$i] == '-'){
-        //         $igra->dodaj_igraca($username, $tim);
-        //         $message = sprintf("raspored_igraca: igrac[0] = %s, igrac[1] = %s, igrac[2] = %s, igrac[3] = %s", $raspored[0], $raspored[1], $raspored[2], $raspored[3]);
-        //         echo json_encode(new Message($raspored, $message));
-        //         return;
-        //     }
-        // }
     }
 
     public function setTeam0(){

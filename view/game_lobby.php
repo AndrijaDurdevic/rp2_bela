@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="styles/game_lobby.css">
 </head>
 <body>
-<script src="JS/game_lobby.js"></script>
 <p>
     kod za pridruživanje: <?php echo $_SESSION['id'];?>
 </p>
@@ -26,7 +25,11 @@
             </div>
         </div>
     </td>
+    <td>
+        <button onclick="otvoriBelaHtml()">zapocni igru</button>
+    </td>
 </table>
+<script src="JS/game_lobby.js"></script>
 </body>
 </html>
 
