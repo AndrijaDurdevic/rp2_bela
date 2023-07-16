@@ -161,4 +161,8 @@ class lobbyController
         $_POST['tim'] = 1;
         $this->setTeam();
     }
+
+    public function getPublicGames(){
+
+    }
 }

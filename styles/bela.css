@@ -1,13 +1,15 @@
+@import "all.css";
+
 .bela-table {
     width: 80%;
-    height: 80%;
+    height: 800px;
     background-color: #228b22;
     border: 10px solid #006400;
     border-radius: 30px;
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative;
+    position: fixed;
 }
 
 .player {
