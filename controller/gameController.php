@@ -36,7 +36,7 @@ class GameController
         //ako je faza igre > 1, return
         //napravi novi spil karata, promjesaj ga, podjeli
         $spil = new Spil();
-        $spil->promjesajKarte();        
+        $spil->promjesajKarte();
         $igra = new Igra(-1, -1, -1, -1, $_SESSION['id']);
         $igra->podijeliKarte($spil->getKarte());
     }
@@ -58,7 +58,6 @@ class GameController
         $player_game_info['zvanja'] = json_decode($game_info['zvanja']);
         $player_game_info['karte_stol'] = json_decode($game_info['karte_na_stolu']);
     
-        // Find the index of the player's name in the array
         $index = 0;
         for($index = 0; $index<4; $index++){
             if($player_game_info['imena_igraca'][$index] == $_SESSION['username'])
@@ -69,7 +68,7 @@ class GameController
             //faze (nece bit ovdje dok je u 0) 1(djeljenje),2(zvanje)
             if ($player_game_info['faza'] < 3) {
                 $sve_karte = json_decode($game_info[$index_igraca]);
-                // Only take the first 6 cards
+                // samo 6 karata
                 $player_game_info['karte_igrac'] = array_slice($sve_karte, 0, 6);
             } else {
                 $player_game_info['karte_igrac'] = json_decode($game_info[$index_igraca]);
@@ -78,7 +77,6 @@ class GameController
             $message = "neka poruka";
             echo json_encode(new Message($player_game_info, $message));
         } else {
-            // Player not found in the game
             echo json_encode(new Message(null, "Nema korisnika u igri."));
         }
     }

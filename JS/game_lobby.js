@@ -115,7 +115,6 @@ function pickedTeam(team) {
 }
 
 function zapocniIgru() {
-    //TODO CALL 'index.php?rt=game'
     window.location.href = "index.php?rt=game";
     // window.location.href = "view/bela.html";
 }

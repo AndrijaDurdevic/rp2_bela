@@ -14,7 +14,7 @@ class lobbyController
         if($this->isInGame()) return;
         require_once __DIR__ . '/../view/lobby.php';
     }
-    function return(){
+    function natrag(){
         if(isset($_SESSION['id'])) unset($_SESSION['id']);
         require_once __DIR__ . '/../view/lobby.php';
     }
@@ -45,8 +45,6 @@ class lobbyController
 
         require_once __DIR__ . '/../view/game_lobby.php';
     }
-
-
     function joinGameLobby(){
         if($this->isInGame()) return;
 

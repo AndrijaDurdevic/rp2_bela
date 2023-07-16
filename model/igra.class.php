@@ -155,7 +155,7 @@ class Igra implements JsonSerializable{
         return $vars;
     }
     public function dodaj_igraca($ime, $tim) {
-        if ($this->faza) return false;
+        if ($this->faza > 0) return false;
         $uspio_ubaciti = false;
     
         // Ovisno koj je tim, provjeravamo prvo manju pa vecu poziciju
@@ -194,7 +194,7 @@ class Igra implements JsonSerializable{
     
 
     public function makni_igraca($username){
-        if($this->faza == 1) return false;
+        if($this->faza > 0) return false;
         $uspio_maknuti = false;
         for($i = 0; $i < 4; $i++){
             if($this->imena_igraca[$i] == $username){
