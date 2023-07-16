@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/spil.class.php';
+require_once __DIR__ . '/dijeljenje.class.php';
 
 class Igra implements JsonSerializable{
 
@@ -223,41 +224,7 @@ class Igra implements JsonSerializable{
         return true;
     }
 
-    function podijeliKarte($karte) {
-        $br_igraca = 4;
-        $nacin_djeljenja = [3, 3, 2]; // prvo djelimo 3 karte pa 3 pa 2
-        $br_karata = 32; //ne treba brijem
-        $igraci = array_fill(0, $br_igraca, []); // Initialize empty arrays for each player
-    
-        //dohvati ko je na redu / ko mjesa
-        $na_redu = Igra::dohvati_sljedeceg_na_potezu($this->id);
-        $adut = Igra::dohvati_adut($this->id);
 
-        foreach ($nacin_djeljenja as $karta_za_podjelit) {
-            for ($i = 0; $i < 4; $i++) {
-                for ($j = 0; $j < $karta_za_podjelit; $j++) {
-                    $igraci[$na_redu][] = array_pop($karte);
-                }
-                $na_redu = ($na_redu + 1) % $br_igraca;
-            }
-        }
-
-        //postavi u bazu
-        $j_karte_0 = json_encode(Karte::posloziKarte($igraci[0], $adut));
-        $j_karte_1 = json_encode(Karte::posloziKarte($igraci[1], $adut));
-        $j_karte_2 = json_encode(Karte::posloziKarte($igraci[2], $adut));
-        $j_karte_3 = json_encode(Karte::posloziKarte($igraci[3], $adut));
-        //takoder prelazimo u sljedecu fazu(fazu 2 - podjeljeno 6 karata, zvanje)
-
-        try {
-            $db = DB::getConnection();
-            $st = $db->prepare('UPDATE games SET karte_0 = :karte_0, karte_1 = :karte_1, karte_2 = :karte_2, karte_3 = :karte_3, faza = 2 WHERE id = :id');
-            $st->execute(array('karte_0' => $j_karte_0, 'karte_1' => $j_karte_1, 'karte_2' => $j_karte_2, 'karte_3' => $j_karte_3, 'id' => $this->id));
-        } catch (PDOException $e) {
-            exit("PDO error [update games]: " . $e->getMessage());
-        }
-    
-    }
 
     //0 - nema pobjede, 1 - pobjeda prvog tima, 2 - pobjeda drugog tima
     function pobjeda(){
@@ -275,37 +242,9 @@ class Igra implements JsonSerializable{
         return 0;
     }
 
-    static function dohvati_sljedeceg_na_potezu($id){
-        try
-        {
-            $db = DB::getConnection();
-            $st = $db->prepare( 'SELECT na_potezu FROM games WHERE id=:id' );
-            $st->execute( array( 'id' => $id ) );
-        }
-        catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }
-    
-        $row = $st->fetch();
-        if( $row === false )
-            return null;
 
-        return $row['na_potezu'];
-    }
 
-    static function dohvati_adut($id){
-        try
-        {
-            $db = DB::getConnection();
-            $st = $db->prepare( 'SELECT adut FROM games WHERE id=:id' );
-            $st->execute( array( 'id' => $id ) );
-        }
-        catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }
-    
-        $row = $st->fetch();
-        if( $row === false )
-            return null;
 
-        return $row['adut'];
-    }
 
     static function dohvati_igru($id){
         try

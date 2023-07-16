@@ -14,6 +14,7 @@ let your = [];
 let enemy1 = [];
 let ally = [];
 let enemy2 = [];
+let pickedAdut = false;
 
 //sve se moze nac u bazi i azurirat prikladno(potrebna i nulinicijalizacija jer se prvi kruag na_redu koristi za biranje aduta)
 let pointsWe = 0;
@@ -134,62 +135,6 @@ function displayHands() {
     }
 }
 
-
-//izgleda ok
-//ova funkcija se treba odvijati u fazi izbora aduta
-function pickAdut() {
-    // Create the container div
-    let container = document.createElement("div");
-    container.style.width = "255px";
-    container.style.height = "50px";
-    container.style.background = "none";
-    container.style.display = "flex";
-
-    let text = document.createElement("div");
-    text.style.color = "black";
-    text.style.marginRight = "10px";
-    text.textContent = "odaberi aduta";
-
-    document.getElementById("table").appendChild(text);
-
-    // Loop through the image URLs array and create image elements
-    for (let i = 0; i < adutOptions.length; i++) {
-        let image = document.createElement("img");
-        image.src = adutOptions[i];
-        image.style.width = "50px";
-        image.style.height = "50px";
-
-        image.id = adutOptions[i];
-
-        image.addEventListener("click", function () {
-            if (image.id != "images/pass.png") {
-                adut = image.id;
-            } else {
-                //sljedeci igrac bira aduta
-            }
-
-            document.getElementById("table").removeChild(container);
-            document.getElementById("table").removeChild(text);
-        });
-        image.addEventListener("mouseover", function () {
-            image.style.transform = "scale(1.2)";
-            image.style.zIndex = 2;
-            image.style.border = "2px solid yellow";
-        })
-        image.addEventListener("mouseout", function () {
-            // Remove zoom effect on hover
-            image.style.transform = "scale(1)";
-            image.style.border = "none";
-        });
-
-        // Append the image to the container
-        container.appendChild(image);
-    }
-
-    // Append the container to the document body or any desired parent element
-    document.getElementById("table").appendChild(container);
-}
-
 //u ovoj funkciji ce bit ono s desnim klikom na karte u fazi zvanja i za zvanje bele
 function selectCalls() {
     let you = document.getElementById("your-hand");
@@ -270,7 +215,7 @@ function oneGame() {
     displayHands();
 }
 
-oneGame();
+//oneGame();
 
 
 
@@ -278,11 +223,7 @@ oneGame();
 
 
 
-
-
-
-
-let faza_igre; //faza
+let faza;
 let dupla;
 let max_bodova;
 let max_pobjeda;
@@ -296,6 +237,74 @@ let karte_stol = [];
 let karte_igrac = [];
 let zvanja;
 
+
+
+//izgleda ok
+//ova funkcija se treba odvijati u fazi izbora aduta
+function pickAdut() {
+    // Create the container div
+    let container = document.createElement("div");
+    container.style.width = "255px";
+    container.style.height = "50px";
+    container.style.background = "none";
+    container.style.display = "flex";
+
+    let text = document.createElement("div");
+    text.style.color = "black";
+    text.style.marginRight = "10px";
+    text.textContent = "odaberi aduta";
+
+    document.getElementById("table").appendChild(text);
+
+    // Loop through the image URLs array and create image elements
+    for (let i = 0; i < adutOptions.length; i++) {
+        let image = document.createElement("img");
+        image.src = adutOptions[i];
+        image.style.width = "50px";
+        image.style.height = "50px";
+
+        image.id = adutOptions[i];
+
+        image.addEventListener("click", function () {
+            switch(image.id[7]){
+                case 'h':
+                    adut = 'h';
+                    break;
+                case 'k':
+                    adut = 'k';
+                    break;
+                case 'p':
+                    if(image.id[8] == 'a') adut = '-';
+                    else adut = 'p';
+                    break;
+                case 't':
+                    adut = 't';
+                    break;
+            }
+            //pickedAdut = true;
+            // console.log("zvanje: "+adut);
+            updateAdut();
+            document.getElementById("table").removeChild(container);
+            document.getElementById("table").removeChild(text);
+        });
+        image.addEventListener("mouseover", function () {
+            image.style.transform = "scale(1.2)";
+            image.style.border = "2px solid yellow";
+        })
+        image.addEventListener("mouseout", function () {
+            // Remove zoom effect on hover
+            image.style.transform = "scale(1)";
+            image.style.border = "none";
+        });
+
+        // Append the image to the container
+        container.appendChild(image);
+    }
+
+    // Append the container to the document body or any desired parent element
+    document.getElementById("table").appendChild(container);
+}
+
 function init(){
     //dohvati bitne informacije iz baze(zapravo nikad ne mora dohvatit id igre, ima ga u sessionu i controller radi preko toga)
     //ajax poziv
@@ -308,7 +317,7 @@ function init(){
         dataType: "json",
         success: function (response) {
             console.log(response.object);
-            faza_igre = response.object['faza_igre'];
+            faza = response.object['faza'];
             dupla = response.object['dupla'];
             max_bodova = response.object['max_bodova'];
             max_pobjeda = response.object['max_pobjeda'];
@@ -327,12 +336,10 @@ function init(){
     });
 }
 
-//mozemo zvat fje u controller, on ce izvuc iz baze sve kaj treba skup s id-em
-function odigraj_igru(){
-    //dohvati bitne podatke iz baze
-    //while(true){
-        //ako je neki tim pobjedio ispisi i ostani na tome(dok neko ne stisne gumb(koj treba napraviti))
-        //zapocni novu partiju
+function kraj_partija(){
+    return false;
+    //provjrava je li netko dosao do max scorea
+    //mozda ispisuje imena pobjednika i klik koj vodi do lobbyja
 }
 
 function odigraj_partija(){
@@ -340,7 +347,15 @@ function odigraj_partija(){
         //ako je neki tim dosao do 1001(il kaj vec)(s nekom logikom) vrati true
         //podjeli karte
         //zapocni novo djeljenje
+    while(1){
+        if(kraj_partija()){
+            //mozda postavi zastavicu
+            break;
+        }
+        odigraj_dijeljenje();
+    }
 }
+
 
 function odigraj_dijeljenje(){
     //faza 0 - lobby, faza 1- u igri ali nisu podjeljene karte, faza 2 - long pooling zvanje aduta(zadnji igrac zove prelazak u novu fazu)
@@ -351,6 +366,153 @@ function odigraj_dijeljenje(){
     //zvanja(animacija-no user input)
     //baci sve karte (kad bacis zadnju kartu nemoj skupit karte nego ju dojavi svima)
     //skupi karte, azuriraj bazu
+    //cekaj_adut();
+
+    switch(faza){
+        case 2:
+            //zvanje aduta
+            //treba vidit tko mjesa i tko je na zvanju
+            cekaj_adut();
+
+
+            //ako nisi na redu, long poolaj dok ne dodes na red ili se ne promjeni faza
+            //ako je na_redu onaj koj mjesa, on mora kliknut adut
+            //ako netko izabere adut azurira se: adut, na_potezu, faza
+            break;
+        case 3:
+            //jos dvije karte, animacija zvanja
+            //animacija zvanja
+            break;
+        case 4: //...
+    }
 }
 
-init();
+function updateAdut(){
+    switch (adut){
+        case 'p':
+            $.ajax({
+                url: "index.php?rt=game/setPik",
+                data: {},
+                method: "POST",
+                dataType: "json",
+                success: function (response) {
+                    console.log(response.message);
+                }
+            });
+            break;
+        case 'k':
+            $.ajax({
+                url: "index.php?rt=game/setKaro",
+                data: {},
+                method: "POST",
+                dataType: "json",
+                success: function (response) {
+                    console.log(response.message);
+                }
+            });
+            break;
+        case 't':
+            $.ajax({
+                url: "index.php?rt=game/setTref",
+                data: {},
+                method: "POST",
+                dataType: "json",
+                success: function (response) {
+                    console.log(response.message);
+                }
+            });
+            break;
+        case 'h':
+            $.ajax({
+                url: "index.php?rt=game/setHerc",
+                data: {},
+                method: "POST",
+                dataType: "json",
+                success: function (response) {
+                    console.log(response.message);
+                }
+            });
+            break;
+        case '-':
+            $.ajax({
+                url: "index.php?rt=game/setDalje",
+                data: {},
+                method: "POST",
+                dataType: "json",
+                success: function (response) {
+                    console.log(response.message);
+                }
+            });
+        }
+}
+
+//long pool
+function cekaj_adut() {
+    $.ajax({
+        url: "index.php?rt=game/awaitAdut",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function (response) {
+            //pickAdut();
+            console.log(response.object);
+            if(response.object['faza'] == faza){
+                //pickedAdut = false;
+                pickAdut();
+                // while(!pickedAdut){
+                //     setTimeout(null, 1000);
+                // }
+                // updateAdut(); //prebaci u bazu adut, na_potezu (mozda i fazu)
+            }
+            else{
+                //odigraj_dijeljenje();
+            }
+            //else pozovi odigraj_djeljenje
+            //azuriraj bazu podataka
+
+            //dobit ce odgovor tek kad se promjenila faza ili kad je on na redu
+            //u odgovoru dobiva fazu, na_potezu, mjesa
+            //ako je idalje faza 2:
+                //ako si ti na redu, odaberi adut (vidi je li na musu ili ne)
+                //ako si odabrao adut update: adut, faza, na_potezu
+                //ako si odabrao dalje update: na_potezu
+            //ako je sad faza 3:
+                //pozovi odigraj djeljenje
+        },
+        error: function (xhr, status, error) {
+            // Handle error condition if needed
+            // cekajAdut();
+        }
+    });
+}
+
+function kraj_bela(){
+    return false;
+    //provjrava je li netko dosao do max scorea
+    //mozda ispisuje imena pobjednika i klik koj vodi do lobbyja
+}
+
+function odigraj_bela(){
+    //while(1)
+        //provjeri da nije kraj igre
+        //while(1)
+            //provjeri da nije kraj partije
+            //displayHands()
+            //switch faza
+                //faza 2:   //zvanje aduta
+                    //long pooling
+
+    while(1){
+        if(kraj_bela()){
+            //mozda postavi zastavicu
+            break;
+        }
+        odigraj_partija();
+    }
+}
+
+$(document).ready(function() {
+    init();
+    //odigraj_bela();
+    cekaj_adut();
+});
