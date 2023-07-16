@@ -7,25 +7,33 @@ function awaitPublicGames() {
         method: 'POST',
         dataType: "json",
         success: function (response) {
-            azuriraj(response);
+            console.log(response.object);
+            azuriraj(response.object);
             awaitPublicGames();
         },
     });
 }
 
 function publicGames() {
-    $.ajax({
-        url: 'index.php?rt=lobby/getPublicGames',
-        data: {},
-        method: 'POST',
-        dataType: "json",
-        success: function (response) {
-            azuriraj(response);
-        },
-    });
-}
+    return new Promise(function(resolve, reject) {
+        $.ajax({
+            url: 'index.php?rt=lobby/getPublicGames',
+            data: {},
+            method: 'POST',
+            dataType: "json",
+            success: function (response) {
+                console.log(response.object);
+                azuriraj(response.object);
+                resolve();
+            },
+            error: function(xhr, status, error) {
+                reject(error); // Reject the promise if there's an error
+            }
+        });
+      });
+  }
 
-function azuriraj(response){
+function azuriraj(availableGames){
     tablica = document.getElementById("public-partije");
     while (tablica.firstChild) {
         tablica.removeChild(tablica.firstChild);
@@ -39,20 +47,14 @@ function azuriraj(response){
     headerRow.appendChild(playersHeaderCell);
     tablica.appendChild(headerRow);
 
-    for (let i = 0; i < response.length; i++){
+    for (let i = 0; i < availableGames.length; i++){
         let red = document.createElement('tr');
         red.classList.add('hover-effect');
         let cellId = document.createElement('td');
-        cellId.textContent = response[i].id;
+        cellId.textContent = availableGames[i].id;
         red.appendChild(cellId);
         let cellNumPlayers = document.createElement('td');
-        let br = 4;
-        for (let j = 0; j < response[i].imena_igraca.length; j++){
-            if (response[i].imena_igraca[j] === '-'){
-                br--;
-            }
-        }
-        cellNumPlayers.textContent = br;
+        cellNumPlayers.textContent = availableGames[i].broj_igraca+"/4";
         red.addEventListener("mouseenter", (function(row) {
             return function() {
                 // Add animation on hover (e.g., increase size)
@@ -77,6 +79,9 @@ function azuriraj(response){
 }
 
 $(document).ready(function() {
-    publicGames();
-
+    publicGames().then(function() {
+        awaitPublicGames();
+    }).catch(function(error) {
+        console.error(error);
+    });
 });
