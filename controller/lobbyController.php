@@ -56,16 +56,14 @@ class lobbyController
                 require_once __DIR__ . '/../view/lobby.php';
                 return;
                 //stavi id iz posta u session
-                $_SESSION['id'] = $_POST['id'];
             }
+            $_SESSION['id'] = $_POST['id'];
         }
         else
             if(!Lobby::isAvailable($_SESSION['id'])){
                 require_once __DIR__ . '/../view/lobby.php';
                 return;
             }
-        //stavi id iz posta u session
-        $_SESSION['id'] = $_POST['id'];
         //stvori objekt tipa lobby sa zadanim id-em
         $lobby = new Lobby($_SESSION['id']);
         $lobby->dodajIgraca();

@@ -36,7 +36,7 @@ class GameController
         //ako je faza igre > 1, return
         //napravi novi spil karata, promjesaj ga, podjeli
         $spil = new Spil();
-        $spil->promjesajKarte();
+        $spil->promjesajKarte();        
         $igra = new Igra(-1, -1, -1, -1, $_SESSION['id']);
         $igra->podijeliKarte($spil->getKarte());
     }
@@ -66,11 +66,13 @@ class GameController
         }
         if ($index < 4) {
             $index_igraca = "karte_".$index;
-            if ($player_game_info['faza'] < 2) {
+            //faze (nece bit ovdje dok je u 0) 1(djeljenje),2(zvanje)
+            if ($player_game_info['faza'] < 3) {
+                $sve_karte = json_decode($game_info[$index_igraca]);
                 // Only take the first 6 cards
-                $player_game_info['karte_igrac'] = array_slice(json_decode($game_info[$index_igraca]), 0, 6);
+                $player_game_info['karte_igrac'] = array_slice($sve_karte, 0, 6);
             } else {
-                $player_game_info['karte_igrac'] = $game_info[$index_igraca];
+                $player_game_info['karte_igrac'] = json_decode($game_info[$index_igraca]);
             }
     
             $message = "neka poruka";

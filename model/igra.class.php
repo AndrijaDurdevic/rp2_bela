@@ -231,6 +231,7 @@ class Igra implements JsonSerializable{
     
         //dohvati ko je na redu / ko mjesa
         $na_redu = Igra::dohvati_sljedeceg_na_potezu($this->id);
+        $adut = Igra::dohvati_adut($this->id);
 
         foreach ($nacin_djeljenja as $karta_za_podjelit) {
             for ($i = 0; $i < 4; $i++) {
@@ -242,10 +243,10 @@ class Igra implements JsonSerializable{
         }
 
         //postavi u bazu
-        $j_karte_0 = json_encode($igraci[0]);
-        $j_karte_1 = json_encode($igraci[1]);
-        $j_karte_2 = json_encode($igraci[2]);
-        $j_karte_3 = json_encode($igraci[3]);
+        $j_karte_0 = json_encode(Karte::posloziKarte($igraci[0], $adut));
+        $j_karte_1 = json_encode(Karte::posloziKarte($igraci[1], $adut));
+        $j_karte_2 = json_encode(Karte::posloziKarte($igraci[2], $adut));
+        $j_karte_3 = json_encode(Karte::posloziKarte($igraci[3], $adut));
         //takoder prelazimo u sljedecu fazu(fazu 2 - podjeljeno 6 karata, zvanje)
 
         try {
@@ -288,6 +289,22 @@ class Igra implements JsonSerializable{
             return null;
 
         return $row['na_potezu'];
+    }
+
+    static function dohvati_adut($id){
+        try
+        {
+            $db = DB::getConnection();
+            $st = $db->prepare( 'SELECT adut FROM games WHERE id=:id' );
+            $st->execute( array( 'id' => $id ) );
+        }
+        catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }
+    
+        $row = $st->fetch();
+        if( $row === false )
+            return null;
+
+        return $row['adut'];
     }
 
     static function dohvati_igru($id){

@@ -307,21 +307,21 @@ function init(){
         dataType: "json",
         success: function (response) {
             console.log(response.object);
-            faza_igre = objekt['faza_igre'];
-            dupla = objekt['dupla'];
-            max_bodova = objekt['max_bodova'];
-            max_pobjeda = objekt['max_pobjeda'];
-            na_potezu = objekt['na_potezu'];
-            mjesa = objekt['mjesa'];
-            imena_igraca = objekt['imena_igraca'];
-            rezultat_igre = objekt['rezultat_igre'];
+            faza_igre = response.object['faza_igre'];
+            dupla = response.object['dupla'];
+            max_bodova = response.object['max_bodova'];
+            max_pobjeda = response.object['max_pobjeda'];
+            na_potezu = response.object['na_potezu'];
+            mjesa = response.object['mjesa'];
+            imena_igraca = response.object['imena_igraca'];
+            rezultat_igre = response.object['rezultat_igre'];
             //neke od ovih nemoj preuzet ovisno o fazi?(bilo bi besmisleno jer trebaju bit dobro azurirane)
-            rezultat_partije = objekt['rezultat_partije'];
-            rezultat_djeljenja = objekt['rezultat_djeljenja'];
-            zvanja  = objekt['zvanja'];
-            karte_stol  = objekt['karte_stol'];
+            rezultat_partije = response.object['rezultat_partije'];
+            rezultat_djeljenja = response.object['rezultat_djeljenja'];
+            zvanja  = response.object['zvanja'];
+            karte_stol  = response.object['karte_stol'];
             //ovisno o fazi mozda povuci samo prvih 8 karata
-            karte_igrac = objekt['karte_igrac'];
+            karte_igrac = response.object['karte_igrac'];
         }
     });
 }

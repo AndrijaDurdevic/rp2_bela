@@ -26,9 +26,7 @@ class Karte implements JsonSerializable {
     function getKarte(){
         return $this->karte;
     }
-    //poslozi karte u ruci
-    function posloziKarte($karte, $zvanje){
-    }
+
     function promjesajKarte() {
         $brKarata = count($this->karte); //zapravo uvijek mjesamo cijeli spil znaci = 32
         $brParticija = rand(10, 15);
@@ -58,6 +56,47 @@ class Karte implements JsonSerializable {
         // Flatten the partitions back into a single array
         $this->karte = array_merge(...$particije);
     }
+
+    //poslozi karte u ruci
+    static function posloziKarte($karte, $adut) {
+        $groupedKarte = [];
+        $poslozeneKarte = [];
+    
+        //grupiraj po boji
+        foreach ($karte as $karta) {
+            $boja = $karta->getBoja();
+            if (!isset($groupedKarte[$boja])) {
+                $groupedKarte[$boja] = [];
+            }
+            $groupedKarte[$boja][] = $karta;
+        }
+    
+        $boje = ['t', 'k', 'h', 'p']; // Possible values for boja attribute
+        
+        //prvo istakni i poslozi adut(mozda bi trebalo prvo ostale karte i tek onda adut)
+        foreach ($boje as $boja) {
+            if ($adut !== '-' && $boja === $adut && isset($groupedKarte[$boja])) {
+                usort($groupedKarte[$boja], function ($a, $b) {
+                    return $a->vrijednost - $b->vrijednost;
+                });
+                $poslozeneKarte = array_merge($poslozeneKarte, $groupedKarte[$boja]);
+            }
+        }
+    
+        //onda prodi po ostalim bojama, dodaj ih i poslozi
+        foreach ($boje as $boja) {
+            if ($boja !== $adut && isset($groupedKarte[$boja])) {
+                usort($groupedKarte[$boja], function ($a, $b) {
+                    return $a->getVrijednost() - $b->getVrijednost();
+                });
+                $poslozeneKarte = array_merge($poslozeneKarte, $groupedKarte[$boja]);
+            }
+        }
+    
+        return $poslozeneKarte;
+    }
+    
+    
 
     //vjvr nece trebati:
     static function promjesaj($karte) {

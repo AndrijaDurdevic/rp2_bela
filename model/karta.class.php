@@ -40,4 +40,11 @@ class Karta implements JsonSerializable{
         $vars = get_object_vars($this);
         return $vars;
     }
+
+    function getBoja(){
+        return $this->boja;
+    }
+    function getVrijednost(){
+        return $this->vrijednost;
+    }
 }
