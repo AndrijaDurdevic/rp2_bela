@@ -21,7 +21,6 @@
                     <form method="post" action="index.php?rt=lobby/joinGameLobby">
                         <input type="text" name="id"><br><br>
                         <input type="submit" value="join" name="join">
-                        <button onclick="otvoriKraj()">otvori kraj!</button>
                     </form>
                     <!-- <form method="POST" action="login?rt=lobby/joinGameLobby.php">
                         <input type="text"  id="id" name="id"><br><br>
@@ -32,30 +31,17 @@
             </td>
             <td>
                 <div class="container">
-                    <table>
+                    <table id="public-partije">
                         <tr>
-                            <td class="name">id igre</td>
-                            <td class="players">broj igrača</td>
-                            <button onclick="publicGames()"></button>
+                            <th class="name">id igre</th>
+                            <th class="players">broj igrača</th>
                         </tr>
                     </table>
                 </div>
             </td>
         </tr>
     </table>
-    <script>
-        function publicGames() {
-            $.ajax({
-                url: 'index.php?rt=lobby/getPublicGames',
-                data: {},
-                method: 'POST',
-                dataType: "json",
-                success: function (response) {
-                    console.log(response.message);
-                }
-            });
-        }
-    </script>
+    <script src="JS/lobby.js"></script>
     </body>
     </html>
 

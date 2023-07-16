@@ -29,3 +29,11 @@ table {
 .players {
     width: 60px;
 }
+
+.hover-effect {
+    transition: transform 0.5s;
+}
+
+.hover-effect:not(:hover) {
+    transform: scale(1);
+}

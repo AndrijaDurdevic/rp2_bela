@@ -93,4 +93,24 @@ class belaService
         }
         catch( PDOException $e ) { exit( 'Greška u bazi: ' . $e->getMessage() ); }
     }
+
+    static function getPublicGames()
+    {
+
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare("SELECT id, imena_igraca FROM games WHERE game_type = :gameType");
+            $st->execute(array('gameType' => 1));
+
+            return $st->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            exit('PDO Error: ' . $e->getMessage());
+        }
+        $row = $st->fetch();
+        if ($row === false)
+            return null;
+        else
+            return json_decode($row['id']);
+
+    }
 }
