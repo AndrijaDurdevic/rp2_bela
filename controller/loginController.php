@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/../model/belaService.class.php';
 
-//ovo bi mozda trebalo nakrcat umjesto login.php
 class LoginController
 {
 
@@ -9,24 +8,15 @@ class LoginController
     {
         session_unset();
         session_destroy();
-        header( 'Location: login.php' );
+        header( 'Location: index.php' );
         exit();
     }
     function index(){
         if(isset($_SESSION['username']))
         {
             $name = $_SESSION['username'];
-            // $user = $ls->getUserByUsername($name);
-            // $userId = $user->id;
-            // $myQuacks = array();
-            // $myQuacks = $ls->getAllQuacksByUser($userId);
             require_once __DIR__ . '/../view/lobby.php';
         }
-    }
-    function return(){
-        if(isset($_SESSION['id'])) unset($_SESSION['id']);
-        if(isset($_SESSION['username'])) unset($_SESSION['username']);
-        require_once __DIR__ . '/../view/login_index.php';
     }
     public function signup()
     {
