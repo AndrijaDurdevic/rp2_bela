@@ -3,6 +3,7 @@ require_once __DIR__ . '/../model/igra.class.php';
 require_once __DIR__ . '/../model/spil.class.php';
 require_once __DIR__ . '/../model/karta.class.php';
 require_once __DIR__ . '/../model/partija.class.php';
+require_once __DIR__ . '/../model/dijeljenje.class.php';
 require_once __DIR__ . '/../model/igra.class.php';
 require_once __DIR__ . '/../model/message.class.php';
 
@@ -37,8 +38,7 @@ class GameController
         //napravi novi spil karata, promjesaj ga, podjeli
         $spil = new Spil();
         $spil->promjesajKarte();
-        $igra = new Igra(-1, -1, -1, -1, $_SESSION['id']);
-        $igra->podijeliKarte($spil->getKarte());
+        Dijeljenje::podijeliKarte($_SESSION['id'], $spil->getKarte());
     }
 
     function initGame() {
@@ -85,7 +85,7 @@ class GameController
         
         // $stari_raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
         //dohvacamo faza, na_potezu, mjesa, imena_igraca
-        $staro_stanje = Igra::dohvati_stanje_igre($_SESSION['id']);
+        $staro_stanje = Dijeljenje::dohvati_stanje($_SESSION['id']);
         $index_igraca = 0;
         for($index_igraca = 0; $index_igraca < 4; $index_igraca++){
             if($staro_stanje['imena_igraca'][$index_igraca] == $_SESSION['username'])
@@ -94,9 +94,14 @@ class GameController
         if($index_igraca == 4) return; //PROBLEM - nema igraca u partiji
         // $promjena = false;
         while(true) {
-            $novo_stanje = Igra::dohvati_stanje_igre($_SESSION['id']);
-            if($novo_stanje['faza'] != 2 || $novo_stanje['na_potezu'] == $index_igraca){
-                $message = sprintf("nes se promjenilo oko zvanja");
+            $novo_stanje = Dijeljenje::dohvati_stanje($_SESSION['id']);
+            if($novo_stanje['faza'] != 2){
+                $message = sprintf("netko je pozvao boju pozvao)");
+                echo json_encode(new Message($novo_stanje, $message));
+                return;
+            }
+            if($novo_stanje['na_potezu'] == $index_igraca){
+                $message = sprintf("igrac na redu za zvanje");
                 echo json_encode(new Message($novo_stanje, $message));
                 return;
             }
@@ -104,28 +109,45 @@ class GameController
         }
     }
 
-    // function dijeljenje(){
-    // }
-    
-    // //zvanje aduta
-    // function zvanje_aduta(){
-    // }
-    
-    // //zvanje
-    // function zvanje(){
-        
-    // }
-    
-    // //potez
-    // function odradiPotez(){
+    function setPik(){
+        $_POST['adut'] = 'p';
+        $this->setAdut();
+    }
+    function setHerc(){
+        $_POST['adut'] = 'h';
+        $this->setAdut();
+    }
+    function setTref(){
+        $_POST['adut'] = 't';
+        $this->setAdut();
+    }
+    function setKaro(){
+        $_POST['adut'] = 'k';
+        $this->setAdut();
+    }
+    function setDalje(){
+        $_POST['adut'] = '-';
+        $this->setAdut();
 
-    // }
+    }
 
-    
-    //cekaj potez - preko long poolinga
-
-    //baza se poziva kad trazimo stanje igre
-    //uvijek trazimo samo one podatke koje korisnik smije vidjeti(u bazi ih je vise)
+    function setAdut(){
+        $adut = $_POST['adut'];
+        //$igra = new Igra(-1, -1, -1, -1, $_SESSION['id']);
+        if($adut != '-'){
+        //ako je pozvan adut azuriraj na_redu = mjesa+1, faza = faza+1, adut = :adut
+            Dijeljenje::postaviAdut($_SESSION['id'], $adut);
+            $message = sprintf("postavio adut ".$adut);
+            echo json_encode(new Message(null, $message));
+        }
+        else{
+        //ako nije samo stavi na redu = na redu + 1 (modulo4)
+            Dijeljenje::sljedeci_igra($_SESSION['id']);
+            $message = sprintf("prebacio na sljedeceg igraca");
+            echo json_encode(new Message(null, $message));
+        }
+        return;
+    }
 }
 
 

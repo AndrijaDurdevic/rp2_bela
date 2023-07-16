@@ -120,6 +120,8 @@ try
 	$st->execute( array( 'username' => 'marko', 'password' => password_hash( 'lebron', PASSWORD_DEFAULT ) ) );
 	$st->execute( array( 'username' => 'jaki', 'password' => password_hash( 'zdarki', PASSWORD_DEFAULT ) ) );
 	$st->execute( array( 'username' => 'dras', 'password' => password_hash( 'gras', PASSWORD_DEFAULT ) ) );
+	$st->execute( array( 'username' => 'frle', 'password' => password_hash( 'frle', PASSWORD_DEFAULT ) ) );
+	$st->execute( array( 'username' => 'duda', 'password' => password_hash( 'duda', PASSWORD_DEFAULT ) ) );
 }
 catch( PDOException $e ) { exit( "PDO error [insert users]: " . $e->getMessage() ); }
 
