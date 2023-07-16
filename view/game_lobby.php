@@ -10,6 +10,7 @@
 <p>
     kod za pridruživanje: <?php echo $_SESSION['id'];?>
 </p>
+<p class="countdown" id="countdown"></p>
 <table>
     <td>
         <div class="container">
@@ -24,9 +25,6 @@
                 <h1>tim 2</h1>
             </div>
         </div>
-    </td>
-    <td>
-        <button onclick="otvoriBelaHtml()">zapocni igru</button>
     </td>
 </table>
 <script src="JS/game_lobby.js"></script>
