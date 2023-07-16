@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/spil.class.php';
 require_once __DIR__ . '/dijeljenje.class.php';
+require_once __DIR__ . '/karta.class.php';
 
 class Igra implements JsonSerializable{
 
@@ -65,7 +66,7 @@ class Igra implements JsonSerializable{
             $zvanja[0] = 0;
             $zvanja[1] = 0;
             $j_zvanja = json_encode($zvanja);   //zvanja(array int)
-            $karte_na_stolu = [];   //karte_na_stolu(array Karte)
+            $karte_na_stolu = array_fill(0, 4, null);   //karte_na_stolu(array Karte)
             $j_karte_na_stolu = json_encode($karte_na_stolu);
             $karte_0 = [];   //karte_0(array Karte)
             $j_karte_0 = json_encode($karte_0);
