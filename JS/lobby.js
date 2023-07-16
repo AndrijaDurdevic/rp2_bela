@@ -33,6 +33,9 @@ function publicGames() {
                     }
                 }
                 cellNumPlayers.textContent = br;
+                if (br === 4){
+                    cellNumPlayers.style.color = 'red';
+                }
                 red.addEventListener("mouseenter", (function(row) {
                     return function() {
                         // Add animation on hover (e.g., increase size)
