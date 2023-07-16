@@ -20,6 +20,7 @@
                     <form method="post" action="index.php?rt=lobby/joinGameLobby">
                         <input type="text" name="id"><br><br>
                         <input type="submit" value="join" name="join">
+                        <button onclick="otvoriKraj()">otvori kraj!</button>
                     </form>
                     <!-- <form method="POST" action="login?rt=lobby/joinGameLobby.php">
                         <input type="text"  id="id" name="id"><br><br>
@@ -40,6 +41,12 @@
             </td>
         </tr>
     </table>
+    <script>
+
+        function otvoriKraj(){
+            window.location.href = "/view/end_game.php";
+        }
+    </script>
     </body>
     </html>
 

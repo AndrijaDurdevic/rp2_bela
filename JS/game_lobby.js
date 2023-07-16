@@ -114,7 +114,20 @@ function pickedTeam(team) {
     }
 }
 
+function decrementTime() {
+    const countdownElement = document.getElementById('countdown');
+    if (time > 0) {
+        time--;
+        countdownElement.innerText = time.toString();
+    }
+    else {
+        clearInterval(timer);
+        alert('Time is up!');
+    }
+}
+
 function zapocniIgru() {
+    // zapocniOdbrojavanje
     window.location.href = "index.php?rt=game";
     // window.location.href = "view/bela.html";
 }

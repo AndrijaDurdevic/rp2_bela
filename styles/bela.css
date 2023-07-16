@@ -1,8 +1,10 @@
 @import "all.css";
 
 .bela-table {
+    top: 10%;
+    left: 10%;
     width: 80%;
-    height: 800px;
+    height: 80%;
     background-color: #228b22;
     border: 10px solid #006400;
     border-radius: 30px;
@@ -96,3 +98,4 @@
     text-align: center;
     border: 1px solid black;
 }
+
