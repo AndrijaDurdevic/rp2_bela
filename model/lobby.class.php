@@ -116,18 +116,31 @@ class Lobby implements JsonSerializable{
     {
         try {
             $db = DB::getConnection();
-            $st = $db->prepare("SELECT id, imena_igraca FROM games WHERE game_type = :gameType, faza = 0");
-            $st->execute(array('gameType' => 1));
+            $st = $db->prepare("SELECT id, imena_igraca FROM games WHERE game_type = :gameType AND faza = :faza");
+            $st->execute(array('gameType' => 1, 'faza' => 0));
+        } catch (PDOException $e) {
+            // Handle the exception
+            // For example, you can log the error or display an error message
+            echo "Error: " . $e->getMessage();
         }
-        catch (PDOException $e) {
-            exit('PDO Error: ' . $e->getMessage());
-        }
-        $row = $st->fetch();
-        if ($row === false)
+        
+        $result = $st->fetchAll(PDO::FETCH_ASSOC);
+        if ($result === false)
             return null;
-        else
-            return $row['id'];
 
+        $igre = [];
+        foreach ($result as $row) {
+            $imena_igraca = json_decode($row['imena_igraca']);
+            $broj_igraca = 0;
+            foreach($imena_igraca as $ime){
+                if($ime != '-') $broj_igraca++;
+            }
+            $novaIgra = [];
+            $novaIgra['id'] = $row['id'];
+            $novaIgra['broj_igraca'] = $broj_igraca;
+            $igre[] = $novaIgra;
+        }
+        return $igre;
     }
 
 }
