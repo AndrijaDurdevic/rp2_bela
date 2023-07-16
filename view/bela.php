@@ -1,3 +1,5 @@
+<?php require_once __DIR__ . '/_header_user.php'; ?>
+
 <!DOCTYPE html>
 <html>
 <head>
