@@ -44,36 +44,36 @@ function isYourTurn (currentOnTurn) {
     }
 }
 
-//ovo nije tu nego unutar klase Karte
-function shuffleDeck(array) {
-    for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-    }
-    return array;
-}
+// //ovo nije tu nego unutar klase Karte
+// function shuffleDeck(array) {
+//     for (let i = array.length - 1; i > 0; i--) {
+//         const j = Math.floor(Math.random() * (i + 1));
+//         [array[i], array[j]] = [array[j], array[i]];
+//     }
+//     return array;
+// }
 
 
-//analogon ovom je valjda dohvati vlastite karte s baze
-//ovdje se dodjeljuju karte igracima
-function dealCards(cards) {
-    for (let i = 0; i < 6; i++) {
-        your.push(cards[0]);
-        cards.shift();
-    }
-    for (let i = 6; i < 12; i++) {
-        enemy1.push(cards[0]);
-        cards.shift();
-    }
-    for (let i = 12; i < 18; i++) {
-        ally.push(cards[0]);
-        cards.shift();
-    }
-    for (let i = 18; i < 24; i++) {
-        enemy2.push(cards[0]);
-        cards.shift();
-    }
-}
+// //analogon ovom je valjda dohvati vlastite karte s baze
+// //ovdje se dodjeljuju karte igracima
+// function dealCards(cards) {
+//     for (let i = 0; i < 6; i++) {
+//         your.push(cards[0]);
+//         cards.shift();
+//     }
+//     for (let i = 6; i < 12; i++) {
+//         enemy1.push(cards[0]);
+//         cards.shift();
+//     }
+//     for (let i = 12; i < 18; i++) {
+//         ally.push(cards[0]);
+//         cards.shift();
+//     }
+//     for (let i = 18; i < 24; i++) {
+//         enemy2.push(cards[0]);
+//         cards.shift();
+//     }
+// }
 
 //tu je vecina
 function displayHands() {
@@ -135,6 +135,7 @@ function displayHands() {
     }
 }
 
+//nema toga ipak
 //u ovoj funkciji ce bit ono s desnim klikom na karte u fazi zvanja i za zvanje bele
 function selectCalls() {
     let you = document.getElementById("your-hand");
@@ -223,21 +224,127 @@ function oneGame() {
 
 
 
-let faza;
-let dupla;
-let max_bodova;
-let max_pobjeda;
-let na_potezu;
-let mjesa;
-let imena_igraca = [];
-let rezultat_igre = [];
-let rezultat_partije = [];
-let rezultat_djeljenja = [];
-let karte_stol = [];
-let karte_igrac = [];
-let zvanja;
 
 
+
+
+
+
+
+
+
+
+var faza;
+var dupla;
+var max_bodova;
+var max_pobjeda;
+var na_potezu;
+var mjesa;
+var imena_igraca = [];
+var rezultat_igre = [];
+var rezultat_partije = [];
+var rezultat_djeljenja = [];
+var karte_stol = [];
+var karte_igrac = [];
+var zvanja;
+var index_igraca;
+var username;
+
+
+//analogon ovom je valjda dohvati vlastite karte s baze
+//ovdje se dodjeljuju karte igracima
+//OBAVLJA SE U INIT
+// function podijeli_karte(cards) {
+//     karte_igrac = cards;
+// }
+
+function prikaziKarte() {
+
+    //mora se dohvatit stanje u ruci i sa stola i tako konstruirat koliko karata imaju ostali igraci
+    //tj ako je bacena karta od igraca i nekom nije taj ima jednu kartu vise, suprotno jednu kartu manje itd
+    //uzme elemente iz bela.html preko id
+    let igrac = document.getElementById("your-hand");
+    let desno = document.getElementById("opponent1");
+    let gore = document.getElementById("ally-hand");
+    let lijevo = document.getElementById("opponent2");
+
+    //remove all cards from display
+    igrac.innerHTML = "";
+    desno.innerHTML = "";
+    gore.innerHTML = "";
+    lijevo.innerHTML = "";
+
+
+    //ok! moze se zadrzat puno ali se treba nekak ishendlat broj karata u tudim rukama(neki array za to bi bio ok)
+    //ovaj for je za prikazivanje slika karata i animacije
+    for (let i = 0; i < karte_igrac.length; i++) {
+        let img = document.createElement("img");
+        img.src = "images/" + karte_igrac[i]['slika'];
+        console.log("pokusavam doc do "+karte_igrac[i]['slika'])
+        img.id = "images/" + karte_igrac[i]['slika'];
+        img.addEventListener("mouseover", function () {
+            img.style.transform = "scale(1.2)";
+            img.style.border = "2px solid yellow";
+        })
+        img.addEventListener("mouseout", function () {
+            // Remove zoom effect on hover
+            img.style.transform = "scale(1)";
+            img.style.border = "none";
+        });
+        img.addEventListener("click", function (){
+            // if (yourTurn == true && adut != "none" && cardTrown == false){
+            //     //!!!!BACIO KARTU
+            //     igrac.removeChild(img);
+            //     //throwCard(img);
+            //     img.removeEventListener("mouseover");
+            // }
+        })
+        igrac.appendChild(img);
+    }
+
+    let duljina_lijevo;
+    let duljina_desno;
+    let duljina_gore;
+    //odredivanje broja karata u tudim rukama prema svojim i onima na stolu
+    if(karte_stol[index_igraca] != null){
+        if(karte_stol[(index_igraca+1)%4] != null) duljina_desno = karte_igrac.length;
+        else duljina_desno = karte_igrac.length + 1;
+
+        if(karte_stol[(index_igraca+2)%4] != null) duljina_gore = karte_igrac.length;
+        else duljina_gore = karte_igrac.length + 1;
+
+        if(karte_stol[(index_igraca+3)%4] != null) duljina_gore = karte_igrac.length;
+        else duljina_lijevo = karte_igrac.length + 1;
+    }
+    else{
+        if(karte_stol[(index_igraca+1)%4] != null) duljina_desno = karte_igrac.length - 1;
+        else duljina_desno = karte_igrac.length;
+
+        if(karte_stol[(index_igraca+2)%4] != null) duljina_gore = karte_igrac.length - 1;
+        else duljina_gore = karte_igrac.length;
+
+        if(karte_stol[(index_igraca+3)%4] != null) duljina_gore = karte_igrac.length - 1;
+        else duljina_lijevo = karte_igrac.length;
+    }
+
+    //ovi forovi su za ostale igrace
+    for (let i = 0; i < duljina_lijevo; i++) {
+        let img = document.createElement("img");
+        img.src = "images/cardBack.jpg";
+        desno.appendChild(img);
+    }
+    for (let i = 0; i < duljina_gore; i++) {
+        let img = document.createElement("img");
+        img.src = "images/cardBack.jpg";
+        gore.appendChild(img);
+    }
+
+    for (let i = 0; i < duljina_desno; i++) {
+        let img = document.createElement("img");
+        img.src = "images/cardBack.jpg";
+        lijevo.appendChild(img);
+    }
+}
 
 //izgleda ok
 //ova funkcija se treba odvijati u fazi izbora aduta
@@ -305,34 +412,36 @@ function pickAdut() {
     document.getElementById("table").appendChild(container);
 }
 
-function init(){
-    //dohvati bitne informacije iz baze(zapravo nikad ne mora dohvatit id igre, ima ga u sessionu i controller radi preko toga)
-    //ajax poziv
-    //faza(faza u kojoj se nalazimo), dupla, max_bodova, max_pobjeda, na_potezu, mjesa, (auzmes ne nego ga dohvaca na zahtjev),
-    //imena_igraca, rezultat_igre, rezultat_partije, rezultat_djeljenja, zvanja, karte_stol, karte_igrac
-    $.ajax({
+function init() {
+    return new Promise(function(resolve, reject) {
+      $.ajax({
         url: "index.php?rt=game/initGame",
         data: {},
         method: "POST",
         dataType: "json",
-        success: function (response) {
-            console.log(response.object);
-            faza = response.object['faza'];
-            dupla = response.object['dupla'];
-            max_bodova = response.object['max_bodova'];
-            max_pobjeda = response.object['max_pobjeda'];
-            na_potezu = response.object['na_potezu'];
-            mjesa = response.object['mjesa'];
-            imena_igraca = response.object['imena_igraca'];
-            rezultat_igre = response.object['rezultat_igre'];
-            //neke od ovih nemoj preuzet ovisno o fazi?(bilo bi besmisleno jer trebaju bit dobro azurirane)
-            rezultat_partije = response.object['rezultat_partije'];
-            rezultat_djeljenja = response.object['rezultat_djeljenja'];
-            zvanja  = response.object['zvanja'];
-            karte_stol  = response.object['karte_stol'];
-            //ovisno o fazi mozda povuci samo prvih 8 karata
-            karte_igrac = response.object['karte_igrac'];
+        success: function(response) {
+          // Assign the received values to variables or update the necessary state
+          faza = response.object['faza'];
+          dupla = response.object['dupla'];
+          max_bodova = response.object['max_bodova'];
+          max_pobjeda = response.object['max_pobjeda'];
+          na_potezu = response.object['na_potezu'];
+          mjesa = response.object['mjesa'];
+          imena_igraca = response.object['imena_igraca'];
+          rezultat_igre = response.object['rezultat_igre'];
+          rezultat_partije = response.object['rezultat_partije'];
+          rezultat_djeljenja = response.object['rezultat_djeljenja'];
+          zvanja = response.object['zvanja'];
+          karte_stol = response.object['karte_stol'];
+          karte_igrac = response.object['karte_igrac'];
+          username = response.object['username'];
+  
+          resolve(); // Resolve the promise to indicate success
+        },
+        error: function(xhr, status, error) {
+          reject(error); // Reject the promise if there's an error
         }
+      });
     });
 }
 
@@ -512,7 +621,11 @@ function odigraj_bela(){
 }
 
 $(document).ready(function() {
-    init();
-    //odigraj_bela();
-    cekaj_adut();
+    init().then(function() {
+        console.log(karte_igrac);
+        prikaziKarte();
+        cekaj_adut();
+    }).catch(function(error) {
+        console.error(error);
+    });
 });

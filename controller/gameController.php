@@ -57,6 +57,7 @@ class GameController
         $player_game_info['rezultat_djeljenja'] = json_decode($game_info['rezultat_djeljenja']);
         $player_game_info['zvanja'] = json_decode($game_info['zvanja']);
         $player_game_info['karte_stol'] = json_decode($game_info['karte_na_stolu']);
+        $player_game_info['username'] = $_SESSION['username'];
     
         $index = 0;
         for($index = 0; $index<4; $index++){
