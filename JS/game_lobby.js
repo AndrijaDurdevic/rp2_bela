@@ -114,21 +114,21 @@ function pickedTeam(team) {
     }
 }
 
+let time = 5;
 function decrementTime() {
-    const countdownElement = document.getElementById('countdown');
-    if (time > 0) {
-        time--;
-        countdownElement.innerText = time.toString();
-    }
-    else {
-        clearInterval(timer);
-        alert('Time is up!');
+    let countdownElement = document.createElement('p');
+
+    while (time > 0) {
+        setTimeout(time--, 1000);
+        countdownElement.innerText = 'igra započinje za(sekunde)' . time ;
+        console.log(time);
+        document.getElementById("body").appendChild(countdownElement);
     }
 }
 
 function zapocniIgru() {
-    // zapocniOdbrojavanje
-    window.location.href = "index.php?rt=game";
+    decrementTime();
+    setTimeout(window.location.href = "index.php?rt=game", 5000);
     // window.location.href = "view/bela.html";
 }
 

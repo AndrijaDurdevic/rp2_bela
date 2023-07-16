@@ -173,6 +173,7 @@ function pickAdut() {
         });
         image.addEventListener("mouseover", function () {
             image.style.transform = "scale(1.2)";
+            image.style.zIndex = 2;
             image.style.border = "2px solid yellow";
         })
         image.addEventListener("mouseout", function () {

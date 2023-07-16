@@ -163,6 +163,10 @@ class lobbyController
     }
 
     public function getPublicGames(){
-
+        $public_games = Lobby::getPublicGames(1);
+        for($i = 0; $i < count($public_games); $i++){
+            $message += sprintf("public games: igrac[" . $i . "] = %s", $public_games[$i]);
+        }
+        echo json_encode(new Message($public_games, $message));
     }
 }

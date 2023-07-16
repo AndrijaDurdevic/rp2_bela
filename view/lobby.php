@@ -4,6 +4,7 @@
     <!DOCTYPE html>
     <html>
     <head>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
         <link rel="stylesheet" href="styles/lobby.css">
     </head>
     <body>
@@ -35,6 +36,7 @@
                         <tr>
                             <td class="name">id igre</td>
                             <td class="players">broj igrača</td>
+                            <button onclick="publicGames()"></button>
                         </tr>
                     </table>
                 </div>
@@ -42,9 +44,16 @@
         </tr>
     </table>
     <script>
-
-        function otvoriKraj(){
-            window.location.href = "/view/end_game.php";
+        function publicGames() {
+            $.ajax({
+                url: 'index.php?rt=lobby/getPublicGames',
+                data: {},
+                method: 'POST',
+                dataType: "json",
+                success: function (response) {
+                    console.log(response.message);
+                }
+            });
         }
     </script>
     </body>
