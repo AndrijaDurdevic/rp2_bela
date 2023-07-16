@@ -168,7 +168,23 @@ class lobbyController
 
     public function getPublicGames()
     {
-        $public_games = belaService::getPublicGames(1);
+        $public_games = lobby::getPublicGames(1);
         echo json_encode($public_games);
+    }
+
+    public function awaitPublicGames()
+    {
+        $old_public_games = lobby::getPublicGames();
+        $change = false;
+        while(true) {
+            $new_public_games = belaService::getPublicGames();
+            if(count($new_public_games) != count($old_public_games)) $promjena = true;
+            if($promjena){
+                $message = sprintf("imamo novu igru!");
+                echo json_encode(new Message($new_public_games, $message));
+                return;
+            }
+            usleep(100000);
+        }
     }
 }

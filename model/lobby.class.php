@@ -112,4 +112,22 @@ class Lobby implements JsonSerializable{
 			return json_decode($row['imena_igraca']);
     }
 
+    static function getPublicGames()
+    {
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare("SELECT id, imena_igraca FROM games WHERE game_type = :gameType, faza = 0");
+            $st->execute(array('gameType' => 1));
+        }
+        catch (PDOException $e) {
+            exit('PDO Error: ' . $e->getMessage());
+        }
+        $row = $st->fetch();
+        if ($row === false)
+            return null;
+        else
+            return $row['id'];
+
+    }
+
 }
