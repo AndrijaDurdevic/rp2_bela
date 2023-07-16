@@ -275,6 +275,22 @@ class Igra implements JsonSerializable{
         return 0;
     }
 
+    static function dohvati_stanje_igre($id){
+        try
+        {
+            $db = DB::getConnection();
+            $st = $db->prepare( 'SELECT faza, na_potezu, mjesa, imena_igraca FROM games WHERE id=:id' );
+            $st->execute( array( 'id' => $id ) );
+        }
+        catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }
+    
+        $row = $st->fetch();
+        if( $row === false )
+            return null;
+
+        return $row;
+    }
+
     static function dohvati_sljedeceg_na_potezu($id){
         try
         {

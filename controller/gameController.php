@@ -81,6 +81,28 @@ class GameController
         }
     }
     
+    function awaitAdut(){
+        
+        // $stari_raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
+        //dohvacamo faza, na_potezu, mjesa, imena_igraca
+        $staro_stanje = Igra::dohvati_stanje_igre($_SESSION['id']);
+        $index_igraca = 0;
+        for($index_igraca = 0; $index_igraca < 4; $index_igraca++){
+            if($staro_stanje['imena_igraca'][$index_igraca] == $_SESSION['username'])
+                break;
+        }
+        if($index_igraca == 4) return; //PROBLEM - nema igraca u partiji
+        // $promjena = false;
+        while(true) {
+            $novo_stanje = Igra::dohvati_stanje_igre($_SESSION['id']);
+            if($novo_stanje['faza'] != 2 || $novo_stanje['na_potezu'] == $index_igraca){
+                $message = sprintf("nes se promjenilo oko zvanja");
+                echo json_encode(new Message($novo_stanje, $message));
+                return;
+            }
+            usleep(100000);
+        }
+    }
 
     // function dijeljenje(){
     // }

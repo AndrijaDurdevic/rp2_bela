@@ -269,7 +269,7 @@ function oneGame() {
     displayHands();
 }
 
-oneGame();
+//oneGame();
 
 
 
@@ -281,7 +281,7 @@ oneGame();
 
 
 
-let faza_igre; //faza
+let faza; //faza
 let dupla;
 let max_bodova;
 let max_pobjeda;
@@ -307,7 +307,7 @@ function init(){
         dataType: "json",
         success: function (response) {
             console.log(response.object);
-            faza_igre = response.object['faza_igre'];
+            faza = response.object['faza'];
             dupla = response.object['dupla'];
             max_bodova = response.object['max_bodova'];
             max_pobjeda = response.object['max_pobjeda'];
@@ -326,12 +326,10 @@ function init(){
     });
 }
 
-//mozemo zvat fje u controller, on ce izvuc iz baze sve kaj treba skup s id-em
-function odigraj_igru(){
-    //dohvati bitne podatke iz baze
-    //while(true){
-        //ako je neki tim pobjedio ispisi i ostani na tome(dok neko ne stisne gumb(koj treba napraviti))
-        //zapocni novu partiju
+function kraj_partija(){
+    return false;
+    //provjrava je li netko dosao do max scorea
+    //mozda ispisuje imena pobjednika i klik koj vodi do lobbyja
 }
 
 function odigraj_partija(){
@@ -339,6 +337,13 @@ function odigraj_partija(){
         //ako je neki tim dosao do 1001(il kaj vec)(s nekom logikom) vrati true
         //podjeli karte
         //zapocni novo djeljenje
+    while(1){
+        if(kraj_partija()){
+            //mozda postavi zastavicu
+            break;
+        }
+        odigraj_dijeljenje();
+    }
 }
 
 function odigraj_dijeljenje(){
@@ -350,6 +355,84 @@ function odigraj_dijeljenje(){
     //zvanja(animacija-no user input)
     //baci sve karte (kad bacis zadnju kartu nemoj skupit karte nego ju dojavi svima)
     //skupi karte, azuriraj bazu
+    //cekaj_adut();
+
+    switch(faza){
+        case 2:
+            //zvanje aduta
+            //treba vidit tko mjesa i tko je na zvanju
+            cekaj_adut();
+
+
+            //ako nisi na redu, long poolaj dok ne dodes na red ili se ne promjeni faza
+            //ako je na_redu onaj koj mjesa, on mora kliknut adut
+            //ako netko izabere adut azurira se: adut, na_potezu, faza
+            break;
+        case 3:
+            //jos dvije karte, animacija zvanja
+            //animacija zvanja
+            break;
+        case 4: //...
+    }
 }
 
-init();
+//long pool
+function cekaj_adut() {
+    $.ajax({
+        url: "index.php?rt=game/awaitAdut",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function (response) {
+            console.log(response.message);
+            //if(nije se promjenila faza)
+            pickAdut();
+            //else pozovi odigraj_djeljenje
+            //azuriraj bazu podataka
+
+            //dobit ce odgovor tek kad se promjenila faza ili kad je on na redu
+            //u odgovoru dobiva fazu, na_potezu, mjesa
+            //ako je idalje faza 2:
+                //ako si ti na redu, odaberi adut (vidi je li na musu ili ne)
+                //ako si odabrao adut update: adut, faza, na_potezu
+                //ako si odabrao dalje update: na_potezu
+            //ako je sad faza 3:
+                //pozovi odigraj djeljenje
+        },
+        error: function (xhr, status, error) {
+            // Handle error condition if needed
+            // cekajAdut();
+        }
+    });
+}
+
+function kraj_bela(){
+    return false;
+    //provjrava je li netko dosao do max scorea
+    //mozda ispisuje imena pobjednika i klik koj vodi do lobbyja
+}
+
+function odigraj_bela(){
+    //while(1)
+        //provjeri da nije kraj igre
+        //while(1)
+            //provjeri da nije kraj partije
+            //displayHands()
+            //switch faza
+                //faza 2:   //zvanje aduta
+                    //long pooling
+
+    while(1){
+        if(kraj_bela()){
+            //mozda postavi zastavicu
+            break;
+        }
+        odigraj_partija();
+    }
+}
+
+$(document).ready(function() {
+    init();
+    //odigraj_bela();
+    cekaj_adut();
+});
