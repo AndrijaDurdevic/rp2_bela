@@ -78,6 +78,10 @@ function azuriraj(availableGames){
     }
 }
 
+function openEndGame(){
+
+}
+
 $(document).ready(function() {
     publicGames().then(function() {
   //      awaitPublicGames();
