@@ -196,9 +196,9 @@ var username;
 
 function prikaziKarteNaStolu(){
     sredinaStola = document.getElementById('karte-na-stolu');
-    for ( let i = 0; i < karte_na_stolu.length; i++){
+    for ( let i = 0; i < karte_stol.length; i++){
         img = document.createElement('img');
-        img.src = "images/" + karte_na_stolu[i];
+        img.src = "images/" + karte_stol[i];
         img.style.transform = 'scale(0.7)';
         sredinaStola.appendChild(img);
     }
@@ -289,6 +289,7 @@ function prikaziKarte() {
         if(karte_stol[(index_igraca+3)%4] != null) duljina_gore = karte_igrac.length - 1;
         else duljina_lijevo = karte_igrac.length;
     }
+
 
     //ovi forovi su za ostale igrace
     for (let i = 0; i < duljina_lijevo; i++) {
@@ -708,23 +709,27 @@ function ispisiImenaIgraca(){
 
 //zvanja = [([ , , ], jakov), ([ , , , ], jakov), ([ , , ], andrija))]
 function prikaziZvanja(zvanja) {
-    stol = document.getElementById('karte-na-stolu');
+    let stol = document.getElementById('karte-na-stolu');
     console.log(zvanja.length);
     for (let i = 0; i < zvanja.length; i++) {
-        zvanje = document.createElement('div');
+        let zvanje = document.createElement('div');
         zvanje.textContent = zvanja[i][1];
         console.log(zvanja[i][0]);
         for (let j = 0; j < zvanja[i][0].length; j++) {
             raspon = zvanja[i][0].length;
-            img = document.createElement('img');
+            let img = document.createElement('img');
             img.src = zvanja[i][0][j];
+            console.log(img.src);
             img.style.transform = `translate(${0}px, ${Math.abs(raspon - i * 10) - 10}px) rotate(${-raspon + i * 10}deg)`;
             img.style.zIndex = '1';
             img.style.margin = `${-Math.abs(raspon - i * 10)}px`;
             zvanje.appendChild(img);
         }
         stol.appendChild(zvanje);
-        setTimeout( stol.removeChild(zvanje), 3000);
+
+        setTimeout(function() {
+            stol.removeChild(zvanje);
+        }, 3000);
     }
 }
 function prikaziRezultatDjeljenja() {
@@ -737,10 +742,11 @@ function prikaziRezultatDjeljenja() {
 $(document).ready(function() {
     init().then(function() {
         //prikaziZvanja([["images/7k.jpg","images/8k.jpg"], "jakov"]);
+        prikaziZvanja([[["images/7k.jpg","images/8k.jpg"], "jakov"]]);
         ispisiImenaIgraca();
         console.log(karte_igrac);
         prikaziKarte();
-        //odigraj_dijeljenje();
+        odigraj_dijeljenje();
     }).catch(function(error) {
         console.error(error);
     });
