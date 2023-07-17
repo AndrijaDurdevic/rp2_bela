@@ -13,6 +13,10 @@
             <th>Mi</th>
             <th>Vi</th>
         </tr>
+        <tr>
+            <td id="mi">0</td>
+            <td id="vi">0</td>
+        </tr>
     </table>
 </div>
 
