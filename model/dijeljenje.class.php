@@ -81,23 +81,213 @@ class Dijeljenje implements JsonSerializable{
         
     }
 
-    // static function dohvati_karte_igrac($id, $username){
-    //     try {
-    //         $db = DB::getConnection();
-    //         $st = $db->prepare('SELECT faza, na_potezu, mjesa, imena_igraca FROM games WHERE id=:id');
-    //         $st->execute(array('id' => $id));
-    //     } catch (PDOException $e) {
-    //         exit('PDO error ' . $e->getMessage());
-    //     }
+    static function dohvati_zvanja($id){
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('SELECT karte_0, karte_1, karte_2, karte_3, mjesa FROM games WHERE id=:id');
+            $st->execute(array('id' => $id));
+        } catch (PDOException $e) {
+            exit('PDO error ' . $e->getMessage());
+        }
         
-    //     $row = $st->fetch(PDO::FETCH_ASSOC); // Specify fetch mode as PDO::FETCH_ASSOC
-    //     if ($row === false) {
-    //         return null;
-    //     }
-    //     $row['imena_igraca'] = json_decode($row['imena_igraca']);
-    //     return $row;
+        $row = $st->fetch(PDO::FETCH_ASSOC); // Specify fetch mode as PDO::FETCH_ASSOC
+        if ($row === false) {
+            return null;
+        }
+
+        $karte_igraca = [];
+        for($i = 0; $i < 4; $i++){
+            $karte_igraca[$i] = $row['karte_' + $i]; //!!
+            // for($j = 0; $j < count($karte_igraca[$i]); $j++){
+            //     $karte_igraca[$i][$j] = json_decode($karte_igraca[$i]);
+            // }
+        }
+        //sada imamo array karata
+        //trebamo provjeravat prvo tko ima najvece zvanje
+        $zvanja = []; //array(array(array(karte), vrijednost))
+        //za svakog provjeravamo jel ima redom 4 ista DECKA(4), DEVETKI(2), i onda provjeravamo ostale (3,5,6,7)
+        //ako nema nista od toga provjeravamo karte s desna na lijevo (sortirane su silazno) za najduzi niz u istoj boji 
+        //spremamo po redu od najveceg do najmanjeg zvanja
+        //prodi po svim igracima i skuzi ko ima najbolje zvanje
+
         
-    // }
+        for($i = 0; $i < 4; $i++){
+            $tempZvanje = [];
+            $broj = 0;
+            //4 DECKA
+            for($j = 0; $j < 7; $j++){
+                if($karte_igraca[$i][$j]['vrijednost'] == 4){
+                     $broj++;
+                     $tempZvanje[] = $karte_igraca[$i][$j];
+                }
+            }
+            if($broj == 4){
+                $zvanje = [];
+                $zvanje['vrijednost'] = 200;
+                $zvanje['karte'] = $tempZvanje;
+                $zvanja[$i][] = $zvanje;
+            }
+            $tempZvanje = [];
+            $broj = 0;
+            //4 DEVETKE
+            for($j = 0; $j < 7; $j++){
+                if($karte_igraca[$i][$j]['vrijednost'] == 2){
+                     $broj++;
+                     $tempZvanje[] = $karte_igraca[$i][$j];
+                }
+            }
+            if($broj == 4){
+                $zvanje = [];
+                $zvanje['vrijednost'] = 150;
+                $zvanje['karte'] = $tempZvanje;
+                $zvanja[$i][] = $zvanje;
+            }
+            //4 iste ostale(deset-as)
+            for($k = 3; $k < 8; $k++){
+                if($k == 4) continue;
+
+                $tempZvanje = [];
+                $broj = 0;
+                for($j = 0; $j < 7; $j++){
+                    if($karte_igraca[$i][$j]['vrijednost'] == $k){
+                         $broj++;
+                         $tempZvanje[] = $karte_igraca[$i][$j];
+                    }
+                }
+                if($broj == 4){
+                    $zvanje = [];
+                    $zvanje['vrijednost'] = 100;
+                    $zvanje['karte'] = $tempZvanje;
+                    $zvanja[$i][] = $zvanje;
+                }
+            }
+
+            // sada smo (nadam se) nasli ako netko ima 4 iste
+            // ostalo je provjeriti tko ima karte za redom
+            // boduju se 20(3 za redom), 50(4 za redom), 100(5 za redom)
+            // pet je najvise ali cemo nastaviti traziti da vidimo jel ima belot
+            
+            //sortirane pa mozemo provjeravat po redu
+            $tempZvanje = [];
+            for($j = 0; $j < 7; $j++){
+                if(count($tempZvanje) == 0){
+                    $tempZvanje[] = $karte_igraca[$i][$j];
+                    continue;
+                }
+                if($karte_igraca[$i][$j]['boja'] == end($tempZvanje)['boja'] && $karte_igraca[$i][$j]['vrijednost'] == end($tempZvanje)['vrijednost'] + 1){
+                    $tempZvanje[] = $karte_igraca[$i][$j];
+                    continue;
+                }
+                else if(count($tempZvanje) >= 3){
+                    $zvanje = [];
+                    if(count($tempZvanje) == 3) $zvanje['vrijednost'] = 20;
+                    if(count($tempZvanje) == 4) $zvanje['vrijednost'] = 50;
+                    if(count($tempZvanje) >= 4 && count($tempZvanje) <= 7 ) $zvanje['vrijednost'] = 100;
+                    if(count($tempZvanje) == 8) $zvanje['vrijednost'] = 1001;
+                    $zvanje['karte'] = $tempZvanje;
+                    $zvanja[$i][] = $zvanje;
+
+                    $tempZvanje = [];
+                    $tempZvanje[] = $karte_igraca[$i][$j];
+                }
+                else{
+                    $tempZvanje = [];
+                    $tempZvanje[] = $karte_igraca[$i][$j]; 
+                }
+            }
+            //ako smo izasli s nizom
+            if(count($tempZvanje) >= 3){
+                $zvanje = [];
+                if(count($tempZvanje) == 3) $zvanje['vrijednost'] = 20;
+                if(count($tempZvanje) == 4) $zvanje['vrijednost'] = 50;
+                if(count($tempZvanje) >= 4 && count($tempZvanje) <= 7 ) $zvanje['vrijednost'] = 100;
+                if(count($tempZvanje) == 8) $zvanje['vrijednost'] = 1001;
+                $zvanje['karte'] = $tempZvanje;
+                $zvanja[$i][] = $zvanje;
+            }
+        }
+
+        //treba jos provjeriti koj tim ima najvecu vrijednost
+        $najveca_vrijednost_0 = [];
+        $najveca_vrijednost_0['igrac'] = '-1';
+        $najveca_vrijednost_0['vrijednost'] = 0;
+
+        foreach($zvanja[0] as $zv){
+            if($najveca_vrijednost_0['vrijednost'] < $zv['vrijednost']){
+                $najveca_vrijednost_0['vrijednost'] = $zv['vrijednost'];
+                $najveca_vrijednost_0['igrac'] = 0;
+            }
+        }
+        foreach($zvanja[2] as $zv){
+            if($najveca_vrijednost_0['vrijednost'] < $zv['vrijednost']){
+                $najveca_vrijednost_0['vrijednost'] = $zv['vrijednost'];
+                $najveca_vrijednost_0['igrac'] = 2;
+            }
+        }
+
+        $najveca_vrijednost_1 = [];
+        $najveca_vrijednost_1['igrac'] = '-1';
+        $najveca_vrijednost_1['vrijednost'] = 0;
+
+        foreach($zvanja[1] as $zv){
+            if($najveca_vrijednost_1['vrijednost'] < $zv['vrijednost']){
+                $najveca_vrijednost_1['vrijednost'] = $zv['vrijednost'];
+                $najveca_vrijednost_1['igrac'] = 1;
+            }
+        }
+        foreach($zvanja[3] as $zv){
+            if($najveca_vrijednost_1['vrijednost'] < $zv['vrijednost']){
+                $najveca_vrijednost_1['vrijednost'] = $zv['vrijednost'];
+                $najveca_vrijednost_1['igrac'] = 3;
+            }
+        }
+
+        //potvrdena kriva rijec
+        $potvrdena_zvanja = [];
+
+        //sada smo skuzili tko ima najvece zvanje(samo jedan tim smije pozvati)
+        if($najveca_vrijednost_1['vrijednost'] > $najveca_vrijednost_0['vrijednost']){
+            $potvrdena_zvanja[0] = [];
+            $potvrdena_zvanja[2] = [];
+            $potvrdena_zvanja[1] = $zvanja[1];
+            $potvrdena_zvanja[3] = $zvanja[3];
+        }
+        else if($najveca_vrijednost_0['vrijednost'] > $najveca_vrijednost_1['vrijednost']){
+            $potvrdena_zvanja[1] = [];
+            $potvrdena_zvanja[3] = [];
+            $potvrdena_zvanja[0] = $zvanja[0];
+            $potvrdena_zvanja[2] = $zvanja[2];
+        }
+        else if($najveca_vrijednost_0['vrijednost'] == 0){
+            $potvrdena_zvanja[1] = [];
+            $potvrdena_zvanja[3] = [];
+            $potvrdena_zvanja[0] = [];
+            $potvrdena_zvanja[2] = [];
+        }
+        else{
+            //nadi sljedeceg na redu nakon mjesanja
+            $sljedeci = $row['mjesa'];
+            for($p = 0; $p < 4; $p++){
+                $sljedeci = ($sljedeci + 1) % 4;
+                if($sljedeci == $najveca_vrijednost_0['igrac']){
+                    $potvrdena_zvanja[1] = [];
+                    $potvrdena_zvanja[3] = [];
+                    $potvrdena_zvanja[0] = $zvanja[0];
+                    $potvrdena_zvanja[2] = $zvanja[2];
+                    break;
+                }
+                if($sljedeci == $najveca_vrijednost_1['igrac']){
+                    $potvrdena_zvanja[0] = [];
+                    $potvrdena_zvanja[2] = [];
+                    $potvrdena_zvanja[1] = $zvanja[1];
+                    $potvrdena_zvanja[3] = $zvanja[3];
+                    break;
+                }
+            }
+        }
+        return $potvrdena_zvanja;
+        
+    }
 
     static function dohvati_karte_igrac($id){
         try

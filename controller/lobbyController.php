@@ -168,7 +168,7 @@ class lobbyController
 
     public function getPublicGames()
     {
-        $public_games = lobby::getPublicGames();
+        $public_games = Lobby::getPublicGames();
         $message = sprintf("dobili igre");
         echo json_encode(new Message($public_games, $message));
     }
@@ -176,10 +176,10 @@ class lobbyController
     //long pooling function
     public function awaitPublicGames()
     {
-        $old_public_games = lobby::getPublicGames();
+        $old_public_games = Lobby::getPublicGames();
         $change = false;
         while(true) {
-            $new_public_games = lobby::getPublicGames();
+            $new_public_games = Lobby::getPublicGames();
             if(count($new_public_games) != count($old_public_games)) $change = true;
             if($change){
                 $message = sprintf("imamo novu igru!");

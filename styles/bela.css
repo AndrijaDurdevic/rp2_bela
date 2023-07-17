@@ -63,19 +63,19 @@ body {
 }
 
 
-.player:nth-child(3) {
+.player:nth-child(1) {
     top: 0;
     left: 50%;
     transform: translateX(-50%);
 }
 
-.player:nth-child(1) {
+.player:nth-child(2) {
     top: 50%;
     left: 0;
     transform: translateY(-50%) rotate(90deg);
 }
 
-.player:nth-child(2) {
+.player:nth-child(3) {
     top: 50%;
     right: 0;
     transform: translateY(-50%) rotate(-0.25turn);

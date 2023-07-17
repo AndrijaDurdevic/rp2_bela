@@ -364,6 +364,24 @@ function pickAdut() {
     document.getElementById("table").appendChild(container);
 }
 
+function dohvatiZvanja() {
+    return new Promise(function(resolve, reject) {
+      $.ajax({
+        url: "index.php?rt=game/getZvanja",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function(response) {
+          console.log(response.object);
+          resolve(); // Resolve the promise to indicate success
+        },
+        error: function(xhr, status, error) {
+          reject(error); // Reject the promise if there's an error
+        }
+      });
+    });
+}
+
 function getHand() {
     return new Promise(function(resolve, reject) {
       $.ajax({
@@ -418,8 +436,6 @@ function init() {
 
 function kraj_partija(){
     return false;
-    //provjrava je li netko dosao do max scorea
-    //mozda ispisuje imena pobjednika i klik koj vodi do lobbyja
 }
 
 function odigraj_partija(){
@@ -439,36 +455,12 @@ function odigraj_dijeljenje(){
         case 2:
             console.log("case2 cekam adut iz odigraj_dijeljenje");
             cekaj_adut();
-            // //mislim da je sva logika obavljena u cekaj_adut
-            // cekaj_adut().then(function() {
-            //     if(faza == 2){
-            //         cekaj_adut();
-            //     }
-            //     else odigraj_dijeljenje();
-            // }).catch(function(error) {
-            //     console.error(error);
-            // });
             break;
         case 3:
-            console.log(karte_igrac);
-            //TODO HTIO BI DA SE OVO RADI U BAZI
-            //karte_igrac = istakniAdut(karte_igrac);
+            console.log(karte_igrac);;
             //napravi animaciju talona?
             console.log("case3 prikazi 8 karata");
             prikaziKarte();
-            // //mislim da ovaj get hand uopce ne treba ? ako prelazimo iz pick adut je vec obavljen init, isto kad dolazimo iz refresha
-            // getHand().then(function() {
-            //     console.log(karte_igrac);
-            //     karte_igrac = istakniAdut(karte_igrac);
-            //     //napravi animaciju talona?
-            //     prikaziKarte();
-            //     //napravi animaciju zvanja
-            //     //odigraj_dijeljenje();
-            // }).catch(function(error) {
-            //     console.error(error);
-            // });
-            //jos dvije karte, animacija zvanja
-            //animacija zvanja
             break;
         case 4: //...
     }
@@ -561,20 +553,10 @@ function cekaj_adut() {
             //pickAdut();
             console.log(response.object);
             if(response.object['faza'] == faza){
-                //pickedAdut = false;
                 na_potezu = response.object["na_potezu"];
                 pickAdut();
-                // pickAdut().then(function() {
-                //     init();
-                    
-                // }).catch(function(error) {
-                //     console.error(error);
-                // });
             }
             else{
-                //tu se sve azurira preko init
-                // faza = response.object['faza'];
-                // na_potezu = response.object['na_potezu'];
                 console.log("zakljucili smo da se promjenila faza");
                 init().then(function() {
                     odigraj_dijeljenje();
@@ -593,19 +575,9 @@ function cekaj_adut() {
 
 function kraj_bela(){
     return false;
-    //provjrava je li netko dosao do max scorea
-    //mozda ispisuje imena pobjednika i klik koj vodi do lobbyja
 }
 
 function odigraj_bela(){
-    //while(1)
-        //provjeri da nije kraj igre
-        //while(1)
-            //provjeri da nije kraj partije
-            //displayHands()
-            //switch faza
-                //faza 2:   //zvanje aduta
-                    //long pooling
 
     while(1){
         if(kraj_bela()){
@@ -633,10 +605,11 @@ function ispisiImenaIgraca(){
 
 $(document).ready(function() {
     init().then(function() {
+        dohvatiZvanja();
         ispisiImenaIgraca();
         console.log(karte_igrac);
         prikaziKarte();
-        //odigraj_dijeljenje();
+        odigraj_dijeljenje();
     }).catch(function(error) {
         console.error(error);
     });

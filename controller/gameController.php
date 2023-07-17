@@ -180,6 +180,14 @@ class GameController
             echo json_encode(new Message(null, "Nema korisnika u igri."));
         }
     }
+
+    public function getZvanja()
+    {
+        //vraca zvanja (array Karte), index (index igraca cije je zvanje)
+        $zvanja = Dijeljenje::dohvati_zvanja($_SESSION['id']);
+        $message = sprintf("dobili zvanja");
+        echo json_encode(new Message($zvanja, $message));
+    }
 }
 
 
