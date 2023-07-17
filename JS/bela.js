@@ -134,24 +134,24 @@ function oneTurn(cards) {
 //ovo bi trebala bit animacija bacanja
 
 
-function istakniAdut(cards) {
-    let adutCards = [];
-    let otherCards = [];
+// function istakniAdut(cards) {
+//     let adutCards = [];
+//     let otherCards = [];
   
-    // Separate cards with the adut attribute from other cards
-    for (let i = 0; i < cards.length; i++) {
-      if (cards[i].adut === adut) {
-        adutCards.push(cards[i]);
-      } else {
-        otherCards.push(cards[i]);
-      }
-    }
+//     // Separate cards with the adut attribute from other cards
+//     for (let i = 0; i < cards.length; i++) {
+//       if (cards[i].adut === adut) {
+//         adutCards.push(cards[i]);
+//       } else {
+//         otherCards.push(cards[i]);
+//       }
+//     }
   
-    // Concatenate the two arrays to preserve the order
-    let updatedCards = otherCards.concat(adutCards);
+//     // Concatenate the two arrays to preserve the order
+//     let updatedCards = otherCards.concat(adutCards);
   
-    return updatedCards;
-  }
+//     return updatedCards;
+//   }
 
 
 
@@ -262,24 +262,24 @@ function prikaziKarte() {
     let duljina_desno;
     let duljina_gore;
     //odredivanje broja karata u tudim rukama prema svojim i onima na stolu
-    if(karte_stol[index_igraca] != null){
-        if(karte_stol[(index_igraca+1)%4] != null) duljina_desno = karte_igrac.length;
+    if(karte_na_stolu[index_igraca] != null){
+        if(karte_na_stolu[(index_igraca+1)%4] != null) duljina_desno = karte_igrac.length;
         else duljina_desno = karte_igrac.length + 1;
 
-        if(karte_stol[(index_igraca+2)%4] != null) duljina_gore = karte_igrac.length;
+        if(karte_na_stolu[(index_igraca+2)%4] != null) duljina_gore = karte_igrac.length;
         else duljina_gore = karte_igrac.length + 1;
 
-        if(karte_stol[(index_igraca+3)%4] != null) duljina_gore = karte_igrac.length;
+        if(karte_na_stolu[(index_igraca+3)%4] != null) duljina_gore = karte_igrac.length;
         else duljina_lijevo = karte_igrac.length + 1;
     }
     else{
-        if(karte_stol[(index_igraca+1)%4] != null) duljina_desno = karte_igrac.length - 1;
+        if(karte_na_stolu[(index_igraca+1)%4] != null) duljina_desno = karte_igrac.length - 1;
         else duljina_desno = karte_igrac.length;
 
-        if(karte_stol[(index_igraca+2)%4] != null) duljina_gore = karte_igrac.length - 1;
+        if(karte_na_stolu[(index_igraca+2)%4] != null) duljina_gore = karte_igrac.length - 1;
         else duljina_gore = karte_igrac.length;
 
-        if(karte_stol[(index_igraca+3)%4] != null) duljina_gore = karte_igrac.length - 1;
+        if(karte_na_stolu[(index_igraca+3)%4] != null) duljina_gore = karte_igrac.length - 1;
         else duljina_lijevo = karte_igrac.length;
     }
 
@@ -441,7 +441,7 @@ function init() {
           rezultat_partije = response.object['rezultat_partije'];
           rezultat_djeljenja = response.object['rezultat_djeljenja'];
           zvanja = response.object['zvanja'];
-          karte_stol = response.object['karte_stol'];
+          karte_na_stolu = response.object['karte_na_stolu'];
           karte_igrac = response.object['karte_igrac'];
           username = response.object['username'];
   
@@ -474,24 +474,19 @@ function odigraj_dijeljenje(){
     switch(faza){
         case 2:
             console.log("case2 cekam adut iz odigraj_dijeljenje");
-            prikaziZvanja([[["images/8k.jpg","images/8k.jpg","images/8k.jpg"], 'jakov'],
-                [["images/8k.jpg","images/8k.jpg" ,"images/8k.jpg" ,"images/8k.jpg" ], 'jakov'],
-                [["images/8k.jpg", "images/8k.jpg","images/8k.jpg" ,"images/8k.jpg" ], 'andrija']]);
             cekaj_adut();
             break;
         case 3:
-            console.log(karte_igrac);;
+            console.log(karte_igrac);
             //napravi animaciju talona?
             console.log("case3 prikazi 8 karata");
             prikaziKarte();
+            //prikaziZvanja();  // ANIMACIJA
+            cekaj_potez();
             break;
-        case 4: //...prikazi zvanja
-        case 5:// ako si na potezu -> igraš, ako ne ->prikaži bacanje onog ko igra
-            prikaziKarte();
+        case 4: //...
     }
 }
-
-
 
 function updateAdut(){
     switch (adut){
@@ -569,6 +564,61 @@ function updateAdut(){
 }
 
 //long pool
+function cekaj_potez() {
+    return new Promise(function(resolve, reject) {
+        $.ajax({
+          url: "index.php?rt=game/awaitPotez",
+          data: {},
+          method: "POST",
+          dataType: "json",
+          success: function(response) {
+            //ako je faza razlicita od 3(4 znaci ponovno pokupi karte)
+            //dobio sljedeci potez:
+            //!!!   trebaju nam karte_na_stolu, faza, na_potezu
+            //krug staje kada netko dobi 4 karte na stolu kao odgovor
+
+            //drugacija faza:
+            if(response.object['faza'] != faza){
+                console.log("zakljucili smo da se promjenila faza");
+                init().then(function() {
+                    skupiKarte();   //ANIMACIJA
+                    odigraj_dijeljenje();
+                }).catch(function(error) {
+                    console.error(error);
+                });
+            }
+            //nisi ti na potezu:
+            else if(response.object['na_potezu'] != index_igraca){
+                //netko je bacio kartu
+                //get faza
+                init().then(function() {
+                    prikaziKarteNaStolu();   //ANIMACIJA
+                    cekaj_potez();
+                }).catch(function(error) {
+                    console.error(error);
+                });
+            }
+            //ti si na potezu:
+            else{
+                //tvoj karta je vec na stolu: (ovdje se promjeni faza)
+                if(response.object['karte_na_stolu'] != null){
+                    zavrsiKrug();
+                }
+                //baci kartu
+                else{
+                    pickKarta(); //display hands ima samo ispisivanje karata, ovdje se napravi da se neka moze kliknuti
+                }
+            }
+            resolve(); // Resolve the promise to indicate success
+          },
+          error: function(xhr, status, error) {
+            reject(error); // Reject the promise if there's an error
+          }
+        });
+    });
+}
+
+//long pool
 function cekaj_adut() {
     return new Promise(function(resolve, reject) {
         $.ajax({
@@ -597,6 +647,25 @@ function cekaj_adut() {
             reject(error); // Reject the promise if there's an error
           }
         });
+    });
+}
+
+function zavrsiKrug(){
+//prebacuje faza=4, karte_na_stolu = [null,null,null,null], mjesa = (mjesa+1)%4, na_potezu = (mjesa+1+1)%4;
+    $.ajax({
+        url: "index.php?rt=game/zavrsiKrug",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function (response) {
+            console.log(response.message);
+            init().then(function() {
+                skupiKarte();   //ANIMACIJA
+                odigraj_dijeljenje();
+            }).catch(function(error) {
+                console.error(error);
+            });
+        }
     });
 }
 
@@ -658,16 +727,9 @@ function prikaziRezultatDjeljenja() {
     vi.textContent = rezultat_partije[1];
 }
 
-// function prikaziTkoJeNaPotezu() {
-//     stanje =
-// }
-
 $(document).ready(function() {
     init().then(function() {
-        karte_na_stolu.push('7h.jpg');
-        karte_na_stolu.push('7h.jpg');
-        prikaziKarteNaStolu();
-        dohvatiZvanja();
+        prikaziZvanja([["images/7k.jpg","images/8k.jpg"], "jakov"]);
         ispisiImenaIgraca();
         console.log(karte_igrac);
         prikaziKarte();

@@ -27,35 +27,20 @@ class Karte implements JsonSerializable {
         return $this->karte;
     }
 
-    function promjesajKarte() {
-        $brKarata = count($this->karte); //zapravo uvijek mjesamo cijeli spil znaci = 32
-        $brParticija = rand(10, 15);
-        
-        // Generate random unique edges
-        $granice = [];
-        while (count($granice) < $brParticija) {
-            $granica = rand(0, $brKarata);
-            if (!in_array($granica, $granice)) {
-                $granice[] = $granica;
-            }
+    static function promjesajKarte($karte) {
+        $brKarata = count($karte);
+    
+        for ($i = $brKarata - 1; $i >= 1; $i--) {
+            $j = rand(0, $i);
+            // Swap the cards at positions $i and $j
+            $temp = $karte[$i];
+            $karte[$i] = $karte[$j];
+            $karte[$j] = $temp;
         }
-        sort($granice);
-        
-        // Partition the array based on the edges
-        $particije = [];
-        $pocetak = 0;
-        foreach ($granice as $granica) {
-            $particije[] = array_slice($this->karte, $pocetak, $granica - $pocetak);
-            $pocetak = $granica;
-        }
-        $particije[] = array_slice($this->karte, $pocetak);
-        
-        // Randomly permute the partitions
-        shuffle($particije);
-        
-        // Flatten the partitions back into a single array
-        $this->karte = array_merge(...$particije);
+    
+        return $karte;
     }
+    
 
     //poslozi karte u ruci
     static function posloziKarte($karte, $adut) {
@@ -100,35 +85,35 @@ class Karte implements JsonSerializable {
 
     //vjvr nece trebati:
     static function promjesaj($karte) {
-        $brKarata = count($karte); //zapravo uvijek mjesamo cijeli spil znaci = 32
-        $brParticija = rand(10, 15);
+        // $brKarata = count($karte); //zapravo uvijek mjesamo cijeli spil znaci = 32
+        // $brParticija = rand(10, 15);
         
-        // Generate random unique edges
-        $granice = [];
-        while (count($granice) < $brParticija) {
-            $granica = rand(0, $brKarata);
-            if (!in_array($granica, $granice)) {
-                $granice[] = $granica;
-            }
-        }
-        sort($granice);
+        // // Generate random unique edges
+        // $granice = [];
+        // while (count($granice) < $brParticija) {
+        //     $granica = rand(0, $brKarata);
+        //     if (!in_array($granica, $granice)) {
+        //         $granice[] = $granica;
+        //     }
+        // }
+        // sort($granice);
         
-        // Partition the array based on the edges
-        $particije = [];
-        $pocetak = 0;
-        foreach ($granice as $granica) {
-            $particije[] = array_slice($karte, $pocetak, $granica - $pocetak);
-            $pocetak = $granica;
-        }
-        $particije[] = array_slice($karte, $pocetak);
+        // // Partition the array based on the edges
+        // $particije = [];
+        // $pocetak = 0;
+        // foreach ($granice as $granica) {
+        //     $particije[] = array_slice($karte, $pocetak, $granica - $pocetak);
+        //     $pocetak = $granica;
+        // }
+        // $particije[] = array_slice($karte, $pocetak);
         
-        // Randomly permute the partitions
-        shuffle($particije);
+        // // Randomly permute the partitions
+        // shuffle($particije);
         
-        // Flatten the partitions back into a single array
-        $promjesaneKarte = array_merge(...$particije);
+        // // Flatten the partitions back into a single array
+        // $promjesaneKarte = array_merge(...$particije);
         
-        return $promjesaneKarte;
+        // return $promjesaneKarte;
     }
     
     public function jsonSerialize() {

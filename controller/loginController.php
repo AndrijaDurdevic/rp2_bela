@@ -6,6 +6,9 @@ class LoginController
 
     public function logout()
     {
+        if(isset($_SESSION['id'])){
+            Igra::izadi($_SESSION['id'], $_SESSION['username']);
+        }
         session_unset();
         session_destroy();
         header( 'Location: index.php' );

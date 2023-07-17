@@ -15,7 +15,10 @@ class lobbyController
         require_once __DIR__ . '/../view/lobby.php';
     }
     function natrag(){
-        if(isset($_SESSION['id'])) unset($_SESSION['id']);
+        if(isset($_SESSION['id'])){
+            Igra::izadi($_SESSION['id'], $_SESSION['username']);
+            unset($_SESSION['id']);
+        }
         require_once __DIR__ . '/../view/lobby.php';
     }
     function createGame(){
