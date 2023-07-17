@@ -25,6 +25,7 @@
     <div class="player" id="opponent1"></div>
     <div class="player" id="opponent2"></div>
     <div class="you" id="your-hand"></div>
+    <div class="karte-na-stolu" id="karte-na-stolu"></div>
 </div>
 
 <div class="textbox top" id="ally-name"></div>

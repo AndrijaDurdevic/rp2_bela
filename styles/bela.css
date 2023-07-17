@@ -18,6 +18,14 @@ body {
     align-items: center;
     position: absolute;
 }
+.karte-na-stolu {
+    width: max-content;
+    height: max-content;
+    left: 50%;
+    top: 50%;
+    background-color: transparent;
+    border-radius: 15px;
+}
 
 .player {
     position: absolute;
