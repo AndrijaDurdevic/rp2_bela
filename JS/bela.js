@@ -187,7 +187,7 @@ var imena_igraca = [];
 var rezultat_igre = [];
 var rezultat_partije = [];
 var rezultat_djeljenja = [];
-var karte__na_stolu = [];
+var karte_stol = [];
 var karte_igrac = [];
 var zvanja;
 var index_igraca;
@@ -242,11 +242,13 @@ function prikaziKarte() {
 
         });
         img.addEventListener("click", function (){
-            if (yourTurn == true && adut != "none" && cardTrown == false){
+            if (indexIgraca == true && adut != "none"){
                 //skuzi koja je karta bacena
-                for(karta of karte_igrac){
-
+                for(var i = 0; i < karte_igrac.length; i++){
+                    var slika = img.id.substring(7);
+                    if(slika == karte_igrac[i]) break;
                 }
+
                 //azuriraj bazu
                 //po zavrsetku baci_kartu() //animacija
                 //awaitPotez() //opet pozovi long pooling
@@ -267,24 +269,24 @@ function prikaziKarte() {
     let duljina_desno;
     let duljina_gore;
     //odredivanje broja karata u tudim rukama prema svojim i onima na stolu
-    if(karte_na_stolu[index_igraca] != null){
-        if(karte_na_stolu[(index_igraca+1)%4] != null) duljina_desno = karte_igrac.length;
+    if(karte_stol[index_igraca] != null){
+        if(karte_stol[(index_igraca+1)%4] != null) duljina_desno = karte_igrac.length;
         else duljina_desno = karte_igrac.length + 1;
 
-        if(karte_na_stolu[(index_igraca+2)%4] != null) duljina_gore = karte_igrac.length;
+        if(karte_stol[(index_igraca+2)%4] != null) duljina_gore = karte_igrac.length;
         else duljina_gore = karte_igrac.length + 1;
 
-        if(karte_na_stolu[(index_igraca+3)%4] != null) duljina_gore = karte_igrac.length;
+        if(karte_stol[(index_igraca+3)%4] != null) duljina_gore = karte_igrac.length;
         else duljina_lijevo = karte_igrac.length + 1;
     }
     else{
-        if(karte_na_stolu[(index_igraca+1)%4] != null) duljina_desno = karte_igrac.length - 1;
+        if(karte_stol[(index_igraca+1)%4] != null) duljina_desno = karte_igrac.length - 1;
         else duljina_desno = karte_igrac.length;
 
-        if(karte_na_stolu[(index_igraca+2)%4] != null) duljina_gore = karte_igrac.length - 1;
+        if(karte_stol[(index_igraca+2)%4] != null) duljina_gore = karte_igrac.length - 1;
         else duljina_gore = karte_igrac.length;
 
-        if(karte_na_stolu[(index_igraca+3)%4] != null) duljina_gore = karte_igrac.length - 1;
+        if(karte_stol[(index_igraca+3)%4] != null) duljina_gore = karte_igrac.length - 1;
         else duljina_lijevo = karte_igrac.length;
     }
 
@@ -447,7 +449,7 @@ function init() {
           rezultat_partije = response.object['rezultat_partije'];
           rezultat_djeljenja = response.object['rezultat_djeljenja'];
           zvanja = response.object['zvanja'];
-          karte_na_stolu = response.object['karte_na_stolu'];
+          karte_stol = response.object['karte_stol'];
           karte_igrac = response.object['karte_igrac'];
           username = response.object['username'];
   
@@ -580,7 +582,7 @@ function cekaj_potez() {
           success: function(response) {
             //ako je faza razlicita od 3(4 znaci ponovno pokupi karte)
             //dobio sljedeci potez:
-            //!!!   trebaju nam karte_na_stolu, faza, na_potezu
+            //!!!   trebaju nam karte_stol, faza, na_potezu
             //krug staje kada netko dobi 4 karte na stolu kao odgovor
             
             //drugacija faza:
@@ -607,7 +609,7 @@ function cekaj_potez() {
             //ti si na potezu:
             else{
                 //tvoj karta je vec na stolu: (ovdje se promjeni faza)
-                if(response.object['karte_na_stolu'] != null){
+                if(response.object['karte_stol'] != null){
                     zavrsiKrug();
                 }
                 //baci kartu
@@ -657,7 +659,7 @@ function cekaj_adut() {
 }
 
 function zavrsiKrug(){
-//prebacuje faza=4, karte_na_stolu = [null,null,null,null], mjesa = (mjesa+1)%4, na_potezu = (mjesa+1+1)%4;
+//prebacuje faza=4, karte_stol = [null,null,null,null], mjesa = (mjesa+1)%4, na_potezu = (mjesa+1+1)%4;
     $.ajax({
         url: "index.php?rt=game/zavrsiKrug",
         data: {},
@@ -705,25 +707,26 @@ function ispisiImenaIgraca(){
     document.getElementById("enemy-lt").textContent = (imena_igraca[(i + 3) % 4]);
 }
 
+//zvanja = [([ , , ], jakov), ([ , , , ], jakov), ([ , , ], andrija))]
 function prikaziZvanja(zvanja) {
     table = document.getElementById('table');
-    for ( let i = 0; i < zvanja.length; i++){
-        zvanja = document.createElement('div');
-        for ( let j = 0; j < zvanja[i].length; j++){
+    for (let i = 0; i < zvanja.length; i++) {
+        zvanje = document.createElement('div');
+        zvanje.textContent = zvanja[i][1];
+        for (let j = 0; j < zvanja[i][0].length; j++) {
             raspon = zvanja[i].length;
             img = document.createElement('img');
-            img.style.transform = `translate(${0}px, ${Math.abs(raspon - i*10)-10}px) rotate(${-raspon + i*10}deg)`;
+            img.style.transform = `translate(${0}px, ${Math.abs(raspon - i * 10) - 10}px) rotate(${-raspon + i * 10}deg)`;
             img.style.zIndex = '1';
-            img.style.margin = `${-Math.abs(raspon - i*10)}px`;
-            img.style.transform = `translate(${0}px, ${Math.abs(raspon - i*10)-10}px) rotate(${-raspon + i*10}deg)`;
-            img.style.zIndex = '1';
-            img.style.margin = `${-Math.abs(raspon - i*10)}px`;
-            zvanja.appendChild(img);
+            img.style.margin = `${-Math.abs(raspon - i * 10)}px`;
+            zvanje.appendChild(img);
         }
-        table.appendChild(zvanja);
+        table.appendChild(zvanje);
+        setTimeout(function () {
+            table.removeChild(zvanje);
+        }, 3000);
     }
 }
-
 function prikaziRezultatDjeljenja() {
     mi = document.getElementById('mi');
     vi = document.getElementById('vi');
