@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/karte.class.php';
+
 
 class Dijeljenje implements JsonSerializable{
 
@@ -66,7 +68,7 @@ class Dijeljenje implements JsonSerializable{
     static function dohvati_stanje($id){
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('SELECT faza, na_potezu, mjesa, imena_igraca FROM games WHERE id=:id');
+            $st = $db->prepare('SELECT faza, na_potezu, mjesa, imena_igraca, karte_na_stolu FROM games WHERE id=:id');
             $st->execute(array('id' => $id));
         } catch (PDOException $e) {
             exit('PDO error ' . $e->getMessage());
@@ -94,14 +96,11 @@ class Dijeljenje implements JsonSerializable{
         if ($row === false) {
             return null;
         }
-
         $karte_igraca = [];
         for($i = 0; $i < 4; $i++){
-            $karte_igraca[$i] = $row['karte_' + $i]; //!!
-            // for($j = 0; $j < count($karte_igraca[$i]); $j++){
-            //     $karte_igraca[$i][$j] = json_decode($karte_igraca[$i]);
-            // }
+            $karte_igraca[$i] = json_decode($row['karte_'.$i], true); // Decode JSON string to associative array
         }
+
         //sada imamo array karata
         //trebamo provjeravat prvo tko ima najvece zvanje
         $zvanja = []; //array(array(array(karte), vrijednost))
@@ -285,6 +284,9 @@ class Dijeljenje implements JsonSerializable{
                 }
             }
         }
+        // foreach($potvrdena_zvanja as $zvanje){
+        //     $zvanje = json_encode($potvrdena_zvanja);
+        // }
         return $potvrdena_zvanja;
         
     }
@@ -293,7 +295,7 @@ class Dijeljenje implements JsonSerializable{
         try
         {
             $db = DB::getConnection();
-            $st = $db->prepare( 'SELECT faza, imena_igraca, karte_0, karte_1, karte_2, karte_3 FROM games WHERE id=:id' );
+            $st = $db->prepare( 'SELECT faza, imena_igraca, karte_0, karte_1, karte_2, karte_3, adut FROM games WHERE id=:id' );
             $st->execute( array( 'id' => $id ) );
         }
         catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }
@@ -386,7 +388,32 @@ class Dijeljenje implements JsonSerializable{
         }
     }
 
-    static function postaviAdut($id, $adut){
+    static function postaviAdut($id, $adut) {
+        // try {
+        //     $db = DB::getConnection();
+        //     $st = $db->prepare('SELECT karte_0, karte_1, karte_2, karte_3 FROM games WHERE id=:id');
+        //     $st->execute(array('id' => $id));
+        // } catch (PDOException $e) {
+        //     exit('PDO error ' . $e->getMessage());
+        // }
+    
+        // $row = $st->fetch();
+        // if ($row === false) {
+        //     return null;
+        // }
+    
+        // $karte = [];
+        // var_dump($row);
+        // $karte[0] = $row['karte_0'];
+
+        // $karte[1] = json_decode($row['karte_1']);
+        // // $karte[1] = Karte::posloziKarte($karte[1], $adut);
+        // $karte[1] = json_encode($karte[1]);
+    
+        // $karte[0] = $row['karte_0'];
+        // $karte[2] = $row['karte_2'];
+        // $karte[3] = $row['karte_3'];
+    
         try {
             $db = DB::getConnection();
             $st = $db->prepare('UPDATE games SET adut = :adut, na_potezu = (mjesa + 1) % 4, faza = 3 WHERE id = :id');
@@ -395,7 +422,21 @@ class Dijeljenje implements JsonSerializable{
             exit("PDO error [update games]: " . $e->getMessage());
         }
     }
-    static function sljedeci_igra($id){
+
+    static function zavrsi_krug($id) {
+    
+        try {
+            $karte_na_stolu = array_fill(0, 4, null);
+            $db = DB::getConnection();
+            //ovo poziva onaj koj je prvi bacio kartu znaci sljedeci je sljedeci prvi
+            $st = $db->prepare('UPDATE games SET na_potezu = (na_potezu + 1) % 4, mjesa = (mjesa + 1) % 4, faza = 4, karte_na_stolu = :karte_na_stolu WHERE id = :id');
+            $st->execute(array('id' => $id, 'karte_na_stolu' => $karte_na_stolu));
+        } catch (PDOException $e) {
+            exit("PDO error [update games]: " . $e->getMessage());
+        }
+    }
+    
+    static function sljedeci_igra($id) {
         try {
             $db = DB::getConnection();
             $st = $db->prepare('UPDATE games SET na_potezu = (na_potezu + 1) % 4 WHERE id = :id');
@@ -404,11 +445,7 @@ class Dijeljenje implements JsonSerializable{
             exit("PDO error [update games]: " . $e->getMessage());
         }
     }
+
 }
-
-
-
-
-
-
+    
 ?>
