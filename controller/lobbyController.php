@@ -173,6 +173,7 @@ class lobbyController
         echo json_encode(new Message($public_games, $message));
     }
 
+    //long pooling function
     public function awaitPublicGames()
     {
         $old_public_games = lobby::getPublicGames();
@@ -185,7 +186,7 @@ class lobbyController
                 echo json_encode(new Message($new_public_games, $message));
                 return;
             }
-            usleep(100000000);
+            usleep(10000);
         }
     }
 }

@@ -198,6 +198,26 @@ function throwCard(card) {
     cardTrown = true;
 }
 
+function istakniAdut(cards) {
+    let adutCards = [];
+    let otherCards = [];
+  
+    // Separate cards with the adut attribute from other cards
+    for (let i = 0; i < cards.length; i++) {
+      if (cards[i].adut === adut) {
+        adutCards.push(cards[i]);
+      } else {
+        otherCards.push(cards[i]);
+      }
+    }
+  
+    // Concatenate the two arrays to preserve the order
+    let updatedCards = otherCards.concat(adutCards);
+  
+    return updatedCards;
+  }
+  
+
 //ova funkcija je main, ti razmisli kak bi to tocno trebalo funkcionirati.
 // Ja sam ovo sebi za testiranje napravio kao jednu pratiju do 162 ali nije radilo..
 //displayHands() se treba pozvati svakom korisniku kad god neko baci kartu
@@ -421,7 +441,6 @@ function getHand() {
         dataType: "json",
         success: function(response) {
           karte_igrac = response.object['karte_igrac'];
-
           resolve(); // Resolve the promise to indicate success
         },
         error: function(xhr, status, error) {
@@ -501,14 +520,17 @@ function odigraj_dijeljenje(){
             //zvanje aduta
             //treba vidit tko mjesa i tko je na zvanju
             cekaj_adut();
+            //ako se nije promjenila faza znaci da jos nitko nije pozvao adut, ocekuj to
+            if(faza == 2) cekaj_adut();
             break;
         case 3:
             getHand().then(function() {
                 console.log(karte_igrac);
+                karte_igrac = istakniAdut(karte_igrac);
                 //napravi animaciju talona?
                 prikaziKarte();
                 //napravi animaciju zvanja
-                odigraj_dijeljenje;
+                //odigraj_dijeljenje();
             }).catch(function(error) {
                 console.error(error);
             });
@@ -591,10 +613,7 @@ function cekaj_adut() {
             if(response.object['faza'] == faza){
                 //pickedAdut = false;
                 pickAdut();
-                // while(!pickedAdut){
-                //     setTimeout(null, 1000);
-                // }
-                // updateAdut(); //prebaci u bazu adut, na_potezu (mozda i fazu)
+                //ako se faza promjenila pozovi odigraj_dijeljenje();
             }
             else{
                 //odigraj_dijeljenje();
@@ -643,11 +662,27 @@ function odigraj_bela(){
     }
 }
 
+function prikaziAdut() {
+    img = document.createElement('img');
+    img.src = adut;
+    document.getElementById('adut-box').appendChild(img);
+}
+function ispisiImenaIgraca(){
+    let i = 0;
+    while (imena_igraca[i]!==username){
+        i++;
+    }
+    document.getElementById("enemy-rt").textContent = (imena_igraca[(i + 1) % 4]);
+    document.getElementById("ally-name").textContent = (imena_igraca[(i + 2) % 4]);
+    document.getElementById("enemy-lt").textContent = (imena_igraca[(i + 3) % 4]);
+}
+
 $(document).ready(function() {
     init().then(function() {
+        ispisiImenaIgraca();
         console.log(karte_igrac);
         prikaziKarte();
-        odigraj_dijeljenje
+        odigraj_dijeljenje();
     }).catch(function(error) {
         console.error(error);
     });
