@@ -93,4 +93,14 @@ class belaService
         }
         catch( PDOException $e ) { exit( 'Greška u bazi: ' . $e->getMessage() ); }
     }
+
+    static function igracIzlaziIzPartije($idPartije) {
+        try
+        {
+            $db = DB::getConnection();
+            $st = $db->prepare( 'SELECT imena_igraca FROM games WHERE id=:id' );
+            $st->execute( array( 'username' => $idPartije ) );
+        }
+        catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }
+    }
 }

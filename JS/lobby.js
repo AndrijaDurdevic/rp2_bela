@@ -1,5 +1,3 @@
-var count;
-
 function awaitPublicGames() {
     $.ajax({
         url: 'index.php?rt=lobby/awaitPublicGames',

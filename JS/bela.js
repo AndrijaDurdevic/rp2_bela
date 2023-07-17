@@ -705,25 +705,26 @@ function ispisiImenaIgraca(){
     document.getElementById("enemy-lt").textContent = (imena_igraca[(i + 3) % 4]);
 }
 
+//zvanja = [([ , , ], jakov), ([ , , , ], jakov), ([ , , ], andrija))]
 function prikaziZvanja(zvanja) {
     table = document.getElementById('table');
-    for ( let i = 0; i < zvanja.length; i++){
-        zvanja = document.createElement('div');
-        for ( let j = 0; j < zvanja[i].length; j++){
+    for (let i = 0; i < zvanja.length; i++) {
+        zvanje = document.createElement('div');
+        zvanje.textContent = zvanja[i][1];
+        for (let j = 0; j < zvanja[i][0].length; j++) {
             raspon = zvanja[i].length;
             img = document.createElement('img');
-            img.style.transform = `translate(${0}px, ${Math.abs(raspon - i*10)-10}px) rotate(${-raspon + i*10}deg)`;
+            img.style.transform = `translate(${0}px, ${Math.abs(raspon - i * 10) - 10}px) rotate(${-raspon + i * 10}deg)`;
             img.style.zIndex = '1';
-            img.style.margin = `${-Math.abs(raspon - i*10)}px`;
-            img.style.transform = `translate(${0}px, ${Math.abs(raspon - i*10)-10}px) rotate(${-raspon + i*10}deg)`;
-            img.style.zIndex = '1';
-            img.style.margin = `${-Math.abs(raspon - i*10)}px`;
-            zvanja.appendChild(img);
+            img.style.margin = `${-Math.abs(raspon - i * 10)}px`;
+            zvanje.appendChild(img);
         }
-        table.appendChild(zvanja);
+        table.appendChild(zvanje);
+        setTimeout(function () {
+            table.removeChild(zvanje);
+        }, 3000);
     }
 }
-
 function prikaziRezultatDjeljenja() {
     mi = document.getElementById('mi');
     vi = document.getElementById('vi');
