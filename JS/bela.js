@@ -196,9 +196,9 @@ var username;
 
 function prikaziKarteNaStolu(){
     sredinaStola = document.getElementById('karte-na-stolu');
-    for ( let i = 0; i < karte_na_stolu.length; i++){
+    for ( let i = 0; i < karte_stol.length; i++){
         img = document.createElement('img');
-        img.src = "images/" + karte_na_stolu[i];
+        img.src = "images/" + karte_stol[i];
         img.style.transform = 'scale(0.7)';
         sredinaStola.appendChild(img);
     }
@@ -245,23 +245,37 @@ function prikaziKarte() {
 
         });
         img.addEventListener("click", function (){
-            if (indexIgraca == true && adut != "none"){
                 //skuzi koja je karta bacena
-                for(var i = 0; i < karte_igrac.length; i++){
-                    var slika = img.id.substring(7);
-                    if(slika == karte_igrac[i]) break;
+                var index;
+                var slika = img.id.substring(7);
+                for(index = 0; index < karte_igrac.length; index++){
+                    if(slika == karte_igrac[index]) break;
                 }
-
-                //azuriraj bazu
+                //ajax poziv za azuriranje baze
+                bacenaKarta(index).then(function() {
+                    //(ovako za sad)
+                    karte_stol.push(img);
+                    prikaziKarteNaStolu();
+                    // init().then(function() {
+                    //     prikaziKarteNaStolu();
+                    //     odigraj_dijeljenje();
+                    // }).catch(function(error) {
+                    //     console.error(error);
+                    // }); 
+                }).catch(function(error) {
+                    console.error(error);
+                }); 
+                
                 //po zavrsetku baci_kartu() //animacija
                 //awaitPotez() //opet pozovi long pooling
 
-                //!!!!BACIO KARTU
+                //!!!!BACIO KARTU (nemre ic ovak to neg prek init)
                 karte_stol.push(img);
+
+
                 prikaziKarteNaStolu();
                 igrac.removeChild(img);
-            }
-        })
+            })
         igrac.appendChild(img);
     }
 
@@ -289,6 +303,7 @@ function prikaziKarte() {
         if(karte_stol[(index_igraca+3)%4] != null) duljina_gore = karte_igrac.length - 1;
         else duljina_lijevo = karte_igrac.length;
     }
+
 
     //ovi forovi su za ostale igrace
     for (let i = 0; i < duljina_lijevo; i++) {
@@ -391,6 +406,25 @@ function pickAdut() {
     document.getElementById("table").appendChild(container);
 }
 
+function bacenaKarta(slika) {
+    return new Promise(function(resolve, reject) {
+      $.ajax({
+        url: "index.php?rt=game/bacenaKarta",
+        data: {slika : slika},
+        method: "POST",
+        dataType: "json",
+        success: function(response) {
+          console.log(response.object);
+          resolve(); // Resolve the promise to indicate success
+        },
+        error: function(xhr, status, error) {
+          reject(error); // Reject the promise if there's an error
+        }
+      });
+    });
+}
+
+
 function dohvatiZvanja() {
     return new Promise(function(resolve, reject) {
       $.ajax({
@@ -491,7 +525,11 @@ function odigraj_dijeljenje(){
             //prikaziZvanja();  // ANIMACIJA
             cekaj_potez();
             break;
-        case 4: //...
+        case 4:
+            prikaziZvanja([[["images/7k.jpg","images/8k.jpg"], "jakov"]]);
+            cekaj_potez();
+        case 5:
+            //zavrsio jedan krug bacanja
     }
 }
 
@@ -509,7 +547,8 @@ function updateAdut(){
                         odigraj_dijeljenje();
                     }).catch(function(error) {
                         console.error(error);
-                    });                }
+                    });
+            }
             });
             break;
         case 'k':
@@ -579,13 +618,8 @@ function cekaj_potez() {
           method: "POST",
           dataType: "json",
           success: function(response) {
-            //ako je faza razlicita od 3(4 znaci ponovno pokupi karte)
-            //dobio sljedeci potez:
-            //!!!   trebaju nam karte_stol, faza, na_potezu
-            //krug staje kada netko dobi 4 karte na stolu kao odgovor
-
             //drugacija faza:
-            if(response.object['faza'] != faza){
+            if(response.object['faza'] != 3){
                 console.log("zakljucili smo da se promjenila faza");
                 init().then(function() {
                     //skupiKarte();   //ANIMACIJA
@@ -596,10 +630,11 @@ function cekaj_potez() {
             }
             //nisi ti na potezu:
             else if(response.object['na_potezu'] != index_igraca){
+                console.log("netko je bacio kartu")
                 //netko je bacio kartu
                 //get faza
                 init().then(function() {
-                    //prikaziKarteNaStolu();   //ANIMACIJA
+                    prikaziKarteNaStolu();
                     cekaj_potez();
                 }).catch(function(error) {
                     console.error(error);
@@ -708,23 +743,27 @@ function ispisiImenaIgraca(){
 
 //zvanja = [([ , , ], jakov), ([ , , , ], jakov), ([ , , ], andrija))]
 function prikaziZvanja(zvanja) {
-    stol = document.getElementById('karte-na-stolu');
+    let stol = document.getElementById('karte-na-stolu');
     console.log(zvanja.length);
     for (let i = 0; i < zvanja.length; i++) {
-        zvanje = document.createElement('div');
+        let zvanje = document.createElement('div');
         zvanje.textContent = zvanja[i][1];
         console.log(zvanja[i][0]);
         for (let j = 0; j < zvanja[i][0].length; j++) {
             raspon = zvanja[i][0].length;
-            img = document.createElement('img');
+            let img = document.createElement('img');
             img.src = zvanja[i][0][j];
+            console.log(img.src);
             img.style.transform = `translate(${0}px, ${Math.abs(raspon - i * 10) - 10}px) rotate(${-raspon + i * 10}deg)`;
             img.style.zIndex = '1';
             img.style.margin = `${-Math.abs(raspon - i * 10)}px`;
             zvanje.appendChild(img);
         }
         stol.appendChild(zvanje);
-        setTimeout( stol.removeChild(zvanje), 3000);
+
+        setTimeout(function() {
+            stol.removeChild(zvanje);
+        }, 3000);
     }
 }
 function prikaziRezultatDjeljenja() {
@@ -736,11 +775,10 @@ function prikaziRezultatDjeljenja() {
 
 $(document).ready(function() {
     init().then(function() {
-        //prikaziZvanja([["images/7k.jpg","images/8k.jpg"], "jakov"]);
         ispisiImenaIgraca();
         console.log(karte_igrac);
         prikaziKarte();
-        //odigraj_dijeljenje();
+        odigraj_dijeljenje();
     }).catch(function(error) {
         console.error(error);
     });
