@@ -32,7 +32,7 @@ function publicGames() {
         });
       });
   }
-  
+
 function azuriraj(availableGames){
     tablica = document.getElementById("public-partije");
     while (tablica.firstChild) {
@@ -79,14 +79,9 @@ function azuriraj(availableGames){
 }
 
 $(document).ready(function() {
-<<<<<<< HEAD
     publicGames().then(function() {
         awaitPublicGames();
     }).catch(function(error) {
         console.error(error);
     });
-=======
-    publicGames();
-    awaitPublicGames();
->>>>>>> c59b5bbbfcdd70e2f101f0075a44b10c0f6219f3
 });
