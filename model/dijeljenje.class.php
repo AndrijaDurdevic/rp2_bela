@@ -103,7 +103,7 @@ class Dijeljenje implements JsonSerializable{
         try
         {
             $db = DB::getConnection();
-            $st = $db->prepare( 'SELECT imena_igraca, karte_0, karte_1, karte_2, karte_3 FROM games WHERE id=:id' );
+            $st = $db->prepare( 'SELECT faza, imena_igraca, karte_0, karte_1, karte_2, karte_3 FROM games WHERE id=:id' );
             $st->execute( array( 'id' => $id ) );
         }
         catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }

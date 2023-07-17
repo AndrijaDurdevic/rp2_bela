@@ -155,6 +155,7 @@ class GameController
         $player_game_info = [];
     
 
+        $player_game_info['faza'] = $game_info['faza'];
         $player_game_info['imena_igraca'] = json_decode($game_info['imena_igraca']);
     
         $index = 0;

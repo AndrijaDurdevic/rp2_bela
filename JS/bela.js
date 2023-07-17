@@ -441,7 +441,8 @@ function getHand() {
         method: "POST",
         dataType: "json",
         success: function(response) {
-          karte_igrac = response.object['karte_igrac'];
+          console.log(response.object);
+          karte_igrac = response.object;
           resolve(); // Resolve the promise to indicate success
         },
         error: function(xhr, status, error) {
@@ -491,10 +492,6 @@ function kraj_partija(){
 }
 
 function odigraj_partija(){
-    //while(true){
-        //ako je neki tim dosao do 1001(il kaj vec)(s nekom logikom) vrati true
-        //podjeli karte
-        //zapocni novo djeljenje
     while(1){
         if(kraj_partija()){
             //mozda postavi zastavicu
@@ -506,35 +503,39 @@ function odigraj_partija(){
 
 
 function odigraj_dijeljenje(){
-    //faza 0 - lobby, faza 1- u igri ali nisu podjeljene karte, faza 2 - long pooling zvanje aduta(zadnji igrac zove prelazak u novu fazu)
-    //faza 3 - podjeli jos dvije karte, faza 4 ...igraj ?
-    //tu stavi neki switch o fazi koja igre(treba za slucaj refresha, inace bi se brinulo interno)
-    //dohvati 6 karata
-    //pozovi adut
-    //zvanja(animacija-no user input)
-    //baci sve karte (kad bacis zadnju kartu nemoj skupit karte nego ju dojavi svima)
-    //skupi karte, azuriraj bazu
-    //cekaj_adut();
 
     switch(faza){
         case 2:
-            //zvanje aduta
-            //treba vidit tko mjesa i tko je na zvanju
+            console.log("case2 cekam adut iz odigraj_dijeljenje");
             cekaj_adut();
-            //ako se nije promjenila faza znaci da jos nitko nije pozvao adut, ocekuj to
-            if(faza == 2) cekaj_adut();
+            // //mislim da je sva logika obavljena u cekaj_adut
+            // cekaj_adut().then(function() {
+            //     if(faza == 2){
+            //         cekaj_adut();
+            //     }
+            //     else odigraj_dijeljenje();
+            // }).catch(function(error) {
+            //     console.error(error);
+            // });
             break;
         case 3:
-            getHand().then(function() {
-                console.log(karte_igrac);
-                karte_igrac = istakniAdut(karte_igrac);
-                //napravi animaciju talona?
-                prikaziKarte();
-                //napravi animaciju zvanja
-                //odigraj_dijeljenje();
-            }).catch(function(error) {
-                console.error(error);
-            });
+            console.log(karte_igrac);
+            //TODO HTIO BI DA SE OVO RADI U BAZI
+            //karte_igrac = istakniAdut(karte_igrac);
+            //napravi animaciju talona?
+            console.log("case3 prikazi 8 karata");
+            prikaziKarte();
+            // //mislim da ovaj get hand uopce ne treba ? ako prelazimo iz pick adut je vec obavljen init, isto kad dolazimo iz refresha
+            // getHand().then(function() {
+            //     console.log(karte_igrac);
+            //     karte_igrac = istakniAdut(karte_igrac);
+            //     //napravi animaciju talona?
+            //     prikaziKarte();
+            //     //napravi animaciju zvanja
+            //     //odigraj_dijeljenje();
+            // }).catch(function(error) {
+            //     console.error(error);
+            // });
             //jos dvije karte, animacija zvanja
             //animacija zvanja
             break;
@@ -552,7 +553,11 @@ function updateAdut(){
                 dataType: "json",
                 success: function (response) {
                     console.log(response.message);
-                }
+                    init().then(function() {
+                        odigraj_dijeljenje();
+                    }).catch(function(error) {
+                        console.error(error);
+                    });                }
             });
             break;
         case 'k':
@@ -563,7 +568,11 @@ function updateAdut(){
                 dataType: "json",
                 success: function (response) {
                     console.log(response.message);
-                }
+                    init().then(function() {
+                        odigraj_dijeljenje();
+                    }).catch(function(error) {
+                        console.error(error);
+                    });                }
             });
             break;
         case 't':
@@ -574,7 +583,11 @@ function updateAdut(){
                 dataType: "json",
                 success: function (response) {
                     console.log(response.message);
-                }
+                    init().then(function() {
+                        odigraj_dijeljenje();
+                    }).catch(function(error) {
+                        console.error(error);
+                    });                }
             });
             break;
         case 'h':
@@ -585,7 +598,11 @@ function updateAdut(){
                 dataType: "json",
                 success: function (response) {
                     console.log(response.message);
-                }
+                    init().then(function() {
+                        odigraj_dijeljenje();
+                    }).catch(function(error) {
+                        console.error(error);
+                    });                }
             });
             break;
         case '-':
@@ -595,7 +612,7 @@ function updateAdut(){
                 method: "POST",
                 dataType: "json",
                 success: function (response) {
-                    console.log(response.message);
+                    cekaj_adut();
                 }
             });
         }
@@ -603,38 +620,43 @@ function updateAdut(){
 
 //long pool
 function cekaj_adut() {
-    $.ajax({
-        url: "index.php?rt=game/awaitAdut",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function (response) {
+    return new Promise(function(resolve, reject) {
+        $.ajax({
+          url: "index.php?rt=game/awaitAdut",
+          data: {},
+          method: "POST",
+          dataType: "json",
+          success: function(response) {
             //pickAdut();
             console.log(response.object);
             if(response.object['faza'] == faza){
                 //pickedAdut = false;
+                na_potezu = response.object["na_potezu"];
                 pickAdut();
-                //ako se faza promjenila pozovi odigraj_dijeljenje();
+                // pickAdut().then(function() {
+                //     init();
+                    
+                // }).catch(function(error) {
+                //     console.error(error);
+                // });
             }
             else{
-                //odigraj_dijeljenje();
+                //tu se sve azurira preko init
+                // faza = response.object['faza'];
+                // na_potezu = response.object['na_potezu'];
+                console.log("zakljucili smo da se promjenila faza");
+                init().then(function() {
+                    odigraj_dijeljenje();
+                }).catch(function(error) {
+                    console.error(error);
+                });
             }
-            //else pozovi odigraj_djeljenje
-            //azuriraj bazu podataka
-
-            //dobit ce odgovor tek kad se promjenila faza ili kad je on na redu
-            //u odgovoru dobiva fazu, na_potezu, mjesa
-            //ako je idalje faza 2:
-                //ako si ti na redu, odaberi adut (vidi je li na musu ili ne)
-                //ako si odabrao adut update: adut, faza, na_potezu
-                //ako si odabrao dalje update: na_potezu
-            //ako je sad faza 3:
-                //pozovi odigraj djeljenje
-        },
-        error: function (xhr, status, error) {
-            // Handle error condition if needed
-            // cekajAdut();
-        }
+            resolve(); // Resolve the promise to indicate success
+          },
+          error: function(xhr, status, error) {
+            reject(error); // Reject the promise if there's an error
+          }
+        });
     });
 }
 
