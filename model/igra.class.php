@@ -278,6 +278,76 @@ class Igra implements JsonSerializable{
 
         return $row['faza'];
     }
+
+    static function izadi($id, $username){
+        Igra::izadi_iz_lobby($id, $username);
+        Igra::izadi_iz_igra($id, $username);
+
+    }
+
+    static function izadi_iz_lobby($id, $username){
+        //dohvati imena igraca iz lobbija
+        try
+        {
+            $db = DB::getConnection();
+            $st = $db->prepare( 'SELECT imena_igraca FROM lobby WHERE id=:id' );
+            $st->execute( array( 'id' => $id ) );
+        }
+        catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }
+    
+        $row = $st->fetch();
+        if( $row === false )
+            return false;
+
+        $igraci = json_decode($row['imena_igraca']);
+        for($i = 0; $i < 4; $i++){
+            if($igraci[$i] == $username){
+                for($j = $i; $j < 3; $j++){
+                    $igraci[$j] = $igraci[$j + 1];
+                }
+                $igraci[4] = '-';
+                break;
+            }
+        }
+        $igraci = json_encode($igraci);
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('UPDATE lobby SET imena_igraca = :imena_igraca, broj_igraca = broj_igraca - 1 WHERE id = :id');
+            $st->execute(array('imena_igraca' => $igraci, 'id' => $id));
+        } catch (PDOException $e) {
+            exit("PDO error [update lobby]: " . $e->getMessage());
+        }
+        
+    }
+    static function izadi_iz_igra($id, $username){
+        //dohvati imena igraca iz lobbija
+        try
+        {
+            $db = DB::getConnection();
+            $st = $db->prepare( 'SELECT imena_igraca FROM games WHERE id=:id' );
+            $st->execute( array( 'id' => $id ) );
+        }
+        catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }
+    
+        $row = $st->fetch();
+        if( $row === false )
+            return false;
+
+        $igraci = json_decode($row['imena_igraca']);
+        for($i = 0; $i < 4; $i++){
+            if($igraci[$i] == $username){
+                $igraci[$i] = '-';
+            }
+        }
+        $igraci = json_encode($igraci);
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('UPDATE games SET imena_igraca = :imena_igraca WHERE id = :id');
+            $st->execute(array('imena_igraca' => $igraci, 'id' => $id));
+        } catch (PDOException $e) {
+            exit("PDO error [update games]: " . $e->getMessage());
+        }
+    }
 }
 
 ?>
