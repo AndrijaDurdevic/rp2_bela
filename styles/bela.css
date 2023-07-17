@@ -185,3 +185,23 @@ body {
     border-radius: 5px;
     font-size: 16px;
 }
+
+@media (max-width: 768px) {
+    .bela-table {
+        /* Adjust the width and height based on your requirements */
+        width: 50%;
+        height: 50%;
+    }
+
+    .player,
+    .you,
+    .dealer-chip,
+    .textbox {
+        /* Adjust the width, height, and font-size based on your requirements */
+        width: 70px;
+        height: 70px;
+        font-size: 14px;
+    }
+
+    /* Add more media queries if needed for other elements */
+}

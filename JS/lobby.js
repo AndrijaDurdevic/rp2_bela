@@ -63,7 +63,6 @@ function azuriraj(availableGames){
         cellNumPlayers.textContent = availableGames[i].broj_igraca+"/4";
         red.addEventListener("mouseenter", (function(row) {
             return function() {
-                // Add animation on hover (e.g., increase size)
                 row.style.transform = "scale(1.2)";
                 row.style.transition = "transform 0.3s ease";
             };
@@ -71,7 +70,6 @@ function azuriraj(availableGames){
 
         red.addEventListener("mouseleave", (function(row) {
             return function() {
-                // Remove animation on hover-out (reset size)
                 row.style.transform = "scale(1)";
             };
         })(red));
