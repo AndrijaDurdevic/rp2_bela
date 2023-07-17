@@ -18,9 +18,9 @@
 
 <div class="bela-table" id="table">
     <div class="player" id="ally-hand"></div>
-    <div class="you" id="your-hand"></div>
     <div class="player" id="opponent1"></div>
     <div class="player" id="opponent2"></div>
+    <div class="you" id="your-hand"></div>
 </div>
 
 <div class="textbox top" id="ally-name"></div>
