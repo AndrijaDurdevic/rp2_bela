@@ -80,7 +80,7 @@ function azuriraj(availableGames){
 
 $(document).ready(function() {
     publicGames().then(function() {
-        awaitPublicGames();
+  //      awaitPublicGames();
     }).catch(function(error) {
         console.error(error);
     });
