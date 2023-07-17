@@ -143,3 +143,45 @@ body {
     transform: translateY(-50%) rotate(180deg);
 }
 
+.textbox {
+    position: absolute;
+    background-color: transparent;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    width: 100px;
+    height: 40px;
+}
+
+.textbox.top {
+    left: 50%;
+    top: 12%;
+}
+
+.textbox.right {
+    top: 50%;
+    right: 12%;
+}
+
+.textbox.left {
+    top: 50%;
+    left: 12%;
+}
+
+.textbox.bottom{
+    bottom: 12%;
+    left: 50%;
+}
+
+.custom-div {
+    position: fixed;
+    bottom: 2%;
+    right: 2%;
+    background-color: transparent;
+    color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+}

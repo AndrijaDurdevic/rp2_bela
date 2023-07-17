@@ -620,11 +620,28 @@ function odigraj_bela(){
     }
 }
 
+function prikaziAdut() {
+    img = document.createElement('img');
+    img.src = adut;
+    document.getElementById('adut-box').appendChild(img);
+}
+function ispisiImenaIgraca(){
+    let i = 0;
+    while (imena_igraca[i]!==username){
+        i++;
+    }
+    document.getElementById("enemy-rt").textContent = (imena_igraca[(i + 1) % 4]);
+    document.getElementById("ally-name").textContent = (imena_igraca[(i + 2) % 4]);
+    document.getElementById("enemy-lt").textContent = (imena_igraca[(i + 3) % 4]);
+}
+
 $(document).ready(function() {
     init().then(function() {
+        ispisiImenaIgraca();
         console.log(karte_igrac);
         prikaziKarte();
         cekaj_adut();
+        prikaziAdut();
     }).catch(function(error) {
         console.error(error);
     });
