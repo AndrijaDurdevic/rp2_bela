@@ -15,7 +15,6 @@
         </tr>
     </table>
 </div>
-<!-- Name boxes outside of the table -->
 
 <div class="bela-table" id="table">
     <div class="player" id="ally-hand"></div>
@@ -24,13 +23,11 @@
     <div class="player" id="opponent2"></div>
 </div>
 
-<!-- The textboxes -->
 <div class="textbox top" id="ally-name"></div>
 <div class="textbox right" id="enemy-rt"></div>
 <div class="textbox bottom"><?php echo($_SESSION['username'])?></div>
 <div class="textbox left" id="enemy-lt"></div>
 
-<!-- The custom div -->
 <div class="custom-div" id="adut-box"></div>
 
 <script src="JS/bela.js"></script>

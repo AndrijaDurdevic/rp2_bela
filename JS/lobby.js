@@ -59,7 +59,7 @@ function azuriraj(availableGames){
             return function() {
                 // Add animation on hover (e.g., increase size)
                 row.style.transform = "scale(1.2)";
-                row.style.transition = "transform 0.3s ease"; // Add smooth transition
+                row.style.transition = "transform 0.3s ease";
             };
         })(red));
 
