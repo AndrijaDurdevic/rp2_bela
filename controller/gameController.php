@@ -37,8 +37,8 @@ class GameController
         //ako je faza igre > 1, return
         //napravi novi spil karata, promjesaj ga, podjeli
         $spil = new Spil();
-        $spil->promjesajKarte();
-        Dijeljenje::podijeliKarte($_SESSION['id'], $spil->getKarte());
+        $karte = Karte::promjesajKarte($spil->getKarte());
+        Dijeljenje::podijeliKarte($_SESSION['id'], $karte);
     }
 
     function initGame() {
@@ -110,10 +110,30 @@ class GameController
         }
     }
 
-    function izadiIzPartije(){
-        $imena_igraca = Dijeljenje::dohvati_stanje($_SESSION['id']);
-        $message = sprintf('igraci:');
-        echo json_encode(new Message($imena_igraca, $message));
+    function awaitPotez(){
+        //dohvacamo faza, na_potezu, mjesa, imena_igraca
+        $staro_stanje = Dijeljenje::dohvati_stanje($_SESSION['id']);
+        $index_igraca = 0;
+        for($index_igraca = 0; $index_igraca < 4; $index_igraca++){
+            if($staro_stanje['imena_igraca'][$index_igraca] == $_SESSION['username'])
+                break;
+        }
+        if($index_igraca == 4) return; //PROBLEM - nema igraca u partiji
+        // $promjena = false;
+        while(true) {
+            $novo_stanje = Dijeljenje::dohvati_stanje($_SESSION['id']);
+            if($novo_stanje['faza'] != 3){
+                $message = sprintf("sve karte bacene i videne)");
+                echo json_encode(new Message($novo_stanje, $message));
+                return;
+            }
+            if($novo_stanje['na_potezu'] == $index_igraca){
+                $message = sprintf("igrac na redu za bacanje");
+                echo json_encode(new Message($novo_stanje, $message));
+                return;
+            }
+            usleep(10000);
+        }
     }
 
     function setPik(){
@@ -153,6 +173,13 @@ class GameController
             $message = sprintf("prebacio na sljedeceg igraca");
             echo json_encode(new Message(null, $message));
         }
+        return;
+    }
+
+    function zavrsiKrug(){
+        Dijeljenje::zavrsi_krug($_SESSION['id']);
+        $message = sprintf("skupili karte sa stola");
+        echo json_encode(new Message(null, $message));
         return;
     }
 
