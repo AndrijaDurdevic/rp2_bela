@@ -8,8 +8,23 @@
 
 <body>
 <footer class="footer1">
-    <button onclick="window.location.href='index.php?rt=lobby/natrag';">Natrag</button>
+    <button onclick="izadiULobby()">Natrag</button>
 </footer>
+<script>
+    function izadiULobby() {
+        window.location.href = 'index.php?rt=lobby/natrag';
+        $.ajax({
+            url: "index.php?rt=game/izadiIzPartije",
+            data: {},
+            method: "POST",
+            dataType: "json",
+            success: function (response) {
+                //pickAdut();
+                console.log(response.object);
+            }
+        })
+    }
+</script>
 </body>
 </html>
 <br>

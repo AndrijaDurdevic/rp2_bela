@@ -110,6 +110,12 @@ class GameController
         }
     }
 
+    function izadiIzPartije(){
+        $imena_igraca = Dijeljenje::dohvati_stanje($_SESSION['id']);
+        $message = sprintf('igraci:');
+        echo json_encode(new Message($imena_igraca, $message));
+    }
+
     function setPik(){
         $_POST['adut'] = 'p';
         $this->setAdut();
