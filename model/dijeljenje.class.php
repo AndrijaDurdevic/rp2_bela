@@ -81,6 +81,40 @@ class Dijeljenje implements JsonSerializable{
         
     }
 
+    // static function dohvati_karte_igrac($id, $username){
+    //     try {
+    //         $db = DB::getConnection();
+    //         $st = $db->prepare('SELECT faza, na_potezu, mjesa, imena_igraca FROM games WHERE id=:id');
+    //         $st->execute(array('id' => $id));
+    //     } catch (PDOException $e) {
+    //         exit('PDO error ' . $e->getMessage());
+    //     }
+        
+    //     $row = $st->fetch(PDO::FETCH_ASSOC); // Specify fetch mode as PDO::FETCH_ASSOC
+    //     if ($row === false) {
+    //         return null;
+    //     }
+    //     $row['imena_igraca'] = json_decode($row['imena_igraca']);
+    //     return $row;
+        
+    // }
+
+    static function dohvati_karte_igrac($id){
+        try
+        {
+            $db = DB::getConnection();
+            $st = $db->prepare( 'SELECT imena_igraca, karte_0, karte_1, karte_2, karte_3 FROM games WHERE id=:id' );
+            $st->execute( array( 'id' => $id ) );
+        }
+        catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }
+    
+        $row = $st->fetch();
+        if( $row === false )
+            return null;
+
+        return $row;
+    }
+
     static function sljedeci_na_potezu($id){
         $trenutni = Dijeljenje::dohvati_trenutnog_na_potezu($id);
         $sljedeci = ($trenutni + 1) % 4;

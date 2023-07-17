@@ -149,6 +149,36 @@ class GameController
         }
         return;
     }
+
+    function getHand() {
+        $game_info = Dijeljenje::dohvati_karte_igrac($_SESSION['id']);
+        $player_game_info = [];
+    
+
+        $player_game_info['imena_igraca'] = json_decode($game_info['imena_igraca']);
+    
+        $index = 0;
+        for($index = 0; $index<4; $index++){
+            if($player_game_info['imena_igraca'][$index] == $_SESSION['username'])
+                break;
+        }
+        if ($index < 4) {
+            $index_igraca = "karte_".$index;
+            //faze (nece bit ovdje dok je u 0) 1(djeljenje),2(zvanje)
+            if ($player_game_info['faza'] < 3) {
+                $sve_karte = json_decode($game_info[$index_igraca]);
+                // samo 6 karata
+                $player_game_info['karte_igrac'] = array_slice($sve_karte, 0, 6);
+            } else {
+                $player_game_info['karte_igrac'] = json_decode($game_info[$index_igraca]);
+            }
+    
+            $message = "neka poruka";
+            echo json_encode(new Message($player_game_info['karte_igrac'], $message));
+        } else {
+            echo json_encode(new Message(null, "Nema korisnika u igri."));
+        }
+    }
 }
 
 

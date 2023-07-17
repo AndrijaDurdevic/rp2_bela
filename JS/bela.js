@@ -412,6 +412,25 @@ function pickAdut() {
     document.getElementById("table").appendChild(container);
 }
 
+function getHand() {
+    return new Promise(function(resolve, reject) {
+      $.ajax({
+        url: "index.php?rt=game/getHand",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function(response) {
+          karte_igrac = response.object['karte_igrac'];
+
+          resolve(); // Resolve the promise to indicate success
+        },
+        error: function(xhr, status, error) {
+          reject(error); // Reject the promise if there's an error
+        }
+      });
+    });
+}
+
 function init() {
     return new Promise(function(resolve, reject) {
       $.ajax({
@@ -482,13 +501,17 @@ function odigraj_dijeljenje(){
             //zvanje aduta
             //treba vidit tko mjesa i tko je na zvanju
             cekaj_adut();
-
-
-            //ako nisi na redu, long poolaj dok ne dodes na red ili se ne promjeni faza
-            //ako je na_redu onaj koj mjesa, on mora kliknut adut
-            //ako netko izabere adut azurira se: adut, na_potezu, faza
             break;
         case 3:
+            getHand().then(function() {
+                console.log(karte_igrac);
+                //napravi animaciju talona?
+                prikaziKarte();
+                //napravi animaciju zvanja
+                odigraj_dijeljenje;
+            }).catch(function(error) {
+                console.error(error);
+            });
             //jos dvije karte, animacija zvanja
             //animacija zvanja
             break;
@@ -624,7 +647,7 @@ $(document).ready(function() {
     init().then(function() {
         console.log(karte_igrac);
         prikaziKarte();
-        cekaj_adut();
+        odigraj_dijeljenje
     }).catch(function(error) {
         console.error(error);
     });

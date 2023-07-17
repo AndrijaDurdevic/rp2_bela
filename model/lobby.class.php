@@ -116,7 +116,14 @@ class Lobby implements JsonSerializable{
     {
         try {
             $db = DB::getConnection();
-            $st = $db->prepare("SELECT id, imena_igraca FROM games WHERE game_type = :gameType AND faza = :faza");
+            
+            $st = $db->prepare("
+                SELECT games.id, lobby.broj_igraca
+                FROM games
+                JOIN lobby ON games.id = lobby.id
+                WHERE games.game_type = :gameType AND games.faza = :faza AND lobby.broj_igraca < 4
+            ");
+            
             $st->execute(array('gameType' => 1, 'faza' => 0));
         } catch (PDOException $e) {
             // Handle the exception
@@ -124,23 +131,24 @@ class Lobby implements JsonSerializable{
             echo "Error: " . $e->getMessage();
         }
         
+
         $result = $st->fetchAll(PDO::FETCH_ASSOC);
         if ($result === false)
             return null;
 
-        $igre = [];
-        foreach ($result as $row) {
-            $imena_igraca = json_decode($row['imena_igraca']);
-            $broj_igraca = 0;
-            foreach($imena_igraca as $ime){
-                if($ime != '-') $broj_igraca++;
-            }
-            $novaIgra = [];
-            $novaIgra['id'] = $row['id'];
-            $novaIgra['broj_igraca'] = $broj_igraca;
-            $igre[] = $novaIgra;
-        }
-        return $igre;
+        // $igre = [];
+        // foreach ($result as $row) {
+        //     $imena_igraca = json_decode($row['imena_igraca']);
+        //     $broj_igraca = 0;
+        //     foreach($imena_igraca as $ime){
+        //         if($ime != '-') $broj_igraca++;
+        //     }
+        //     $novaIgra = [];
+        //     $novaIgra['id'] = $row['id'];
+        //     $novaIgra['broj_igraca'] = $broj_igraca;
+        //     $igre[] = $novaIgra;
+        // }
+        return $result;
     }
 
 }

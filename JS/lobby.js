@@ -9,8 +9,11 @@ function awaitPublicGames() {
         success: function (response) {
             console.log(response.object);
             azuriraj(response.object);
-            awaitPublicGames();
+            //setTimeout(awaitPublicGames, 1000); // Delay before making the next request (1 second in this example)
         },
+        error: function(xhr, status, error) {
+            console.error("Error occurred during long polling: " + error);
+        }
     });
 }
 
@@ -27,6 +30,9 @@ function publicGames() {
                 resolve();
             },
             error: function(xhr, status, error) {
+                console.error("Error occurred during long polling: " + error);
+                // Handle the error appropriately (e.g., retry, display an error message)
+                // You may want to add some timeouts or conditions to prevent endless recursion
                 reject(error); // Reject the promise if there's an error
             }
         });
@@ -80,7 +86,7 @@ function azuriraj(availableGames){
 
 $(document).ready(function() {
     publicGames().then(function() {
-        awaitPublicGames();
+        //awaitPublicGames();
     }).catch(function(error) {
         console.error(error);
     });
