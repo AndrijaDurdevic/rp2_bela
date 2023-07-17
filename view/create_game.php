@@ -38,7 +38,7 @@
         <tr>
             <td>
                 <div class="container">
-                    <p style="color: white; margin: auto 10px">
+                    <p style="color: white; margin: 10px">
                         <label for="max_bodova">igra se do:</label>
                         <select id="max_bodova" name="max_bodova">
                             <option value="501">501</option>
@@ -50,7 +50,7 @@
             </td>
             <td>
                 <div class="container">
-                    <p style="color: white; margin: auto 10px">
+                    <p style="color: white; margin: 10px">
                         <label for="max_pobjeda">max pobjeda:</label>
                         <select id="max_pobjeda" name="max_pobjeda">
                             <option value="1">1</option>
