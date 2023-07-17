@@ -305,6 +305,7 @@ function prikaziKarte() {
         img.addEventListener("mouseover", function () {
             img.style.transform = "scale(1.2)";
             img.style.border = "2px solid yellow";
+            img.style.transition = "transform 0.3s ease";
         })
         img.addEventListener("mouseout", function () {
             // Remove zoom effect on hover

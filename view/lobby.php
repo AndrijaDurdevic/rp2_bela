@@ -38,6 +38,9 @@
                         </tr>
                     </table>
                 </div>
+                <div class="container">
+                    <button onclick="openEndGame()"></button>
+                </div>
             </td>
         </tr>
     </table>
