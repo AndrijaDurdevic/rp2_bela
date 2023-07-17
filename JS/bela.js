@@ -76,64 +76,7 @@ function isYourTurn (currentOnTurn) {
 // }
 
 //tu je vecina
-function displayHands() {
 
-    //uzme elemente iz bela.html preko id
-    let you = document.getElementById("your-hand");
-    let right = document.getElementById("opponent1");
-    let top = document.getElementById("ally-hand");
-    let left = document.getElementById("opponent2");
-
-    //remove all cards from display
-    you.innerHTML = "";
-    right.innerHTML = "";
-    top.innerHTML = "";
-    left.innerHTML = "";
-
-
-    //ok! moze se zadrzat puno ali se treba nekak ishendlat broj karata u tudim rukama(neki array za to bi bio ok)
-    //ovaj for je za prikazivanje slika karata i animacije
-    for (let i = 0; i < your.length; i++) {
-        let img = document.createElement("img");
-        img.src = your[i];
-        img.id = your[i];
-        img.addEventListener("mouseover", function () {
-            img.style.transform = "scale(1.2)";
-            img.style.border = "2px solid yellow";
-        })
-        img.addEventListener("mouseout", function () {
-            // Remove zoom effect on hover
-            img.style.transform = "scale(1)";
-            img.style.border = "none";
-        });
-        img.addEventListener("click", function (){
-            if (yourTurn == true && adut != "none" && cardTrown == false){
-                you.removeChild(img);
-                throwCard(img);
-                img.removeEventListener("mouseover");
-            }
-        })
-        you.appendChild(img);
-    }
-
-    //ovi forovi su za ostale igrace
-    for (let i = 0; i < enemy1.length; i++) {
-        let img = document.createElement("img");
-        img.src = "images/cardBack.jpg";
-        right.appendChild(img);
-    }
-    for (let i = 0; i < ally.length; i++) {
-        let img = document.createElement("img");
-        img.src = "images/cardBack.jpg";
-        top.appendChild(img);
-    }
-
-    for (let i = 0; i < enemy1.length; i++) {
-        let img = document.createElement("img");
-        img.src = "images/cardBack.jpg";
-        left.appendChild(img);
-    }
-}
 
 //nema toga ipak
 //u ovoj funkciji ce bit ono s desnim klikom na karte u fazi zvanja i za zvanje bele
@@ -216,27 +159,7 @@ function istakniAdut(cards) {
   
     return updatedCards;
   }
-  
 
-//ova funkcija je main, ti razmisli kak bi to tocno trebalo funkcionirati.
-// Ja sam ovo sebi za testiranje napravio kao jednu pratiju do 162 ali nije radilo..
-//displayHands() se treba pozvati svakom korisniku kad god neko baci kartu
-function oneGame() {
-
-    currentTurn = 9;
-    let cards = cardsAtStart;
-    dealer = (dealer + 1) % 4;
-    currentOnTurn = (dealer + 1) % 4;
-    dealCards(shuffleDeck(cards));
-    displayHands();
-    while (currentTurn > 0){
-        oneTurn(shuffleDeck(cards));
-        currentTurn--;
-    }
-    displayHands();
-}
-
-//oneGame();
 
 
 
@@ -294,35 +217,6 @@ function prikaziKarte() {
     gore.innerHTML = "";
     lijevo.innerHTML = "";
 
-
-    //ok! moze se zadrzat puno ali se treba nekak ishendlat broj karata u tudim rukama(neki array za to bi bio ok)
-    //ovaj for je za prikazivanje slika karata i animacije
-    for (let i = 0; i < karte_igrac.length; i++) {
-        let img = document.createElement("img");
-        img.src = "images/" + karte_igrac[i]['slika'];
-        console.log("pokusavam doc do "+karte_igrac[i]['slika'])
-        img.id = "images/" + karte_igrac[i]['slika'];
-        img.addEventListener("mouseover", function () {
-            img.style.transform = "scale(1.2)";
-            img.style.border = "2px solid yellow";
-            img.style.transition = "transform 0.3s ease";
-        })
-        img.addEventListener("mouseout", function () {
-            // Remove zoom effect on hover
-            img.style.transform = "scale(1)";
-            img.style.border = "none";
-        });
-        img.addEventListener("click", function (){
-            // if (yourTurn == true && adut != "none" && cardTrown == false){
-            //     //!!!!BACIO KARTU
-            //     igrac.removeChild(img);
-            //     //throwCard(img);
-            //     img.removeEventListener("mouseover");
-            // }
-        })
-        igrac.appendChild(img);
-    }
-
     let duljina_lijevo;
     let duljina_desno;
     let duljina_gore;
@@ -352,18 +246,55 @@ function prikaziKarte() {
     for (let i = 0; i < duljina_lijevo; i++) {
         let img = document.createElement("img");
         img.src = "images/cardBack.jpg";
+        img.style.zIndex = 1;
         desno.appendChild(img);
     }
     for (let i = 0; i < duljina_gore; i++) {
         let img = document.createElement("img");
         img.src = "images/cardBack.jpg";
+        img.style.zIndex = 1;
         gore.appendChild(img);
     }
 
     for (let i = 0; i < duljina_desno; i++) {
         let img = document.createElement("img");
         img.src = "images/cardBack.jpg";
+        img.style.zIndex = 1;
         lijevo.appendChild(img);
+    }
+
+    //ok! moze se zadrzat puno ali se treba nekak ishendlat broj karata u tudim rukama(neki array za to bi bio ok)
+    //ovaj for je za prikazivanje slika karata i animacije
+    for (let i = 0; i < karte_igrac.length; i++) {
+        let img = document.createElement("img");
+        img.src = "images/" + karte_igrac[i]['slika'];
+        console.log("pokusavam doc do "+karte_igrac[i]['slika'])
+        img.id = "images/" + karte_igrac[i]['slika'];
+        img.style.transform = `rotate(${-10 + i*10}deg)`;
+        img.style.zIndex = 2;
+        img.addEventListener("mouseover", function () {
+            img.style.transform = "scale(1.2)";
+            img.style.border = "2px solid yellow";
+            img.style.transition = "transform 0.3s ease";
+            img.style.zIndex = 3;
+        })
+        img.addEventListener("mouseout", function () {
+            // Remove zoom effect on hover
+            img.style.transform = "scale(1)";
+            img.style.border = "none";
+            img.style.transform = `rotate(${-10 + i*10}deg)`;
+            img.style.zIndex = 2;
+
+        });
+        img.addEventListener("click", function (){
+            // if (yourTurn == true && adut != "none" && cardTrown == false){
+            //     //!!!!BACIO KARTU
+            //     igrac.removeChild(img);
+            //     //throwCard(img);
+            //     img.removeEventListener("mouseover");
+            // }
+        })
+        igrac.appendChild(img);
     }
 }
 
@@ -705,7 +636,7 @@ $(document).ready(function() {
         ispisiImenaIgraca();
         console.log(karte_igrac);
         prikaziKarte();
-        odigraj_dijeljenje();
+        //odigraj_dijeljenje();
     }).catch(function(error) {
         console.error(error);
     });

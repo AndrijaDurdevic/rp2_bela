@@ -63,19 +63,19 @@ body {
 }
 
 
-.player:nth-child(1) {
+.player:nth-child(3) {
     top: 0;
     left: 50%;
     transform: translateX(-50%);
 }
 
-.player:nth-child(3) {
+.player:nth-child(1) {
     top: 50%;
     left: 0;
     transform: translateY(-50%) rotate(90deg);
 }
 
-.player:nth-child(4) {
+.player:nth-child(2) {
     top: 50%;
     right: 0;
     transform: translateY(-50%) rotate(-0.25turn);
@@ -184,4 +184,24 @@ body {
     padding: 10px;
     border-radius: 5px;
     font-size: 16px;
+}
+
+@media (max-width: 768px) {
+    .bela-table {
+        /* Adjust the width and height based on your requirements */
+        width: 50%;
+        height: 50%;
+    }
+
+    .player,
+    .you,
+    .dealer-chip,
+    .textbox {
+        /* Adjust the width, height, and font-size based on your requirements */
+        width: 70px;
+        height: 70px;
+        font-size: 14px;
+    }
+
+    /* Add more media queries if needed for other elements */
 }
