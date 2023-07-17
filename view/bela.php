@@ -15,6 +15,12 @@
         </tr>
     </table>
 </div>
+<!-- Name boxes outside of the table -->
+<div class="name-box">Player 1</div>
+<div class="name-box">Player 2</div>
+<div class="name-box">Player 3</div>
+<div class="name-box">Player 4</div>
+
 <div class="bela-table" id="table">
     <div class="player" id="ally-hand"></div>
     <div class="you" id="your-hand"></div>

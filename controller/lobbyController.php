@@ -185,7 +185,7 @@ class lobbyController
                 echo json_encode(new Message($new_public_games, $message));
                 return;
             }
-            usleep(500000);
+            usleep(1000000);
         }
     }
 }
