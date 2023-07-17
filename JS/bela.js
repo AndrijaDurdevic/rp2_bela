@@ -646,7 +646,29 @@ function ispisiImenaIgraca(){
 }
 
 function prikaziZvanja(zvanja) {
+    table = document.getElementById('table');
+    for ( let i = 0; i < zvanja.length; i++){
+        zvanja = document.createElement('div');
+        for ( let j = 0; j < zvanja[i].length; j++){
+            raspon = zvanja[i].length;
+            img = document.createElement('img');
+            img.style.transform = `translate(${0}px, ${Math.abs(raspon - i*10)-10}px) rotate(${-raspon + i*10}deg)`;
+            img.style.zIndex = '1';
+            img.style.margin = `${-Math.abs(raspon - i*10)}px`;
+            img.style.transform = `translate(${0}px, ${Math.abs(raspon - i*10)-10}px) rotate(${-raspon + i*10}deg)`;
+            img.style.zIndex = '1';
+            img.style.margin = `${-Math.abs(raspon - i*10)}px`;
+            zvanja.appendChild(img);
+        }
+        table.appendChild(zvanja);
+    }
+}
 
+function prikaziRezultatDjeljenja() {
+    mi = document.getElementById('mi');
+    vi = document.getElementById('vi');
+    mi.textContent = rezultat_partije[0];
+    vi.textContent = rezultat_partije[1];
 }
 
 $(document).ready(function() {
