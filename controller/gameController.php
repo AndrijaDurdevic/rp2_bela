@@ -229,7 +229,7 @@ class GameController
 
     public function bacenaKarta0(){
         $_POST['bacena_karta'] = 0;
-        bacenaKarta();
+        $this->bacenaKarta();
     }
     public function bacenaKarta1(){
         $_POST['bacena_karta'] = 1;
@@ -256,11 +256,17 @@ class GameController
         $this->bacenaKarta();
     }
     public function bacenaKarta7(){
-        $_POST['bacena_karta'] = 6;
+        $_POST['bacena_karta'] = 7;
         $this->bacenaKarta();
     }
     public function bacenaKarta(){
-        //komuniciraj s bazom        
+        //komuniciraj s bazom     
+        $index_karte = $_POST['bacena_karta'];
+        //ako je pozvan adut azuriraj na_redu = mjesa+1, faza = faza+1, adut = :adut
+        Dijeljenje::baciKartu($_SESSION['id'], $index_karte, $_SESSION['username']);
+        $message = sprintf("bacio kartu ".$index_karte);
+        echo json_encode(new Message(null, $message));
+        return;
     }
 }
 

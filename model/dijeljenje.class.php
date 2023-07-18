@@ -423,6 +423,49 @@ class Dijeljenje implements JsonSerializable{
         }
     }
 
+    static function baciKartu($id, $index_karte, $username) {
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('SELECT karte_0, karte_1, karte_2, karte_3, karte_na_stolu, imena_igraca FROM games WHERE id=:id');
+            $st->execute(array('id' => $id));
+        } catch (PDOException $e) {
+            exit('PDO error ' . $e->getMessage());
+        }
+    
+        $row = $st->fetch();
+        if ($row === false) {
+            return null;
+        }
+        $imena_igraca = json_decode($row['imena_igraca']);
+        $index_igraca = 0;
+        for($index_igraca = 0; $index_igraca < 4; $index_igraca++){
+            if($imena_igraca[$index_igraca] == $username){
+                break;
+            }
+        }
+        $ime_karata = 'karte_' . $index_igraca;
+        $karte_igraca = json_decode($row[$ime_karata]);
+        //stavi kartu na stol
+        $karte_na_stolu = json_decode($row['karte_na_stolu']);
+        $karte_na_stolu[$index_igraca] = $karte_igraca[$index_karte];
+        //izbrisi kartu iz ruke
+        for($j = $index_karte; $j < count($karte_igraca) - 1; $j++){
+            $karte_igraca[$j] = $karte_igraca[$j+1];
+        }
+        array_pop($karte_igraca);
+
+        $row[$ime_karata] = json_encode($karte_igraca);
+        $row['karte_na_stolu'] = json_encode($karte_na_stolu);
+
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('UPDATE games SET na_potezu = (na_potezu + 1) % 4, karte_na_stolu = :karte_na_stolu, karte_0 = :karte_0, karte_1 = :karte_1, karte_2 = :karte_2, karte_3 = :karte_3 WHERE id = :id');
+            $st->execute(array('karte_na_stolu' => $row['karte_na_stolu'], 'karte_0' => $row['karte_0'], 'karte_1' => $row['karte_1'], 'karte_2' => $row['karte_2'], 'karte_3' => $row['karte_3'], 'id' => $id));
+        } catch (PDOException $e) {
+            exit("PDO error [update games]: " . $e->getMessage());
+        }
+    }
+
     static function zavrsi_krug($id) {
     
         try {
