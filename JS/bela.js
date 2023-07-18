@@ -180,11 +180,12 @@ var username;
 // }
 
 function prikaziKarteNaStolu() {
-    sredinaStola = document.getElementById('karte-na-stolu');
+    let sredinaStola = document.getElementById('karte-na-stolu');
     for (let i = 0; i < karte_stol.length; i++) {
         if (karte_stol[i] === null) continue;
         else {
             let img = document.createElement('img');
+            sredinaStola.removeChild(img);
             img.src = "images/" + karte_stol[i]['slika'];
             img.style.transform = 'scale(0.8)';
             sredinaStola.appendChild(img);
