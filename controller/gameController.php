@@ -256,7 +256,7 @@ class GameController
         $this->bacenaKarta();
     }
     public function bacenaKarta7(){
-        $_POST['bacena_karta'] = 6;
+        $_POST['bacena_karta'] = 7;
         $this->bacenaKarta();
     }
     public function bacenaKarta(){
