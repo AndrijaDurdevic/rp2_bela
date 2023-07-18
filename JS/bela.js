@@ -431,7 +431,6 @@ function bacenaKarta(i) {
 }
 
 //'ko nema u glavi ima u nogama
-<<<<<<< HEAD
 function bacenaKarta0(){
     
         $.ajax({
@@ -917,7 +916,6 @@ function prikaziRezultatDjeljenja() {
 $(document).ready(function () {
     init().then(function () {
         ispisiImenaIgraca();
-        karte_stol[1] = "kk.jpg";
         prikaziKarteNaStolu();
         console.log(karte_igrac);
         prikaziKarte();
