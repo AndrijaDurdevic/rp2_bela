@@ -237,14 +237,14 @@ function pickKarta() {
 
         });
         karte[i].addEventListener("click", function (){
+                karte[i].removeEventListener("click", arguments.callee);
+                karte[i].removeEventListener("mouseover", arguments.callee);
+                karte[i].removeEventListener("mouseout", arguments.callee);
                 //ajax poziv za azuriranje baze
-                bacenaKarta(i).then(function() {
-                    init().then(function() {
-                        prikaziKarteNaStolu();
-                        odigraj_dijeljenje();
-                    }).catch(function(error) {
-                        console.error(error);
-                    }); 
+                bacenaKarta(i);
+                init().then(function() {
+                    prikaziKarteNaStolu();
+                    odigraj_dijeljenje();
                 }).catch(function(error) {
                     console.error(error);
                 }); 
@@ -448,124 +448,125 @@ function bacenaKarta(i) {
 }
 //'ko nema u glavi ima u nogama
 function bacenaKarta0(){
-    $.ajax({
-        url: "index.php?rt=game/bacenaKarta0",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function(response) {
-        console.log(response.object);
-        resolve(); // Resolve the promise to indicate success
-        },
-        error: function(xhr, status, error) {
-        reject(error); // Reject the promise if there's an error
-        }
-    });
+    
+        $.ajax({
+          url: "index.php?rt=game/bacenaKarta0",
+          data: {},
+          method: "POST",
+          dataType: "json",
+          success: function(response) {
+            console.log(response.object);
+            resolve(); // Resolve the promise to indicate success
+          },
+          error: function(xhr, status, error) {
+            reject(error); // Reject the promise if there's an error
+          }
+        });
 }
 function bacenaKarta1(){
-    $.ajax({
-        url: "index.php?rt=game/bacenaKarta1",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function(response) {
-        console.log(response.object);
-        resolve(); // Resolve the promise to indicate success
-        },
-        error: function(xhr, status, error) {
-        reject(error); // Reject the promise if there's an error
-        }
-    });
+        $.ajax({
+          url: "index.php?rt=game/bacenaKarta1",
+          data: {},
+          method: "POST",
+          dataType: "json",
+          success: function(response) {
+            console.log(response.object);
+            resolve(); // Resolve the promise to indicate success
+          },
+          error: function(xhr, status, error) {
+            reject(error); // Reject the promise if there's an error
+          }
+        });
 }
 function bacenaKarta2(){
-    $.ajax({
-        url: "index.php?rt=game/bacenaKarta2",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function(response) {
-        console.log(response.object);
-        resolve(); // Resolve the promise to indicate success
-        },
-        error: function(xhr, status, error) {
-        reject(error); // Reject the promise if there's an error
-        }
-    });
+        $.ajax({
+          url: "index.php?rt=game/bacenaKarta2",
+          data: {},
+          method: "POST",
+          dataType: "json",
+          success: function(response) {
+            console.log(response.object);
+            resolve(); // Resolve the promise to indicate success
+          },
+          error: function(xhr, status, error) {
+            reject(error); // Reject the promise if there's an error
+          }
+        });
 }
 function bacenaKarta3(){
-    $.ajax({
-        url: "index.php?rt=game/bacenaKarta3",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function(response) {
-        console.log(response.object);
-        resolve(); // Resolve the promise to indicate success
-        },
-        error: function(xhr, status, error) {
-        reject(error); // Reject the promise if there's an error
-        }
-    });
+        $.ajax({
+          url: "index.php?rt=game/bacenaKarta3",
+          data: {},
+          method: "POST",
+          dataType: "json",
+          success: function(response) {
+            console.log(response.object);
+            resolve(); // Resolve the promise to indicate success
+          },
+          error: function(xhr, status, error) {
+            reject(error); // Reject the promise if there's an error
+          }
+        });
 }
 function bacenaKarta4(){
-    $.ajax({
-        url: "index.php?rt=game/bacenaKarta4",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function(response) {
-        console.log(response.object);
-        resolve(); // Resolve the promise to indicate success
-        },
-        error: function(xhr, status, error) {
-        reject(error); // Reject the promise if there's an error
-        }
-    });
+        $.ajax({
+          url: "index.php?rt=game/bacenaKarta4",
+          data: {},
+          method: "POST",
+          dataType: "json",
+          success: function(response) {
+            console.log(response.object);
+            resolve(); // Resolve the promise to indicate success
+          },
+          error: function(xhr, status, error) {
+            reject(error); // Reject the promise if there's an error
+          }
+        });
 }
 function bacenaKarta5(){
-    $.ajax({
-        url: "index.php?rt=game/bacenaKarta5",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function(response) {
-        console.log(response.object);
-        resolve(); // Resolve the promise to indicate success
-        },
-        error: function(xhr, status, error) {
-        reject(error); // Reject the promise if there's an error
-        }
-    });
+        $.ajax({
+          url: "index.php?rt=game/bacenaKarta5",
+          data: {},
+          method: "POST",
+          dataType: "json",
+          success: function(response) {
+            console.log(response.object);
+            resolve(); // Resolve the promise to indicate success
+          },
+          error: function(xhr, status, error) {
+            reject(error); // Reject the promise if there's an error
+          }
+        });
 }
 function bacenaKarta6(){
-    $.ajax({
-        url: "index.php?rt=game/bacenaKarta6",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function(response) {
-        console.log(response.object);
-        resolve(); // Resolve the promise to indicate success
-        },
-        error: function(xhr, status, error) {
-        reject(error); // Reject the promise if there's an error
-        }
-    });
+        $.ajax({
+          url: "index.php?rt=game/bacenaKarta6",
+          data: {},
+          method: "POST",
+          dataType: "json",
+          success: function(response) {
+            console.log(response.object);
+            resolve(); // Resolve the promise to indicate success
+          },
+          error: function(xhr, status, error) {
+            reject(error); // Reject the promise if there's an error
+          }
+        });
 }
 function bacenaKarta7(){
-    $.ajax({
-        url: "index.php?rt=game/bacenaKarta7",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function(response) {
-        console.log(response.object);
-        resolve(); // Resolve the promise to indicate success
-        },
-        error: function(xhr, status, error) {
-        reject(error); // Reject the promise if there's an error
-        }
-    });
+        $.ajax({
+          url: "index.php?rt=game/bacenaKarta7",
+          data: {},
+          method: "POST",
+          dataType: "json",
+          success: function(response) {
+            console.log(response.object);
+            resolve(); // Resolve the promise to indicate success
+          },
+          error: function(xhr, status, error) {
+            reject(error); // Reject the promise if there's an error
+          }
+        });
 }
 
 function dohvatiZvanja() {
