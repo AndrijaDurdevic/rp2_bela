@@ -596,7 +596,7 @@ function cekaj_potez() {
             if(response.object['faza'] != faza){
                 console.log("zakljucili smo da se promjenila faza");
                 init().then(function() {
-                    skupiKarte();   //ANIMACIJA
+                    //skupiKarte();   //ANIMACIJA
                     odigraj_dijeljenje();
                 }).catch(function(error) {
                     console.error(error);

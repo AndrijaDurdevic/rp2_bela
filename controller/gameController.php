@@ -132,6 +132,11 @@ class GameController
                 echo json_encode(new Message($novo_stanje, $message));
                 return;
             }
+            if($novo_stanje['na_potezu'] != $staro_stanje['na_potezu']){
+                $message = sprintf("netko je bacio kartu");
+                echo json_encode(new Message($novo_stanje, $message));
+                return;
+            }
             usleep(10000);
         }
     }
