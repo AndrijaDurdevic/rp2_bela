@@ -241,8 +241,6 @@ function pickKarta() {
                 prikaziKarteNaStolu();
                 ruka.removeChild(karte[i]);
 
-                //skuzi koja je karta bacena
-                var i;
                 //ajax poziv za azuriranje baze
                 bacenaKarta(i).then(function() {
                     //(ovako za sad)
