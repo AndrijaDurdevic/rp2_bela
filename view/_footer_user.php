@@ -8,7 +8,7 @@
 
 <body>
 <footer class="footer1">
-    <button onclick="izadiULobby()">Natrag</button>
+    <button onclick="index.php?rt=lobby/natrag">Natrag</button>
 </footer>
 </body>
 </html>

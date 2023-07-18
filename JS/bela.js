@@ -660,15 +660,15 @@ function odigraj_dijeljenje() {
         case 4:
             //zavrsio jedan krug(svi su bacili kartu), nastavi u istom tonu
             console.log("faza 4, sljedeci krug");
-            if(karte_igrac.length == 0){
-                faza = 2;
-                odigraj_dijeljenje();
-                break;
-            }
             prikaziKarte();
             cekaj_potez();
             break;
         case 5:
+            console.log("faza 5, sluzi da uspjesno pokrenemo novi krug");
+            faza = 4;
+            break;
+        case 6:
+            console.log("faza 6, krj djeljenja");
             return;
     }
 }
