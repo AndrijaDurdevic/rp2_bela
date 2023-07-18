@@ -228,6 +228,7 @@ function pickKarta() {
                 //ajax poziv za azuriranje baze
                 bacenaKarta(i);
                 init().then(function() {
+                    prikaziKarte();
                     prikaziKarteNaStolu();
                     odigraj_dijeljenje();
                 }).catch(function(error) {
@@ -643,7 +644,6 @@ function odigraj_partija() {
 
 
 function odigraj_dijeljenje() {
-
     switch (faza) {
         case 2:
             console.log("case2 cekam adut iz odigraj_dijeljenje");
@@ -659,10 +659,10 @@ function odigraj_dijeljenje() {
             //prikaziZvanja();  // ANIMACIJA
             break;
         case 4:
-        //zavrsio jedan krug bacanja
-        // console.log("faza 4");
-        // prikaziZvanja([[["images/7k.jpg","images/8k.jpg"], "jakov"]]);
-        // cekaj_potez();
+            //zavrsio jedan krug(svi su bacili kartu), nastavi u istom tonu
+            console.log("faza 4, sljedeci krug");
+            prikaziKarte();
+            cekaj_potez();
         case 5:
         //jos krugova
     }
@@ -757,7 +757,7 @@ function cekaj_potez() {
             dataType: "json",
             success: function (response) {
                 //drugacija faza:
-                if (response.object['faza'] != 3) {
+                if (response.object['faza'] != faza) {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
                         //skupiKarte();   //ANIMACIJA
@@ -773,6 +773,7 @@ function cekaj_potez() {
                     //get faza
                     init().then(function () {
                         prikaziKarteNaStolu();   //ANIMACIJA
+                        prikaziKarte();
                         cekaj_potez();
                     }).catch(function (error) {
                         console.error(error);
@@ -807,7 +808,6 @@ function cekaj_adut() {
             method: "POST",
             dataType: "json",
             success: function (response) {
-                //pickAdut();
                 console.log(response.object);
                 if (response.object['faza'] == faza) {
                     na_potezu = response.object["na_potezu"];
@@ -839,6 +839,7 @@ function zavrsiKrug() {
         success: function (response) {
             console.log(response.message);
             init().then(function () {
+                prikaziKarteNaStolu()
                 skupiKarte();   //ANIMACIJA
                 odigraj_dijeljenje();
             }).catch(function (error) {
@@ -916,7 +917,6 @@ function prikaziRezultatDjeljenja() {
 $(document).ready(function () {
     init().then(function () {
         ispisiImenaIgraca();
-        karte_stol[1] = "kk.jpg";
         prikaziKarteNaStolu();
         console.log(karte_igrac);
         prikaziKarte();

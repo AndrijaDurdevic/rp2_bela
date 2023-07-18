@@ -83,7 +83,6 @@ class GameController
     }
     
     function awaitAdut(){
-        
         // $stari_raspored = Lobby::dohvati_raspored_igraca($_SESSION['id']);
         //dohvacamo faza, na_potezu, mjesa, imena_igraca
         $staro_stanje = Dijeljenje::dohvati_stanje($_SESSION['id']);
@@ -122,7 +121,7 @@ class GameController
         // $promjena = false;
         while(true) {
             $novo_stanje = Dijeljenje::dohvati_stanje($_SESSION['id']);
-            if($novo_stanje['faza'] != 3){
+            if($novo_stanje['faza'] != $staro_stanje['faza']){
                 $message = sprintf("sve karte bacene i videne)");
                 echo json_encode(new Message($novo_stanje, $message));
                 return;
