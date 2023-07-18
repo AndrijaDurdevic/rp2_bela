@@ -635,7 +635,6 @@ function kraj_partija() {
 function odigraj_partija() {
     while (1) {
         if (kraj_partija()) {
-            //mozda postavi zastavicu
             break;
         }
         odigraj_dijeljenje();
@@ -661,10 +660,16 @@ function odigraj_dijeljenje() {
         case 4:
             //zavrsio jedan krug(svi su bacili kartu), nastavi u istom tonu
             console.log("faza 4, sljedeci krug");
+            if(karte_igrac.length == 0){
+                faza = 2;
+                odigraj_dijeljenje();
+                break;
+            }
             prikaziKarte();
             cekaj_potez();
+            break;
         case 5:
-        //jos krugova
+            return;
     }
 }
 
@@ -857,7 +862,6 @@ function odigraj_bela() {
 
     while (1) {
         if (kraj_bela()) {
-            //mozda postavi zastavicu
             break;
         }
         odigraj_partija();
@@ -920,7 +924,7 @@ $(document).ready(function () {
         prikaziKarteNaStolu();
         console.log(karte_igrac);
         prikaziKarte();
-        odigraj_dijeljenje();
+        odigraj_bela();
     }).catch(function (error) {
         console.error(error);
     });
