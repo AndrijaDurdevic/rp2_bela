@@ -629,9 +629,18 @@ function init() {
 }
 
 function kraj_partija() {
+    if (rezultat_igre[0] === max_pobjeda || rezultat_igre[1] === max_pobjeda){
+        return true;
+    }
     return false;
 }
 
+function kraj_djeljenja() {
+    if (rezultat_djeljenja[0] >= max_bodova || rezultat_djeljenja[1] >= max_bodova){
+        return true;
+    }
+    return false;
+}
 function odigraj_partija() {
     while (1) {
         if (kraj_partija()) {
