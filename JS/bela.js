@@ -201,7 +201,7 @@ function prikaziKarteNaStolu(){
     for ( let i = 0; i < karte_stol.length; i++){
         let img = document.createElement('img');
         img.src = "images/" + karte_stol[i];
-        img.style.transform = 'scale(0.7)';
+        img.style.transform = 'scale(0.8)';
         sredinaStola.appendChild(img);
     }
 }
