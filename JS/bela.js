@@ -916,7 +916,6 @@ function prikaziRezultatDjeljenja() {
 $(document).ready(function () {
     init().then(function () {
         ispisiImenaIgraca();
-        karte_stol[1] = "kk.jpg";
         prikaziKarteNaStolu();
         console.log(karte_igrac);
         prikaziKarte();
