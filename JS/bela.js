@@ -236,7 +236,6 @@ function pickKarta() {
 
         });
         karte[i].addEventListener("click", function (){
-            if (1){
                 //ajax poziv za azuriranje baze
                 bacenaKarta(i).then(function() {
                     init().then(function() {
@@ -252,7 +251,6 @@ function pickKarta() {
                 // ${table.clientWidth/2 + Math.random()*10}px,
                 // ${table.clientWidth/2 + Math.random()*10}px) rotate(
                 // ${Math.random()*10 - 5}deg)`
-            }
         })
 
     }
