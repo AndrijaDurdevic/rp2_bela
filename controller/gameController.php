@@ -181,7 +181,22 @@ class GameController
     }
 
     function zavrsiKrug(){
-        Dijeljenje::zavrsi_krug($_SESSION['id']);
+        $game_info = Dijeljenje::dohvati_karte_igrac($_SESSION['id']);
+        $player_game_info = [];
+    
+        $index = 0;
+        for($index = 0; $index<4; $index++){
+            if($player_game_info['imena_igraca'][$index] == $_SESSION['username'])
+                break;
+        }
+        $index_igraca = "karte_".$index;
+        $player_game_info['karte_igrac'] = json_decode($game_info[$index_igraca]);
+        if(count($player_game_info['karte_igrac']) == 0){
+            Dijeljenje::zavrsi_dijeljenje($_SESSION['id']);
+        }
+        else{
+            Dijeljenje::zavrsi_krug($_SESSION['id']);
+        }
         $message = sprintf("skupili karte sa stola");
         echo json_encode(new Message(null, $message));
         return;

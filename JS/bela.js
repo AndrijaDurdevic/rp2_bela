@@ -629,9 +629,18 @@ function init() {
 }
 
 function kraj_partija() {
+    if (rezultat_igre[0] === max_pobjeda || rezultat_igre[1] === max_pobjeda){
+        return true;
+    }
     return false;
 }
 
+function kraj_djeljenja() {
+    if (rezultat_djeljenja[0] >= max_bodova || rezultat_djeljenja[1] >= max_bodova){
+        return true;
+    }
+    return false;
+}
 function odigraj_partija() {
     while (1) {
         if (kraj_partija()) {
@@ -668,7 +677,7 @@ function odigraj_dijeljenje() {
             faza = 4;
             break;
         case 6:
-            console.log("faza 6, krj djeljenja");
+            console.log("faza 6, kraj djeljenja");
             return;
     }
 }
@@ -924,7 +933,7 @@ $(document).ready(function () {
         prikaziKarteNaStolu();
         console.log(karte_igrac);
         prikaziKarte();
-        odigraj_bela();
+        odigraj_dijeljenje();
     }).catch(function (error) {
         console.error(error);
     });
