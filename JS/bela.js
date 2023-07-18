@@ -195,12 +195,50 @@ var username;
 // }
 
 function prikaziKarteNaStolu(){
+    if (karte_stol === null) return;
     sredinaStola = document.getElementById('karte-na-stolu');
     for ( let i = 0; i < karte_stol.length; i++){
         img = document.createElement('img');
         img.src = "images/" + karte_stol[i];
         img.style.transform = 'scale(0.7)';
         sredinaStola.appendChild(img);
+    }
+}
+
+function pickKarta() {
+    const ruka = document.getElementById("your-hand");
+    const karte = ruka.children;
+    let raspon = 10 * karte.length;
+    raspon /= 2;
+
+    for (let i = 0; i < karte.length; i++){
+        karte[i].addEventListener("mouseover", function () {
+            karte[i].style.transform = "scale(1.2)";
+            karte[i].style.border = "2px solid yellow";
+            karte[i].style.transition = "transform 0.3s ease";
+            karte[i].style.zIndex = 3;
+        })
+        karte[i].addEventListener("mouseout", function () {
+            // Remove zoom effect on hover
+            karte[i].style.transform = "scale(1)";
+            karte[i].style.border = "none";
+            karte[i].style.transform = `translate(${0}px, ${Math.abs(raspon - i*10)-10}px) rotate(${-raspon + i*10}deg)`;
+            karte[i].style.margin = `${-Math.abs(raspon - i*10)}px`;
+            karte[i].style.zIndex = 2;
+
+        });
+        karte[i].addEventListener("click", function (){
+            if (yourTurn == true && adut != "none" && cardTrown == false){
+                karte_stol.push(karte[i]);
+                prikaziKarteNaStolu();
+                ruka.removeChild(karte[i]);
+                // img.style.transform = `translate(
+                // ${table.clientWidth/2 + Math.random()*10}px,
+                // ${table.clientWidth/2 + Math.random()*10}px) rotate(
+                // ${Math.random()*10 - 5}deg)`
+            }
+        })
+
     }
 }
 
@@ -278,6 +316,8 @@ function prikaziKarte() {
             })
         igrac.appendChild(img);
     }
+
+    pickKarta();
 
     let duljina_lijevo;
     let duljina_desno;
@@ -634,7 +674,7 @@ function cekaj_potez() {
                 //netko je bacio kartu
                 //get faza
                 init().then(function() {
-                    prikaziKarteNaStolu();
+                    prikaziKarteNaStolu();   //ANIMACIJA
                     cekaj_potez();
                 }).catch(function(error) {
                     console.error(error);
