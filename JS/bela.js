@@ -228,10 +228,29 @@ function pickKarta() {
 
         });
         karte[i].addEventListener("click", function (){
-            if (yourTurn == true && adut != "none" && cardTrown == false){
+            if (1){
                 karte_stol.push(karte[i]);
                 prikaziKarteNaStolu();
                 ruka.removeChild(karte[i]);
+
+                // //skuzi koja je karta bacena
+                // var i;
+                // //ajax poziv za azuriranje baze
+                // bacenaKarta(i).then(function() {
+                //     //(ovako za sad)
+                //     karte_stol.push(img);
+                //     prikaziKarteNaStolu();
+                //     // init().then(function() {
+                //     //     prikaziKarteNaStolu();
+                //     //     odigraj_dijeljenje();
+                //     // }).catch(function(error) {
+                //     //     console.error(error);
+                //     // }); 
+                // }).catch(function(error) {
+                //     console.error(error);
+                // }); 
+
+
                 // img.style.transform = `translate(
                 // ${table.clientWidth/2 + Math.random()*10}px,
                 // ${table.clientWidth/2 + Math.random()*10}px) rotate(
@@ -269,8 +288,6 @@ function prikaziKarte() {
         img.style.zIndex = 2;
         igrac.appendChild(img);
     }
-
-    pickKarta();
 
     let duljina_lijevo;
     let duljina_desno;
@@ -399,6 +416,25 @@ function pickAdut() {
     document.getElementById("table").appendChild(container);
 }
 
+function bacenaKarta(slika) {
+    return new Promise(function(resolve, reject) {
+      $.ajax({
+        url: "index.php?rt=game/bacenaKarta",
+        data: {slika : slika},
+        method: "POST",
+        dataType: "json",
+        success: function(response) {
+          console.log(response.object);
+          resolve(); // Resolve the promise to indicate success
+        },
+        error: function(xhr, status, error) {
+          reject(error); // Reject the promise if there's an error
+        }
+      });
+    });
+}
+
+
 function dohvatiZvanja() {
     return new Promise(function(resolve, reject) {
       $.ajax({
@@ -459,6 +495,10 @@ function init() {
           karte_stol = response.object['karte_stol'];
           karte_igrac = response.object['karte_igrac'];
           username = response.object['username'];
+
+          for(index_igraca = 0; index_igraca<4; index_igraca++){
+            if(imena_igraca[index_igraca] == username) break;
+          }
   
           resolve(); // Resolve the promise to indicate success
         },
@@ -496,10 +536,17 @@ function odigraj_dijeljenje(){
             //napravi animaciju talona?
             console.log("case3 prikazi 8 karata");
             prikaziKarte();
-            //prikaziZvanja();  // ANIMACIJA
+            prikaziZvanja([[["images/7k.jpg","images/8k.jpg"], "jakov"]]);
             cekaj_potez();
+            //prikaziZvanja();  // ANIMACIJA
             break;
-        case 4: //...
+        case 4:
+                //zavrsio jedan krug bacanja
+            // console.log("faza 4");
+            // prikaziZvanja([[["images/7k.jpg","images/8k.jpg"], "jakov"]]);
+            // cekaj_potez();
+        case 5:
+            //jos krugova
     }
 }
 
@@ -517,7 +564,8 @@ function updateAdut(){
                         odigraj_dijeljenje();
                     }).catch(function(error) {
                         console.error(error);
-                    });                }
+                    });
+            }
             });
             break;
         case 'k':
@@ -587,13 +635,8 @@ function cekaj_potez() {
           method: "POST",
           dataType: "json",
           success: function(response) {
-            //ako je faza razlicita od 3(4 znaci ponovno pokupi karte)
-            //dobio sljedeci potez:
-            //!!!   trebaju nam karte_stol, faza, na_potezu
-            //krug staje kada netko dobi 4 karte na stolu kao odgovor
-
             //drugacija faza:
-            if(response.object['faza'] != faza){
+            if(response.object['faza'] != 3){
                 console.log("zakljucili smo da se promjenila faza");
                 init().then(function() {
                     //skupiKarte();   //ANIMACIJA
@@ -604,6 +647,7 @@ function cekaj_potez() {
             }
             //nisi ti na potezu:
             else if(response.object['na_potezu'] != index_igraca){
+                console.log("netko je bacio kartu " + index_igraca);
                 //netko je bacio kartu
                 //get faza
                 init().then(function() {
@@ -752,7 +796,7 @@ $(document).ready(function() {
         ispisiImenaIgraca();
         console.log(karte_igrac);
         prikaziKarte();
-       // odigraj_dijeljenje();
+        odigraj_dijeljenje();
     }).catch(function(error) {
         console.error(error);
     });

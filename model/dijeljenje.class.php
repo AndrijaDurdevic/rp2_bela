@@ -416,7 +416,7 @@ class Dijeljenje implements JsonSerializable{
     
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('UPDATE games SET adut = :adut, na_potezu = (mjesa + 1) % 4, faza = 3 WHERE id = :id');
+            $st = $db->prepare('UPDATE games SET adut = :adut, na_potezu = (mjesa + 1) % 4, faza = 4 WHERE id = :id');
             $st->execute(array('adut' => $adut, 'id' => $id));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
