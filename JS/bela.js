@@ -25,6 +25,7 @@ let currentOnTurn = 2;
 let adut = 'none';
 
 let adutOptions = ['images/herc.png', 'images/karo.png', 'images/pik.png', 'images/tref.png', 'images/pass.png'];
+let adutOptionsMus =  ['images/herc.png', 'images/karo.png', 'images/pik.png', 'images/tref.png'];
 
 
 let roundOver = false;
@@ -212,6 +213,13 @@ function pickKarta() {
     raspon /= 2;
 
     for (let i = 0; i < karte.length; i++){
+        karte[i].removeEventListener("click",function () {
+            if (1) {
+                karte_stol.push(karte[i]);
+                prikaziKarteNaStolu();
+                ruka.removeChild(karte[i]);
+            }
+        });
         karte[i].addEventListener("mouseover", function () {
             karte[i].style.transform = "scale(1.2)";
             karte[i].style.border = "2px solid yellow";
@@ -374,7 +382,13 @@ function pickAdut() {
         image.style.width = "50px";
         image.style.height = "50px";
 
-        image.id = adutOptions[i];
+
+        if (index_igraca === (mjesa+3)%4){
+            image.id = adutOptionsMus[i];
+        }
+        else {
+            image.id = adutOptions[i];
+        }
 
         image.addEventListener("click", function () {
             switch(image.id[7]){
