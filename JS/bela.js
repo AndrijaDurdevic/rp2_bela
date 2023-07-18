@@ -199,6 +199,7 @@ function prikaziKarteNaStolu(){
     if (karte_stol === null) return;
     sredinaStola = document.getElementById('karte-na-stolu');
     for ( let i = 0; i < karte_stol.length; i++){
+        if (karte_stol[i] === null) continue;
         let img = document.createElement('img');
         img.src = "images/" + karte_stol[i];
         img.style.transform = 'scale(0.8)';
