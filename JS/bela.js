@@ -198,7 +198,7 @@ function prikaziKarteNaStolu(){
     if (karte_stol === null) return;
     sredinaStola = document.getElementById('karte-na-stolu');
     for ( let i = 0; i < karte_stol.length; i++){
-        img = document.createElement('img');
+        let img = document.createElement('img');
         img.src = "images/" + karte_stol[i];
         img.style.transform = 'scale(0.7)';
         sredinaStola.appendChild(img);
@@ -716,6 +716,7 @@ function ispisiImenaIgraca(){
 
 //zvanja = [([ , , ], jakov), ([ , , , ], jakov), ([ , , ], andrija))]
 function prikaziZvanja(zvanja) {
+    if (zvanja === null) return;
     let stol = document.getElementById('karte-na-stolu');
     console.log(zvanja.length);
     for (let i = 0; i < zvanja.length; i++) {
