@@ -226,6 +226,42 @@ class GameController
         $message = sprintf("dobili zvanja");
         echo json_encode(new Message($zvanja, $message));
     }
+
+    public function bacenaKarta0(){
+        $_POST['bacena_karta'] = 0;
+        bacenaKarta();
+    }
+    public function bacenaKarta1(){
+        $_POST['bacena_karta'] = 1;
+        $this->bacenaKarta();
+    }
+    public function bacenaKarta2(){
+        $_POST['bacena_karta'] = 2;
+        $this->bacenaKarta();
+    }
+    public function bacenaKarta3(){
+        $_POST['bacena_karta'] = 3;
+        $this->bacenaKarta();
+    }
+    public function bacenaKarta4(){
+        $_POST['bacena_karta'] = 4;
+        $this->bacenaKarta();
+    }
+    public function bacenaKarta5(){
+        $_POST['bacena_karta'] = 5;
+        $this->bacenaKarta();
+    }
+    public function bacenaKarta6(){
+        $_POST['bacena_karta'] = 6;
+        $this->bacenaKarta();
+    }
+    public function bacenaKarta7(){
+        $_POST['bacena_karta'] = 6;
+        $this->bacenaKarta();
+    }
+    public function bacenaKarta(){
+        //komuniciraj s bazom        
+    }
 }
 
 
