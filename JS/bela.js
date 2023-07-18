@@ -198,7 +198,7 @@ function prikaziKarteNaStolu(){
     if (karte_stol === null) return;
     sredinaStola = document.getElementById('karte-na-stolu');
     for ( let i = 0; i < karte_stol.length; i++){
-        img = document.createElement('img');
+        let img = document.createElement('img');
         img.src = "images/" + karte_stol[i];
         img.style.transform = 'scale(0.7)';
         sredinaStola.appendChild(img);
@@ -228,10 +228,29 @@ function pickKarta() {
 
         });
         karte[i].addEventListener("click", function (){
-            if (yourTurn == true && adut != "none" && cardTrown == false){
+            if (1){
                 karte_stol.push(karte[i]);
                 prikaziKarteNaStolu();
                 ruka.removeChild(karte[i]);
+
+                // //skuzi koja je karta bacena
+                // var i;
+                // //ajax poziv za azuriranje baze
+                // bacenaKarta(i).then(function() {
+                //     //(ovako za sad)
+                //     karte_stol.push(img);
+                //     prikaziKarteNaStolu();
+                //     // init().then(function() {
+                //     //     prikaziKarteNaStolu();
+                //     //     odigraj_dijeljenje();
+                //     // }).catch(function(error) {
+                //     //     console.error(error);
+                //     // }); 
+                // }).catch(function(error) {
+                //     console.error(error);
+                // }); 
+
+
                 // img.style.transform = `translate(
                 // ${table.clientWidth/2 + Math.random()*10}px,
                 // ${table.clientWidth/2 + Math.random()*10}px) rotate(
@@ -267,57 +286,8 @@ function prikaziKarte() {
         img.style.transform = `translate(${0}px, ${Math.abs(raspon - i*10)-10}px) rotate(${-raspon + i*10}deg)`;
         img.style.margin = `${-Math.abs(raspon - i*10)}px`;
         img.style.zIndex = 2;
-        img.addEventListener("mouseover", function () {
-            img.style.transform = "scale(1.2)";
-            img.style.border = "2px solid yellow";
-            img.style.transition = "transform 0.3s ease";
-            img.style.zIndex = 3;
-        })
-        img.addEventListener("mouseout", function () {
-            // Remove zoom effect on hover
-            img.style.transform = "scale(1)";
-            img.style.border = "none";
-            img.style.transform = `translate(${0}px, ${Math.abs(raspon - i*10)-10}px) rotate(${-raspon + i*10}deg)`;
-            img.style.margin = `${-Math.abs(raspon - i*10)}px`;
-            img.style.zIndex = 2;
-
-        });
-        img.addEventListener("click", function (){
-                //skuzi koja je karta bacena
-                var index;
-                var slika = img.id.substring(7);
-                for(index = 0; index < karte_igrac.length; index++){
-                    if(slika == karte_igrac[index]) break;
-                }
-                //ajax poziv za azuriranje baze
-                bacenaKarta(index).then(function() {
-                    //(ovako za sad)
-                    karte_stol.push(img);
-                    prikaziKarteNaStolu();
-                    // init().then(function() {
-                    //     prikaziKarteNaStolu();
-                    //     odigraj_dijeljenje();
-                    // }).catch(function(error) {
-                    //     console.error(error);
-                    // }); 
-                }).catch(function(error) {
-                    console.error(error);
-                }); 
-                
-                //po zavrsetku baci_kartu() //animacija
-                //awaitPotez() //opet pozovi long pooling
-
-                //!!!!BACIO KARTU (nemre ic ovak to neg prek init)
-                karte_stol.push(img);
-
-
-                prikaziKarteNaStolu();
-                igrac.removeChild(img);
-            })
         igrac.appendChild(img);
     }
-
-    pickKarta();
 
     let duljina_lijevo;
     let duljina_desno;
@@ -525,6 +495,10 @@ function init() {
           karte_stol = response.object['karte_stol'];
           karte_igrac = response.object['karte_igrac'];
           username = response.object['username'];
+
+          for(index_igraca = 0; index_igraca<4; index_igraca++){
+            if(imena_igraca[index_igraca] == username) break;
+          }
   
           resolve(); // Resolve the promise to indicate success
         },
@@ -562,14 +536,17 @@ function odigraj_dijeljenje(){
             //napravi animaciju talona?
             console.log("case3 prikazi 8 karata");
             prikaziKarte();
-            //prikaziZvanja();  // ANIMACIJA
-            cekaj_potez();
-            break;
-        case 4:
             prikaziZvanja([[["images/7k.jpg","images/8k.jpg"], "jakov"]]);
             cekaj_potez();
+            //prikaziZvanja();  // ANIMACIJA
+            break;
+        case 4:
+                //zavrsio jedan krug bacanja
+            // console.log("faza 4");
+            // prikaziZvanja([[["images/7k.jpg","images/8k.jpg"], "jakov"]]);
+            // cekaj_potez();
         case 5:
-            //zavrsio jedan krug bacanja
+            //jos krugova
     }
 }
 
@@ -670,7 +647,7 @@ function cekaj_potez() {
             }
             //nisi ti na potezu:
             else if(response.object['na_potezu'] != index_igraca){
-                console.log("netko je bacio kartu")
+                console.log("netko je bacio kartu " + index_igraca);
                 //netko je bacio kartu
                 //get faza
                 init().then(function() {
