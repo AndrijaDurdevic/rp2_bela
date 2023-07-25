@@ -116,22 +116,6 @@ function deal2Cards(cards) {
     }
 }
 
-//ova funkcija je jedno bacanje u rundi
-function oneTurn(cards) {
-    //odabran je adut ali igra jos nije pocela
-    if (adut !== "none" && currentTurn === 9) {
-        deal2Cards(cards);
-        //nije odabran adut
-    }
-    if (adut === "none" && currentTurn === 9) {
-        pickAdut();
-    }
-    //odabran je adut i ti si na potezu
-    if (adut !== "none" && currentTurn !== 9) {
-
-    }
-}
-
 //ovo bi trebala bit animacija bacanja
 
 
@@ -181,11 +165,11 @@ var username;
 
 function prikaziKarteNaStolu() {
     let sredinaStola = document.getElementById('karte-na-stolu');
+    sredinaStola.innerHtml = "";
     for (let i = 0; i < karte_stol.length; i++) {
         if (karte_stol[i] === null) continue;
         else {
             let img = document.createElement('img');
-            sredinaStola.removeChild(img);
             img.src = "images/" + karte_stol[i]['slika'];
             img.style.transform = 'scale(0.8)';
             sredinaStola.appendChild(img);
@@ -231,7 +215,7 @@ function pickKarta() {
                 init().then(function() {
                     prikaziKarte();
                     prikaziKarteNaStolu();
-                    odigraj_dijeljenje();
+                    odigrajDijeljenje();
                 }).catch(function(error) {
                     console.error(error);
                 });
@@ -334,7 +318,7 @@ function prikaziKarte() {
 
 //izgleda ok
 //ova funkcija se treba odvijati u fazi izbora aduta
-function pickAdut() {
+function odaberiAdut() {
     // Create the container div
     let container = document.createElement("div");
     container.style.width = "255px";
@@ -629,34 +613,34 @@ function init() {
     });
 }
 
-function kraj_partija() {
+function krajPartija() {
     if (rezultat_igre[0] === max_pobjeda || rezultat_igre[1] === max_pobjeda){
         return true;
     }
     return false;
 }
 
-function kraj_djeljenja() {
+function krajDjeljenja() {
     if (rezultat_djeljenja[0] >= max_bodova || rezultat_djeljenja[1] >= max_bodova){
         return true;
     }
     return false;
 }
-function odigraj_partija() {
+function odigrajPartija() {
     while (1) {
-        if (kraj_partija()) {
+        if (krajPartija()) {
             break;
         }
-        odigraj_dijeljenje();
+        odigrajDijeljenje();
     }
 }
 
 
-function odigraj_dijeljenje() {
+function odigrajDijeljenje() {
     switch (faza) {
         case 2:
-            console.log("case2 cekam adut iz odigraj_dijeljenje");
-            cekaj_adut();
+            console.log("case2 cekam adut iz odigrajDijeljenje");
+            cekajAdut();
             break;
         case 3:
             console.log(karte_igrac);
@@ -664,14 +648,14 @@ function odigraj_dijeljenje() {
             console.log("case3 prikazi 8 karata");
             prikaziKarte();
             prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
-            cekaj_potez();
+            cekajPotez();
             //prikaziZvanja();  // ANIMACIJA
             break;
         case 4:
             //zavrsio jedan krug(svi su bacili kartu), nastavi u istom tonu
             console.log("faza 4, sljedeci krug");
             prikaziKarte();
-            cekaj_potez();
+            cekajPotez();
             break;
         case 5:
             console.log("faza 5, sluzi da uspjesno pokrenemo novi krug");
@@ -694,7 +678,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        odigraj_dijeljenje();
+                        odigrajDijeljenje();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -710,7 +694,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        odigraj_dijeljenje();
+                        odigrajDijeljenje();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -726,7 +710,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        odigraj_dijeljenje();
+                        odigrajDijeljenje();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -742,7 +726,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        odigraj_dijeljenje();
+                        odigrajDijeljenje();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -756,14 +740,14 @@ function updateAdut() {
                 method: "POST",
                 dataType: "json",
                 success: function (response) {
-                    cekaj_adut();
+                    cekajAdut();
                 }
             });
     }
 }
 
 //long pool
-function cekaj_potez() {
+function cekajPotez() {
     return new Promise(function (resolve, reject) {
         $.ajax({
             url: "index.php?rt=game/awaitPotez",
@@ -776,7 +760,7 @@ function cekaj_potez() {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
                         //skupiKarte();   //ANIMACIJA
-                        odigraj_dijeljenje();
+                        odigrajDijeljenje();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -789,7 +773,7 @@ function cekaj_potez() {
                     init().then(function () {
                         prikaziKarteNaStolu();   //ANIMACIJA
                         prikaziKarte();
-                        cekaj_potez();
+                        cekajPotez();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -815,7 +799,7 @@ function cekaj_potez() {
 }
 
 //long pool
-function cekaj_adut() {
+function cekajAdut() {
     return new Promise(function (resolve, reject) {
         $.ajax({
             url: "index.php?rt=game/awaitAdut",
@@ -826,11 +810,11 @@ function cekaj_adut() {
                 console.log(response.object);
                 if (response.object['faza'] == faza) {
                     na_potezu = response.object["na_potezu"];
-                    pickAdut();
+                    odaberiAdut();
                 } else {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
-                        odigraj_dijeljenje();
+                        odigrajDijeljenje();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -856,7 +840,7 @@ function zavrsiKrug() {
             init().then(function () {
                 prikaziKarteNaStolu()
                 skupiKarte();   //ANIMACIJA
-                odigraj_dijeljenje();
+                odigrajDijeljenje();
             }).catch(function (error) {
                 console.error(error);
             });
@@ -864,17 +848,17 @@ function zavrsiKrug() {
     });
 }
 
-function kraj_bela() {
+function krajBela() {
     return false;
 }
 
-function odigraj_bela() {
+function odigrajBela() {
 
     while (1) {
-        if (kraj_bela()) {
+        if (krajBela()) {
             break;
         }
-        odigraj_partija();
+        odigrajPartija();
     }
 }
 
@@ -934,7 +918,7 @@ $(document).ready(function () {
         prikaziKarteNaStolu();
         console.log(karte_igrac);
         prikaziKarte();
-        odigraj_dijeljenje();
+        odigrajDijeljenje();
     }).catch(function (error) {
         console.error(error);
     });
