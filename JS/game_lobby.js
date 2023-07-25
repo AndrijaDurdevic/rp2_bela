@@ -10,7 +10,7 @@ function start() {
         dataType: "json",
         success: function (response) {
             console.log(response.message);
-            update_game_lobby(response.object);
+            updateGameLobby(response.object);
             gameFull(response.object);
         }
     });
@@ -36,7 +36,7 @@ function startLongPolling() {
         dataType: "json",
         success: function (response) {
             console.log(response.message);
-            update_game_lobby(response.object);
+            updateGameLobby(response.object);
             gameFull(response.object);
         },
         error: function (xhr, status, error) {
@@ -45,7 +45,7 @@ function startLongPolling() {
     });
 }
 
-function update_game_lobby(pozicija) {
+function updateGameLobby(pozicija) {
     team1 = [];
     team2 = [];
 
@@ -94,7 +94,7 @@ function pickedTeam(team) {
             dataType: "json",
             success: function (response) {
                 console.log(response.message);
-                update_game_lobby(response.object);
+                updateGameLobby(response.object);
                 gameFull(response.object);
             }
         });
@@ -107,7 +107,7 @@ function pickedTeam(team) {
             dataType: "json",
             success: function (response) {
                 console.log(response.message);
-                update_game_lobby(response.object);
+                updateGameLobby(response.object);
                 gameFull(response.object);
             }
         });
