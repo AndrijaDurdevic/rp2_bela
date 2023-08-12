@@ -27,7 +27,7 @@ class Karte implements JsonSerializable {
         return $this->karte;
     }
 
-    static function promjesajKarte($karte) {
+    static function shuffleCards($karte) {
         $brKarata = count($karte);
     
         for ($i = $brKarata - 1; $i >= 1; $i--) {
@@ -43,7 +43,7 @@ class Karte implements JsonSerializable {
     
 
     //poslozi karte u ruci
-    static function posloziKarte($karte, $adut) {
+    static function sortCardsInHand($karte, $adut) {
         $groupedKarte = [];
         $poslozeneKarte = [];
     

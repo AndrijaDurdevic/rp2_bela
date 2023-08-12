@@ -22,7 +22,7 @@ class belaService
 			return $row;
 	}
 
-    function has_registered($username)
+    function hasRegistered($username)
     {
         try
         {

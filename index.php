@@ -19,7 +19,7 @@ function check($username, $password)
 function registered($username)
 {
     $ls = new belaService();
-    return $ls->has_registered($username);
+    return $ls->hasRegistered($username);
 }
 
 

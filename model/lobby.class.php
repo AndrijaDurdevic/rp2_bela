@@ -38,7 +38,7 @@ class Lobby implements JsonSerializable{
         return $vars;
     }
 
-    function dodajIgraca(){
+    function addPlayerToLobby(){
         $this->imena_igraca[$this->broj_igraca] = $_SESSION['username'];
         $imena_igraca = json_encode($this->imena_igraca);
         try {
@@ -50,7 +50,7 @@ class Lobby implements JsonSerializable{
         }
     }
 
-    static function isInLobby($username, $id) {
+    static function isPlayerInLobby($username, $id) {
         try {
             $db = DB::getConnection();
             $st = $db->prepare('SELECT imena_igraca FROM lobby WHERE id=:id');
@@ -96,7 +96,7 @@ class Lobby implements JsonSerializable{
     }
 
     //dohvaca u db igra imena_igraca(tamo su uredeni po timovima)
-    public static function dohvati_raspored_igraca($id){
+    public static function getTeams($id){
 		try
 		{
 			$db = DB::getConnection();

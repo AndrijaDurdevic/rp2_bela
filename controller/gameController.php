@@ -33,16 +33,16 @@ class GameController
     }
 
     function podijeliKarte(){
-        if(Igra::dohvati_fazu($_SESSION['id']) > 1) return;
+        if(Igra::getFazeInGame($_SESSION['id']) > 1) return;
         //ako je faza igre > 1, return
         //napravi novi spil karata, promjesaj ga, podjeli
         $spil = new Spil();
-        $karte = Karte::promjesajKarte($spil->getKarte());
-        Dijeljenje::podijeliKarte($_SESSION['id'], $karte);
+        $karte = Karte::shuffleCards($spil->getKarte());
+        Dijeljenje::dealCards($_SESSION['id'], $karte);
     }
 
     function initGame() {
-        $game_info = Igra::dohvati_igru($_SESSION['id']);
+        $game_info = Igra::getGame($_SESSION['id']);
         $player_game_info = [];
     
         $player_game_info['faza'] = $game_info['faza'];
@@ -167,13 +167,13 @@ class GameController
         //$igra = new Igra(-1, -1, -1, -1, $_SESSION['id']);
         if($adut != '-'){
         //ako je pozvan adut azuriraj na_redu = mjesa+1, faza = faza+1, adut = :adut
-            Dijeljenje::postaviAdut($_SESSION['id'], $adut);
+            Dijeljenje::setAdut($_SESSION['id'], $adut);
             $message = sprintf("postavio adut ".$adut);
             echo json_encode(new Message(null, $message));
         }
         else{
         //ako nije samo stavi na redu = na redu + 1 (modulo4)
-            Dijeljenje::sljedeci_igra($_SESSION['id']);
+            Dijeljenje::nextGame($_SESSION['id']);
             $message = sprintf("prebacio na sljedeceg igraca");
             echo json_encode(new Message(null, $message));
         }
@@ -181,7 +181,7 @@ class GameController
     }
 
     function zavrsiKrug(){
-        $game_info = Dijeljenje::dohvati_karte_igrac($_SESSION['id']);
+        $game_info = Dijeljenje::getPlayerCards($_SESSION['id']);
         $player_game_info = [];
     
         $index = 0;
@@ -192,10 +192,10 @@ class GameController
         $index_igraca = "karte_".$index;
         $player_game_info['karte_igrac'] = json_decode($game_info[$index_igraca]);
         if(count($player_game_info['karte_igrac']) == 0){
-            Dijeljenje::zavrsi_dijeljenje($_SESSION['id']);
+            Dijeljenje::endDealing($_SESSION['id']);
         }
         else{
-            Dijeljenje::zavrsi_krug($_SESSION['id']);
+            Dijeljenje::endCircle($_SESSION['id']);
         }
         $message = sprintf("skupili karte sa stola");
         echo json_encode(new Message(null, $message));
@@ -203,7 +203,7 @@ class GameController
     }
 
     function getHand() {
-        $game_info = Dijeljenje::dohvati_karte_igrac($_SESSION['id']);
+        $game_info = Dijeljenje::getPlayerCards($_SESSION['id']);
         $player_game_info = [];
     
 
@@ -236,7 +236,7 @@ class GameController
     public function getZvanja()
     {
         //vraca zvanja (array Karte), index (index igraca cije je zvanje)
-        $zvanja = Dijeljenje::dohvati_zvanja($_SESSION['id']);
+        $zvanja = Dijeljenje::getZvanja($_SESSION['id']);
         $message = sprintf("dobili zvanja");
         echo json_encode(new Message($zvanja, $message));
     }
@@ -277,7 +277,7 @@ class GameController
         //komuniciraj s bazom     
         $index_karte = $_POST['bacena_karta'];
         //ako je pozvan adut azuriraj na_redu = mjesa+1, faza = faza+1, adut = :adut
-        Dijeljenje::baciKartu($_SESSION['id'], $index_karte, $_SESSION['username']);
+        Dijeljenje::throwCard($_SESSION['id'], $index_karte, $_SESSION['username']);
         $message = sprintf("bacio kartu ".$index_karte);
         echo json_encode(new Message(null, $message));
         return;

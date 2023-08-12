@@ -37,7 +37,7 @@ class Igra implements JsonSerializable{
             $this->id = 0;
             do {
                 $this->id = rand(100000, 999999);
-            } while ( $this->game_exists($this->id) === true);
+            } while ( $this->gameExists($this->id) === true);
 
                 //novi red tablice games:
             //trebamo proslijedit
@@ -132,7 +132,7 @@ class Igra implements JsonSerializable{
         return $this->id;
     }
 
-    function game_exists($id){
+    function gameExists($id){
         try
         {
             $db = DB::getConnection();
@@ -156,7 +156,7 @@ class Igra implements JsonSerializable{
         $vars = get_object_vars($this);
         return $vars;
     }
-    public function dodaj_igraca($ime, $tim) {
+    public function addPlayerToTeam($ime, $tim) {
         if ($this->faza > 0) return false;
         $uspio_ubaciti = false;
     
@@ -195,7 +195,7 @@ class Igra implements JsonSerializable{
     }
     
 
-    public function makni_igraca($username){
+    public function removePlayerFromGame($username){
         if($this->faza > 0) return false;
         $uspio_maknuti = false;
         for($i = 0; $i < 4; $i++){
@@ -247,7 +247,7 @@ class Igra implements JsonSerializable{
 
 
 
-    static function dohvati_igru($id){
+    static function getGame($id){
         try
         {
             $db = DB::getConnection();
@@ -263,7 +263,7 @@ class Igra implements JsonSerializable{
         return $row;
     }
 
-    static function dohvati_fazu($id){
+    static function getFazeInGame($id){
         try
         {
             $db = DB::getConnection();
@@ -279,13 +279,13 @@ class Igra implements JsonSerializable{
         return $row['faza'];
     }
 
-    static function izadi($id, $username){
-        Igra::izadi_iz_lobby($id, $username);
-        Igra::izadi_iz_igra($id, $username);
+    static function leaveGame($id, $username){
+        Igra::leaveLobby($id, $username);
+        Igra::leaveStartedGame($id, $username);
 
     }
 
-    static function izadi_iz_lobby($id, $username){
+    static function leaveLobby($id, $username){
         //dohvati imena igraca iz lobbija
         try
         {
@@ -319,7 +319,7 @@ class Igra implements JsonSerializable{
         }
         
     }
-    static function izadi_iz_igra($id, $username){
+    static function leaveStartedGame($id, $username){
         //dohvati imena igraca iz lobbija
         try
         {
