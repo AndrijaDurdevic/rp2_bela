@@ -496,73 +496,32 @@ function init() {
     });
 }
 
-function DEBUGprintNumbers(){
-    let table = document.getElementById(id="score-table");
-    let red = document.createElement('tr');
-    let svojstvo = document.createElement('td');
-    let sadrzaj = document.createElement('td');
-    svojstvo.innerHTML = "na_potezu: ";
-    sadrzaj.innerHTML  = imena_igraca[na_potezu];
-    red.appendChild(svojstvo);
-    red.appendChild(sadrzaj);
-    table.appendChild(red);
-    while (red.firstChild){
-        red.removeChild(red.firstChild);
+function DEBUGprintNumbers() {
+    let table = document.getElementById('score-table');
+
+    // Create a function to add a new row with key-value pair
+    function addRow(key, value) {
+        let row = document.createElement('tr');
+        let svojstvo = document.createElement('td');
+        let sadrzaj = document.createElement('td');
+        svojstvo.innerHTML = key;
+        sadrzaj.innerHTML = value;
+        row.appendChild(svojstvo);
+        row.appendChild(sadrzaj);
+        table.appendChild(row);
     }
-    svojstvo.innerHTML = 'faza: '
-    sadrzaj.innerHTML = faza;
-    red.appendChild(svojstvo);
-    red.appendChild(sadrzaj);
-    table.appendChild(red);
-    while (red.firstChild){
-        red.removeChild(red.firstChild);
-    }
-    svojstvo.innerHTML = 'mjesa: '
-    sadrzaj.innerHTML = imena_igraca[mjesa];
-    red.appendChild(svojstvo);
-    red.appendChild(sadrzaj);
-    table.appendChild(red);
-    while (red.firstChild){
-        red.removeChild(red.firstChild);
-    }
-    svojstvo.innerHTML = 'rezultat_partije: '
-    sadrzaj.innerHTML = rezultat_partije;
-    red.appendChild(svojstvo);
-    red.appendChild(sadrzaj);
-    table.appendChild(red);
-    while (red.firstChild){
-        red.removeChild(red.firstChild);
-    }
-    svojstvo.innerHTML = 'rezultat_djeljenja: '
-    sadrzaj.innerHTML = rezultat_djeljenja;
-    red.appendChild(svojstvo);
-    red.appendChild(sadrzaj);
-    table.appendChild(red);
-    while (red.firstChild){
-        red.removeChild(red.firstChild);
-    }
-    svojstvo.innerHTML = 'karte_stol: '
-    sadrzaj.innerHTML = karte_stol;
-    red.appendChild(svojstvo);
-    red.appendChild(sadrzaj);
-    table.appendChild(red);
-    while (red.firstChild){
-        red.removeChild(red.firstChild);
-    }
-    svojstvo.innerHTML = 'zvanja: '
-    sadrzaj.innerHTML =  zvanja;
-    red.appendChild(svojstvo);
-    red.appendChild(sadrzaj);
-    table.appendChild(red);
-    while (red.firstChild){
-        red.removeChild(red.firstChild);
-    }
-    svojstvo.innerHTML = 'index_igraca: '
-    sadrzaj.innerHTML = index_igraca;
-    red.appendChild(svojstvo);
-    red.appendChild(sadrzaj);
-    table.appendChild(sadrzaj);
+
+    // Example usage:
+    addRow("na_potezu:", imena_igraca[na_potezu]);
+    addRow("faza:", faza);
+    addRow("mjesa:", imena_igraca[mjesa]);
+    addRow("rezultat_partije:", rezultat_partije);
+    addRow("rezultat_djeljenja:", rezultat_djeljenja);
+    addRow("karte_stol:", karte_stol);
+    addRow("zvanja:", zvanja);
+    addRow("index_igraca:", index_igraca);
 }
+
 
 function isPartijaOver() {
     if (rezultat_igre[0] === max_pobjeda || rezultat_igre[1] === max_pobjeda){
