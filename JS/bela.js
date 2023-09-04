@@ -497,7 +497,7 @@ function init() {
 }
 
 function DEBUGprintNumbers(){
-    let table = document.getElementById(id="DEBUGnumbers");
+    let table = document.getElementById(id="score-table");
     let red = document.createElement('tr');
     let svojstvo = document.createElement('td');
     let sadrzaj = document.createElement('td');
