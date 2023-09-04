@@ -17,6 +17,14 @@
             <td id="mi">0</td>
             <td id="vi">0</td>
         </tr>
+        <tr>
+            <td>
+                <div>
+                    <table border="1px" id="DEBUGnumbers">
+                    </table>
+                </div>
+            </td>
+        </tr>
     </table>
 </div>
 

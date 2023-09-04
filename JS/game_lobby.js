@@ -16,10 +16,10 @@ function start() {
     });
 }
 
-function gameFull(object){
+function gameFull(pozicije){
     let popunjeno = true;
     for(let i = 0; i < 4; i++){
-        if(object[i] == '-'){
+        if(pozicije[i] == '-'){
             popunjeno = false;
             break;
         }
@@ -81,8 +81,9 @@ function updateGameLobby(pozicija) {
 
 function isTeamFull(team) {
     if (team.length < 2) {
-        return true;
+        return false;
     }
+    return true;
 }
 
 function pickedTeam(team) {
