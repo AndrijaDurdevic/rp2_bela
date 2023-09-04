@@ -309,7 +309,7 @@ function bacenaKarta0(){
           dataType: "json",
           success: function(response) {
             console.log(response.object);
-            resolve(); // Resolve the promise to indicate success
+            // resolve(); // Resolve the promise to indicate success
           },
           error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
@@ -324,7 +324,7 @@ function bacenaKarta1(){
           dataType: "json",
           success: function(response) {
             console.log(response.object);
-            resolve(); // Resolve the promise to indicate success
+            // resolve(); // Resolve the promise to indicate success
           },
           error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
@@ -339,7 +339,7 @@ function bacenaKarta2(){
           dataType: "json",
           success: function(response) {
             console.log(response.object);
-            resolve(); // Resolve the promise to indicate success
+            // resolve(); // Resolve the promise to indicate success
           },
           error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
@@ -354,7 +354,7 @@ function bacenaKarta3(){
           dataType: "json",
           success: function(response) {
             console.log(response.object);
-            resolve(); // Resolve the promise to indicate success
+            // resolve(); // Resolve the promise to indicate success
           },
           error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
@@ -384,7 +384,7 @@ function bacenaKarta5(){
           dataType: "json",
           success: function(response) {
             console.log(response.object);
-            resolve(); // Resolve the promise to indicate success
+            // resolve(); // Resolve the promise to indicate success
           },
           error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
@@ -399,7 +399,7 @@ function bacenaKarta6(){
           dataType: "json",
           success: function(response) {
             console.log(response.object);
-            resolve(); // Resolve the promise to indicate success
+            // resolve(); // Resolve the promise to indicate success
           },
           error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
@@ -414,7 +414,7 @@ function bacenaKarta7(){
           dataType: "json",
           success: function(response) {
             console.log(response.object);
-            resolve(); // Resolve the promise to indicate success
+            // resolve(); // Resolve the promise to indicate success
           },
           error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
@@ -812,6 +812,8 @@ function zavrsiKrug() {
         }
     });
 }
+
+
 
 function krajBela() {
     return false;
