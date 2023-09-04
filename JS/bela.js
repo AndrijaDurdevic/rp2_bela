@@ -551,8 +551,8 @@ function playDjeljenje() {
             //napravi animaciju talona?
             console.log("case3 prikazi 8 karata");
             displayCardsInHand();
-            prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
-            faza = 4;
+            // prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+            //faza = 4;
             waitPotez();
             break;
         case 4:
@@ -719,7 +719,7 @@ function waitForAdut() {
                 } else {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
-                        //prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
