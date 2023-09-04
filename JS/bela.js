@@ -546,7 +546,7 @@ function playDjeljenje() {
         case 3:
             console.log(karte_igrac);
             //napravi animaciju talona?
-            console.log("case3 prikazi 8 karata");
+            console.log("faza 3 prikazi 8 karata");
             displayCardsInHand();
             // prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
             //faza = 4;
@@ -683,11 +683,23 @@ function waitPotez() {
                 else {
                     //tvoj karta je vec na stolu: (ovdje se promjeni faza)
                     if (response.object['karte_stol'] != null) {
-                        zavrsiKrug();
+                        init().then(function () {
+                            displayCardsOnTable();   //ANIMACIJA
+                            displayCardsInHand();
+                            zavrsiKrug();
+                        }).catch(function (error) {
+                            console.error(error);
+                        });
                     }
                     //baci kartu
                     else {
-                        pickCard(); //display hands ima samo ispisivanje karata, ovdje se napravi da se neka moze kliknuti
+                        init().then(function () {
+                            displayCardsOnTable();   //ANIMACIJA
+                            displayCardsInHand();
+                            pickCard(); //display hands ima samo ispisivanje karata, ovdje se napravi da se neka moze kliknuti
+                        }).catch(function (error) {
+                            console.error(error);
+                        });
                     }
                 }
                 resolve(); // Resolve the promise to indicate success
