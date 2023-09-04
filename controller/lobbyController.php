@@ -24,7 +24,7 @@ class lobbyController
     function createGame(){
         if($this->isInGame()) return;
 
-        //u izborniku za stvranje nove igre
+        //u izborniku za stvaranje nove igre
         $name = $_SESSION['username'];
         require_once __DIR__ . '/../view/create_game.php';
         //kad izademo iz ovoga idemo u game lobby
