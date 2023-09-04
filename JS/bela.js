@@ -46,7 +46,9 @@ var username;
 
 function displayCardsOnTable() {
     let sredinaStola = document.getElementById('karte-na-stolu');
-    sredinaStola.innerHtml = "";
+    while (sredinaStola.firstChild) {
+        sredinaStola.removeChild(sredinaStola.firstChild);
+    }
     for (let i = 0; i < karte_stol.length; i++) {
         if (karte_stol[i] === null) continue;
         else {
@@ -494,6 +496,27 @@ function init() {
     });
 }
 
+function DEBUGprintNumbers(){
+    let table = document.getElementById(id="DEBUGnumbers");
+    let sadrzaj = document.createElement('td');
+    sadrzaj.innerHTML  = na_potezu;
+    sadrzaj.innerHTML += faza;
+    sadrzaj.innerHTML += dupla;
+    sadrzaj.innerHTML += max_bodova;
+    sadrzaj.innerHTML += max_pobjeda;
+    sadrzaj.innerHTML += mjesa;
+    sadrzaj.innerHTML += imena_igraca = [];
+    sadrzaj.innerHTML += rezultat_igre = [];
+    sadrzaj.innerHTML += rezultat_partije = [];
+    sadrzaj.innerHTML += rezultat_djeljenja = [];
+    sadrzaj.innerHTML += karte_stol = [];
+    sadrzaj.innerHTML += karte_igrac = [];
+    sadrzaj.innerHTML += zvanja;
+    sadrzaj.innerHTML += index_igraca;
+    sadrzaj.innerHTML += username;
+    table.appendChild(sadrzaj);
+}
+
 function isPartijaOver() {
     if (rezultat_igre[0] === max_pobjeda || rezultat_igre[1] === max_pobjeda){
         return true;
@@ -526,14 +549,13 @@ function playDjeljenje() {
         case 3:
             console.log(karte_igrac);
             //napravi animaciju talona?
-            console.log("faza 3 prikazi 8 karata");
+            console.log("case3 prikazi 8 karata");
             displayCardsInHand();
-            // prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
-            waitPotez();
-            //prikaziZvanja();  // ANIMACIJA
+            prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+            faza = 4;
             break;
         case 4:
-            //zavrsio jedan krug(svi su bacili kartu), nastavi u istom tonu
+            //baci kartu
             console.log("faza 4, sljedeci krug");
             displayCardsInHand();
             waitPotez();
@@ -794,16 +816,12 @@ function prikaziRezultatDjeljenja() {
     vi.textContent = rezultat_partije[1];
 }
 
-function DEBUGprintNumbers(){
-    table = document.getElementById(id="DEBUGnumbers");
-    onTurn = document.createElement('td');
-    onTurn = na_potezu;
 
-}
 $(document).ready(function () {
     init().then(function () {
         displayPlayerNames();
         displayCardsOnTable();
+        DEBUGprintNumbers();
         console.log(karte_igrac);
         displayCardsInHand();
         playDjeljenje();
