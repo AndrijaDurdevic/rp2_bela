@@ -722,7 +722,7 @@ function waitPotez() {
                 //ti si na potezu:
                 else {
                     //tvoj karta je vec na stolu: (ovdje se promjeni faza)
-                    if (response.object['karte_stol'] != null) {
+                    if (response.object['karte_stol'][response.object['na_potezu']] != null) {
                         init().then(function () {
                             displayCardsOnTable();   //ANIMACIJA
                             displayCardsInHand();
