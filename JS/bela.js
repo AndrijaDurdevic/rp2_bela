@@ -520,15 +520,15 @@ function playPartija() {
 function playDjeljenje() {
     switch (faza) {
         case 2:
-            console.log("case2 cekam adut iz playDjeljenje");
+            console.log("faza 2 cekam adut iz playDjeljenje");
             waitForAdut();
             break;
         case 3:
             console.log(karte_igrac);
             //napravi animaciju talona?
-            console.log("case3 prikazi 8 karata");
+            console.log("faza 3 prikazi 8 karata");
             displayCardsInHand();
-            prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+            // prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
             waitPotez();
             //prikaziZvanja();  // ANIMACIJA
             break;
@@ -695,6 +695,7 @@ function waitForAdut() {
                 } else {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
+                        prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
