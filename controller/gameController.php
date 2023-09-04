@@ -161,7 +161,6 @@ class GameController
         $this->setAdut();
 
     }
-
     function setAdut(){
         $adut = $_POST['adut'];
         //$igra = new Igra(-1, -1, -1, -1, $_SESSION['id']);

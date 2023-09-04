@@ -830,6 +830,9 @@ function cekajAdut() {
 
 function zavrsiKrug() {
 //prebacuje faza=4, karte_stol = [null,null,null,null], mjesa = (mjesa+1)%4, na_potezu = (mjesa+1+1)%4;
+//isto ovdje treba provjera je li bacena zadnja karta
+//jel tu treba prebacit u prikladnu fazu? NE to se radi u backendu
+//, znaci tamo mozemo i napravit provjeru je li zadnja karta
     $.ajax({
         url: "index.php?rt=game/zavrsiKrug",
         data: {},
@@ -837,6 +840,7 @@ function zavrsiKrug() {
         dataType: "json",
         success: function (response) {
             console.log(response.message);
+            //nakon inicijalizacije ce otic u novi krug ili novo djeljenje ovisno o fazi koja se dohvati
             init().then(function () {
                 prikaziKarteNaStolu()
                 skupiKarte();   //ANIMACIJA
@@ -870,7 +874,7 @@ function prikaziAdut() {
 
 function ispisiImenaIgraca() {
     let i = 0;
-    while (imena_igraca[i] !== username) {
+    while (imena_igraca[i] != username) {
         i++;
     }
     document.getElementById("enemy-rt").textContent = (imena_igraca[(i + 1) % 4]);
@@ -880,7 +884,7 @@ function ispisiImenaIgraca() {
 
 //zvanja = [([ , , ], jakov), ([ , , , ], jakov), ([ , , ], andrija))]
 function prikaziZvanja(zvanja) {
-    if (zvanja === null) return;
+    if (zvanja == null) return;
     let stol = document.getElementById('karte-na-stolu');
     console.log(zvanja.length);
     for (let i = 0; i < zvanja.length; i++) {
@@ -923,3 +927,8 @@ $(document).ready(function () {
         console.error(error);
     });
 });
+
+//TREBA DODATI:
+//SLJEDECE TREBA NAPRAVIT DA SE ZAVRSI KRUG-- U BACKENDU SE PROMJENI U BAZI SVE POTREBNO(POCISTI STOL I SLJ NA POTEZU)
+//NEMAMO NISTA ZA AUZMES -- KAD SE BACI NEKA KARTA TREBAMO PROVJERIT JE LI NAPRAVLJEN AUZMES
+//
