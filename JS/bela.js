@@ -55,7 +55,6 @@ function displayCardsOnTable() {
     // Check if there are any cards to display
     if (karte_stol.length > 0) {
         // Calculate the center index for the cross
-        const centerIndex = Math.floor(karte_stol.length / 2);
 
         for (let i = 0; i < karte_stol.length; i++) {
             if (karte_stol[i] === null) continue;
@@ -65,7 +64,7 @@ function displayCardsOnTable() {
             img.style.transform = 'scale(0.8)';
 
             // Calculate the rotation angle for the cross
-            const rotation = (i - centerIndex) * 45; // 45 degrees between each card
+            const rotation = i * 90; // 45 degrees between each card
 
             // Apply CSS styles for positioning and rotation
             img.style.position = 'absolute';
@@ -585,7 +584,7 @@ function playDjeljenje() {
             //napravi animaciju talona?
             console.log("faza 3 prikazi 8 karata");
             displayCardsInHand();
-            // prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+            // displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
             //faza = 4;
             waitPotez();
             break;
@@ -616,7 +615,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
                         setTimeout(function () {
                         }, 3000);
                         playDjeljenje();
@@ -768,7 +767,7 @@ function waitForAdut() {
                 } else {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
-                        prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
                         setTimeout(function () {
                         }, 3000);
                         playDjeljenje();
@@ -839,7 +838,7 @@ function displayPlayerNames() {
 }
 
 //zvanja = [([ , , ], jakov), ([ , , , ], jakov), ([ , , ], andrija))]
-function prikaziZvanja(zvanja) {
+function displayZvanja(zvanja) {
     if (zvanja === null) return;
     let stol = document.getElementById('karte-na-stolu');
     console.log(zvanja.length);
