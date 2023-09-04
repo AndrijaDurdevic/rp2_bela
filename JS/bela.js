@@ -8,20 +8,6 @@ let cardsAtStart = [
     'images/8h.jpg', 'images/8t.jpg', 'images/8k.jpg', 'images/8p.jpg',
     'images/7h.jpg', 'images/7t.jpg', 'images/7k.jpg', 'images/7p.jpg'];
 
-//player hands iz baze
-//nikad ne primamo tude karte nego samo svoje i one na stolu
-let your = [];
-let enemy1 = [];
-let ally = [];
-let enemy2 = [];
-let pickedAdut = false;
-
-//sve se moze nac u bazi i azurirat prikladno(potrebna i nulinicijalizacija jer se prvi kruag na_redu koristi za biranje aduta)
-let pointsWe = 0;
-let pointsThey = 0;
-let dealer = 1;
-//dealer+1
-let currentOnTurn = 2;
 let adut = 'none';
 
 let adutOptions = ['images/herc.png', 'images/karo.png', 'images/pik.png', 'images/tref.png', 'images/pass.png'];
@@ -32,111 +18,6 @@ let roundOver = false;
 
 //vjvr bi bilo korisno cuvat poziciju u ovom (pa se moze usporedivat u tablici s na_redu)
 let yourTurn = true;
-
-//ne treba mislim nego samo posaljemo ajax zahtjev da se karta baci
-let cardTrown = false;
-
-let currentTurn = 9;
-
-//slicno samo pozicija igraca na stolu ne mora bit 1 i mora se kontaktirat server
-function isYourTurn(currentOnTurn) {
-    if (currentOnTurn == 1) {
-        yourTurn = true;
-    }
-}
-
-// //ovo nije tu nego unutar klase Karte
-// function shuffleDeck(array) {
-//     for (let i = array.length - 1; i > 0; i--) {
-//         const j = Math.floor(Math.random() * (i + 1));
-//         [array[i], array[j]] = [array[j], array[i]];
-//     }
-//     return array;
-// }
-
-
-// //analogon ovom je valjda dohvati vlastite karte s baze
-// //ovdje se dodjeljuju karte igracima
-// function dealCards(cards) {
-//     for (let i = 0; i < 6; i++) {
-//         your.push(cards[0]);
-//         cards.shift();
-//     }
-//     for (let i = 6; i < 12; i++) {
-//         enemy1.push(cards[0]);
-//         cards.shift();
-//     }
-//     for (let i = 12; i < 18; i++) {
-//         ally.push(cards[0]);
-//         cards.shift();
-//     }
-//     for (let i = 18; i < 24; i++) {
-//         enemy2.push(cards[0]);
-//         cards.shift();
-//     }
-// }
-
-//tu je vecina
-
-
-//nema toga ipak
-//u ovoj funkciji ce bit ono s desnim klikom na karte u fazi zvanja i za zvanje bele
-function selectCalls() {
-    let you = document.getElementById("your-hand");
-}
-
-
-//ova funkcija ce prikazazi sliku aduta na ploci kada je odabran
-function displayAdut(adut) {
-    let image = document.createElement("img");
-    image.style.width = "50px";
-    image.style.height = "50px";
-    image.src = adut;
-    document.getElementById("table").appendChild(image);
-}
-
-
-//kada se odabere adut onda se prikaze i talon
-function deal2Cards(cards) {
-    for (let i = 24; i < 26; i++) {
-        your.push(cards[0]);
-        cards.shift();
-    }
-    for (let i = 26; i < 28; i++) {
-        enemy1.push(cards[0]);
-        cards.shift();
-    }
-    for (let i = 28; i < 30; i++) {
-        ally.push(cards[0]);
-        cards.shift();
-    }
-    for (let i = 30; i < 32; i++) {
-        enemy2.push(cards[0]);
-        cards.shift();
-    }
-}
-
-//ovo bi trebala bit animacija bacanja
-
-
-// function istakniAdut(cards) {
-//     let adutCards = [];
-//     let otherCards = [];
-
-//     // Separate cards with the adut attribute from other cards
-//     for (let i = 0; i < cards.length; i++) {
-//       if (cards[i].adut === adut) {
-//         adutCards.push(cards[i]);
-//       } else {
-//         otherCards.push(cards[i]);
-//       }
-//     }
-
-//     // Concatenate the two arrays to preserve the order
-//     let updatedCards = otherCards.concat(adutCards);
-
-//     return updatedCards;
-//   }
 
 
 var faza;
@@ -163,7 +44,7 @@ var username;
 //     karte_igrac = cards;
 // }
 
-function prikaziKarteNaStolu() {
+function displayCardsOnTable() {
     let sredinaStola = document.getElementById('karte-na-stolu');
     sredinaStola.innerHtml = "";
     for (let i = 0; i < karte_stol.length; i++) {
@@ -177,7 +58,7 @@ function prikaziKarteNaStolu() {
     }
 }
 
-function pickKarta() {
+function pickCard() {
     const ruka = document.getElementById("your-hand");
     const karte = ruka.children;
     let raspon = 10 * karte.length;
@@ -187,7 +68,7 @@ function pickKarta() {
         karte[i].removeEventListener("click", function () {
             if (1) {
                 karte_stol.push(karte[i]);
-                prikaziKarteNaStolu();
+                displayCardsOnTable();
                 ruka.removeChild(karte[i]);
             }
         });
@@ -213,9 +94,9 @@ function pickKarta() {
                 //ajax poziv za azuriranje baze
                 bacenaKarta(i);
                 init().then(function() {
-                    prikaziKarte();
-                    prikaziKarteNaStolu();
-                    odigrajDijeljenje();
+                    displayCardsInHand();
+                    displayCardsOnTable();
+                    playDjeljenje();
                 }).catch(function(error) {
                     console.error(error);
                 });
@@ -228,7 +109,7 @@ function pickKarta() {
     }
 }
 
-function prikaziKarte() {
+function displayCardsInHand() {
 
     //mora se dohvatit stanje u ruci i sa stola i tako konstruirat koliko karata imaju ostali igraci
     //tj ako je bacena karta od igraca i nekom nije taj ima jednu kartu vise, suprotno jednu kartu manje itd
@@ -318,7 +199,7 @@ function prikaziKarte() {
 
 //izgleda ok
 //ova funkcija se treba odvijati u fazi izbora aduta
-function odaberiAdut() {
+function pickAdut() {
     // Create the container div
     let container = document.createElement("div");
     container.style.width = "255px";
@@ -539,7 +420,7 @@ function bacenaKarta7(){
         });
 }
 
-function dohvatiZvanja() {
+function getZvanja() {
     return new Promise(function (resolve, reject) {
         $.ajax({
             url: "index.php?rt=game/getZvanja",
@@ -613,49 +494,49 @@ function init() {
     });
 }
 
-function krajPartija() {
+function isPartijaOver() {
     if (rezultat_igre[0] === max_pobjeda || rezultat_igre[1] === max_pobjeda){
         return true;
     }
     return false;
 }
 
-function krajDjeljenja() {
+function isDjeljenjeOver() {
     if (rezultat_djeljenja[0] >= max_bodova || rezultat_djeljenja[1] >= max_bodova){
         return true;
     }
     return false;
 }
-function odigrajPartija() {
+function playPartija() {
     while (1) {
-        if (krajPartija()) {
+        if (isPartijaOver()) {
             break;
         }
-        odigrajDijeljenje();
+        playDjeljenje();
     }
 }
 
 
-function odigrajDijeljenje() {
+function playDjeljenje() {
     switch (faza) {
         case 2:
-            console.log("case2 cekam adut iz odigrajDijeljenje");
-            cekajAdut();
+            console.log("case2 cekam adut iz playDjeljenje");
+            waitForAdut();
             break;
         case 3:
             console.log(karte_igrac);
             //napravi animaciju talona?
             console.log("case3 prikazi 8 karata");
-            prikaziKarte();
+            displayCardsInHand();
             prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
-            cekajPotez();
+            waitPotez();
             //prikaziZvanja();  // ANIMACIJA
             break;
         case 4:
             //zavrsio jedan krug(svi su bacili kartu), nastavi u istom tonu
             console.log("faza 4, sljedeci krug");
-            prikaziKarte();
-            cekajPotez();
+            displayCardsInHand();
+            waitPotez();
             break;
         case 5:
             console.log("faza 5, sluzi da uspjesno pokrenemo novi krug");
@@ -678,7 +559,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        odigrajDijeljenje();
+                        playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -694,7 +575,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        odigrajDijeljenje();
+                        playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -710,7 +591,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        odigrajDijeljenje();
+                        playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -726,7 +607,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        odigrajDijeljenje();
+                        playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -740,14 +621,14 @@ function updateAdut() {
                 method: "POST",
                 dataType: "json",
                 success: function (response) {
-                    cekajAdut();
+                    waitForAdut();
                 }
             });
     }
 }
 
 //long pool
-function cekajPotez() {
+function waitPotez() {
     return new Promise(function (resolve, reject) {
         $.ajax({
             url: "index.php?rt=game/awaitPotez",
@@ -760,7 +641,7 @@ function cekajPotez() {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
                         //skupiKarte();   //ANIMACIJA
-                        odigrajDijeljenje();
+                        playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -771,9 +652,9 @@ function cekajPotez() {
                     //netko je bacio kartu
                     //get faza
                     init().then(function () {
-                        prikaziKarteNaStolu();   //ANIMACIJA
-                        prikaziKarte();
-                        cekajPotez();
+                        displayCardsOnTable();   //ANIMACIJA
+                        displayCardsInHand();
+                        waitPotez();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -786,7 +667,7 @@ function cekajPotez() {
                     }
                     //baci kartu
                     else {
-                        pickKarta(); //display hands ima samo ispisivanje karata, ovdje se napravi da se neka moze kliknuti
+                        pickCard(); //display hands ima samo ispisivanje karata, ovdje se napravi da se neka moze kliknuti
                     }
                 }
                 resolve(); // Resolve the promise to indicate success
@@ -799,7 +680,7 @@ function cekajPotez() {
 }
 
 //long pool
-function cekajAdut() {
+function waitForAdut() {
     return new Promise(function (resolve, reject) {
         $.ajax({
             url: "index.php?rt=game/awaitAdut",
@@ -810,11 +691,11 @@ function cekajAdut() {
                 console.log(response.object);
                 if (response.object['faza'] == faza) {
                     na_potezu = response.object["na_potezu"];
-                    odaberiAdut();
+                    pickAdut();
                 } else {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
-                        odigrajDijeljenje();
+                        playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
                     });
@@ -830,9 +711,6 @@ function cekajAdut() {
 
 function zavrsiKrug() {
 //prebacuje faza=4, karte_stol = [null,null,null,null], mjesa = (mjesa+1)%4, na_potezu = (mjesa+1+1)%4;
-//isto ovdje treba provjera je li bacena zadnja karta
-//jel tu treba prebacit u prikladnu fazu? NE to se radi u backendu
-//, znaci tamo mozemo i napravit provjeru je li zadnja karta
     $.ajax({
         url: "index.php?rt=game/zavrsiKrug",
         data: {},
@@ -840,11 +718,10 @@ function zavrsiKrug() {
         dataType: "json",
         success: function (response) {
             console.log(response.message);
-            //nakon inicijalizacije ce otic u novi krug ili novo djeljenje ovisno o fazi koja se dohvati
             init().then(function () {
-                prikaziKarteNaStolu()
+                displayCardsOnTable()
                 skupiKarte();   //ANIMACIJA
-                odigrajDijeljenje();
+                playDjeljenje();
             }).catch(function (error) {
                 console.error(error);
             });
@@ -862,7 +739,7 @@ function odigrajBela() {
         if (krajBela()) {
             break;
         }
-        odigrajPartija();
+        playPartija();
     }
 }
 
@@ -872,9 +749,9 @@ function prikaziAdut() {
     document.getElementById('adut-box').appendChild(img);
 }
 
-function ispisiImenaIgraca() {
+function displayPlayerNames() {
     let i = 0;
-    while (imena_igraca[i] != username) {
+    while (imena_igraca[i] !== username) {
         i++;
     }
     document.getElementById("enemy-rt").textContent = (imena_igraca[(i + 1) % 4]);
@@ -884,7 +761,7 @@ function ispisiImenaIgraca() {
 
 //zvanja = [([ , , ], jakov), ([ , , , ], jakov), ([ , , ], andrija))]
 function prikaziZvanja(zvanja) {
-    if (zvanja == null) return;
+    if (zvanja === null) return;
     let stol = document.getElementById('karte-na-stolu');
     console.log(zvanja.length);
     for (let i = 0; i < zvanja.length; i++) {
@@ -918,17 +795,12 @@ function prikaziRezultatDjeljenja() {
 
 $(document).ready(function () {
     init().then(function () {
-        ispisiImenaIgraca();
-        prikaziKarteNaStolu();
+        displayPlayerNames();
+        displayCardsOnTable();
         console.log(karte_igrac);
-        prikaziKarte();
-        odigrajDijeljenje();
+        displayCardsInHand();
+        playDjeljenje();
     }).catch(function (error) {
         console.error(error);
     });
 });
-
-//TREBA DODATI:
-//SLJEDECE TREBA NAPRAVIT DA SE ZAVRSI KRUG-- U BACKENDU SE PROMJENI U BAZI SVE POTREBNO(POCISTI STOL I SLJ NA POTEZU)
-//NEMAMO NISTA ZA AUZMES -- KAD SE BACI NEKA KARTA TREBAMO PROVJERIT JE LI NAPRAVLJEN AUZMES
-//

@@ -57,7 +57,7 @@ class lobbyController
 
         //provjeri je li dostupna igra s tim id-em(postoji lobby i nije puna)
         if(isset($_POST['id'])){
-            if(!Lobby::isAvailable($_POST['id'])){
+            if(!Lobby::isGameAvailableToJoin($_POST['id'])){
                 require_once __DIR__ . '/../view/lobby.php';
                 return;
                 //stavi id iz posta u session
@@ -65,7 +65,7 @@ class lobbyController
             $_SESSION['id'] = $_POST['id'];
         }
         else
-            if(!Lobby::isAvailable($_SESSION['id'])){
+            if(!Lobby::isGameAvailableToJoin($_SESSION['id'])){
                 require_once __DIR__ . '/../view/lobby.php';
                 return;
             }

@@ -307,7 +307,7 @@ class Dijeljenje implements JsonSerializable{
         return $row;
     }
 
-    static function sljedeci_na_potezu($id){
+    static function nextOnTurn($id){
         $trenutni = Dijeljenje::getCurrentOnTurn($id);
         $sljedeci = ($trenutni + 1) % 4;
         try {

@@ -75,7 +75,7 @@ class Lobby implements JsonSerializable{
     }
 
 
-    public static function isAvailable($id){
+    public static function isGameAvailableToJoin($id){
         //dohvati redak i ako postoji provjeri brojnost
         //mutex ?!
         try
