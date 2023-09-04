@@ -496,6 +496,27 @@ function init() {
     });
 }
 
+function DEBUGprintNumbers(){
+    let table = document.getElementById(id="DEBUGnumbers");
+    let sadrzaj = document.createElement('td');
+    sadrzaj.innerHTML  = na_potezu;
+    sadrzaj.innerHTML += faza;
+    sadrzaj.innerHTML += dupla;
+    sadrzaj.innerHTML += max_bodova;
+    sadrzaj.innerHTML += max_pobjeda;
+    sadrzaj.innerHTML += mjesa;
+    sadrzaj.innerHTML += imena_igraca = [];
+    sadrzaj.innerHTML += rezultat_igre = [];
+    sadrzaj.innerHTML += rezultat_partije = [];
+    sadrzaj.innerHTML += rezultat_djeljenja = [];
+    sadrzaj.innerHTML += karte_stol = [];
+    sadrzaj.innerHTML += karte_igrac = [];
+    sadrzaj.innerHTML += zvanja;
+    sadrzaj.innerHTML += index_igraca;
+    sadrzaj.innerHTML += username;
+    table.appendChild(sadrzaj);
+}
+
 function isPartijaOver() {
     if (rezultat_igre[0] === max_pobjeda || rezultat_igre[1] === max_pobjeda){
         return true;
@@ -794,12 +815,7 @@ function prikaziRezultatDjeljenja() {
     vi.textContent = rezultat_partije[1];
 }
 
-function DEBUGprintNumbers(){
-    let table = document.getElementById(id="DEBUGnumbers");
-    let onTurn = document.createElement('td');
-    onTurn.innerHTML  = na_potezu;
-    table.appendChild(onTurn);
-}
+
 $(document).ready(function () {
     init().then(function () {
         displayPlayerNames();
