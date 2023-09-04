@@ -276,6 +276,7 @@ function pickAdut() {
 }
 
 function bacenaKarta(i) {
+    return new Promise(function (resolve, reject) {
     switch (i) {
         case 0:
             bacenaKarta0();
@@ -303,6 +304,7 @@ function bacenaKarta(i) {
             break;
     }
     resolve();
+    });
 }
 
 //'ko nema u glavi ima u nogama
