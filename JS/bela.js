@@ -94,14 +94,19 @@ function pickCard() {
                 karte[i].removeEventListener("mouseover", arguments.callee);
                 karte[i].removeEventListener("mouseout", arguments.callee);
                 //ajax poziv za azuriranje baze
-                bacenaKarta(i);
-                init().then(function() {
-                    displayCardsInHand();
-                    displayCardsOnTable();
-                    playDjeljenje();
+                // bacenaKarta(i);
+                bacenaKarta(i).then(function() {
+                    init().then(function() {
+                        displayCardsInHand();
+                        displayCardsOnTable();
+                        playDjeljenje();
+                    }).catch(function(error) {
+                        console.error(error);
+                    });
                 }).catch(function(error) {
                     console.error(error);
                 });
+
             // img.style.transform = `translate(
             // ${table.clientWidth/2 + Math.random()*10}px,
             // ${table.clientWidth/2 + Math.random()*10}px) rotate(
@@ -297,6 +302,7 @@ function bacenaKarta(i) {
             bacenaKarta7();
             break;
     }
+    resolve();
 }
 
 //'ko nema u glavi ima u nogama
