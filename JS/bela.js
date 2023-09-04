@@ -553,7 +553,7 @@ function playDjeljenje() {
             displayCardsInHand();
             prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
             faza = 4;
-            break;
+            // break;
         case 4:
             //baci kartu
             console.log("faza 4, sljedeci krug");
@@ -717,7 +717,7 @@ function waitForAdut() {
                 } else {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
-                        prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        //prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
