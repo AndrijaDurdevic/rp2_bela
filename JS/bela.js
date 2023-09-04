@@ -369,7 +369,7 @@ function bacenaKarta4(){
           dataType: "json",
           success: function(response) {
             console.log(response.object);
-            resolve(); // Resolve the promise to indicate success
+            // resolve(); // Resolve the promise to indicate success
           },
           error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
@@ -629,6 +629,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
+                        prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
