@@ -13,15 +13,15 @@
 <table>
     <td>
         <div class="container">
-            <h1 style="margin-left: 10px">tim 1</h1>
             <div class="inner-container1" id="team1" onclick="pickedTeam(team1)">
+                <h1 style="margin-left: 10px">tim 1</h1>
             </div>
         </div>
     </td>
     <td>
         <div class="container">
-            <h1 style="margin-left: 10px">tim 2</h1>
             <div class="inner-container2" id="team2" onclick="pickedTeam(team2)">
+                <h1 style="margin-left: 10px">tim 2</h1>
             </div>
         </div>
     </td>
@@ -30,4 +30,3 @@
 </body>
 </html>
 
-<?php require_once __DIR__ . '/_footer_user.php'; ?>

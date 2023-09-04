@@ -793,6 +793,12 @@ function prikaziRezultatDjeljenja() {
     vi.textContent = rezultat_partije[1];
 }
 
+function DEBUGprintNumbers(){
+    table = document.getElementById(id="DEBUGnumbers");
+    onTurn = document.createElement('td');
+    onTurn = na_potezu;
+
+}
 $(document).ready(function () {
     init().then(function () {
         displayPlayerNames();
