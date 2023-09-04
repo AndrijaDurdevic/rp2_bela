@@ -283,5 +283,4 @@ class GameController
     }
 }
 
-//KOMENTAR TEST
 ?>
