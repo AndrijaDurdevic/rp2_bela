@@ -505,12 +505,12 @@ function DEBUGprintNumbers(){
     sadrzaj.innerHTML += max_bodova;
     sadrzaj.innerHTML += max_pobjeda;
     sadrzaj.innerHTML += mjesa;
-    sadrzaj.innerHTML += imena_igraca = [];
-    sadrzaj.innerHTML += rezultat_igre = [];
-    sadrzaj.innerHTML += rezultat_partije = [];
-    sadrzaj.innerHTML += rezultat_djeljenja = [];
-    sadrzaj.innerHTML += karte_stol = [];
-    sadrzaj.innerHTML += karte_igrac = [];
+    sadrzaj.innerHTML += imena_igraca;
+    sadrzaj.innerHTML += rezultat_igre;
+    sadrzaj.innerHTML += rezultat_partije;
+    sadrzaj.innerHTML += rezultat_djeljenja;
+    sadrzaj.innerHTML += karte_stol;
+    sadrzaj.innerHTML += karte_igrac;
     sadrzaj.innerHTML += zvanja;
     sadrzaj.innerHTML += index_igraca;
     sadrzaj.innerHTML += username;
@@ -713,6 +713,7 @@ function waitForAdut() {
                 console.log(response.object);
                 if (response.object['faza'] == faza) {
                     na_potezu = response.object["na_potezu"];
+                    console.log(na_potezu);
                     pickAdut();
                 } else {
                     console.log("zakljucili smo da se promjenila faza");
