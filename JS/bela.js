@@ -498,19 +498,69 @@ function init() {
 
 function DEBUGprintNumbers(){
     let table = document.getElementById(id="DEBUGnumbers");
+    let red = document.createElement('tr');
+    let svojstvo = document.createElement('td');
     let sadrzaj = document.createElement('td');
-    sadrzaj.innerHTML  ="na_potezu: " + imena_igraca[na_potezu] + "\n";
-    sadrzaj.innerHTML += 'faza: ' + faza + "\n";
-    sadrzaj.innerHTML += 'dupla: ' +  dupla + "\n";
-    sadrzaj.innerHTML += 'max_bodova: ' +  max_bodova + "\n";
-    sadrzaj.innerHTML += 'max_pobjeda: ' +  max_pobjeda + "\n";
-    sadrzaj.innerHTML += 'mjesa: ' +  imena_igraca[mjesa] + "\n";
-    sadrzaj.innerHTML += 'rezultat_partije: ' +  rezultat_partije + "\n";
-    sadrzaj.innerHTML += 'rezultat_djeljenja: ' +  rezultat_djeljenja + "\n";
-    sadrzaj.innerHTML += 'karte_stol: ' +  karte_stol + "\n";
-    sadrzaj.innerHTML += 'zvanja: ' +  zvanja + "\n";
-    sadrzaj.innerHTML += 'index_igraca: ' +  index_igraca + "\n";
-    sadrzaj.innerHTML += 'username: ' +  username + "\n";
+    svojstvo.innerHTML = "na_potezu: ";
+    sadrzaj.innerHTML  = imena_igraca[na_potezu];
+    red.appendChild(svojstvo);
+    red.appendChild(sadrzaj);
+    table.appendChild(red);
+    while (red.firstChild){
+        red.removeChild(red.firstChild);
+    }
+    svojstvo.innerHTML = 'faza: '
+    sadrzaj.innerHTML = faza;
+    red.appendChild(svojstvo);
+    red.appendChild(sadrzaj);
+    table.appendChild(red);
+    while (red.firstChild){
+        red.removeChild(red.firstChild);
+    }
+    svojstvo.innerHTML = 'mjesa: '
+    sadrzaj.innerHTML = imena_igraca[mjesa];
+    red.appendChild(svojstvo);
+    red.appendChild(sadrzaj);
+    table.appendChild(red);
+    while (red.firstChild){
+        red.removeChild(red.firstChild);
+    }
+    svojstvo.innerHTML = 'rezultat_partije: '
+    sadrzaj.innerHTML = rezultat_partije;
+    red.appendChild(svojstvo);
+    red.appendChild(sadrzaj);
+    table.appendChild(red);
+    while (red.firstChild){
+        red.removeChild(red.firstChild);
+    }
+    svojstvo.innerHTML = 'rezultat_djeljenja: '
+    sadrzaj.innerHTML = rezultat_djeljenja;
+    red.appendChild(svojstvo);
+    red.appendChild(sadrzaj);
+    table.appendChild(red);
+    while (red.firstChild){
+        red.removeChild(red.firstChild);
+    }
+    svojstvo.innerHTML = 'karte_stol: '
+    sadrzaj.innerHTML = karte_stol;
+    red.appendChild(svojstvo);
+    red.appendChild(sadrzaj);
+    table.appendChild(red);
+    while (red.firstChild){
+        red.removeChild(red.firstChild);
+    }
+    svojstvo.innerHTML = 'zvanja: '
+    sadrzaj.innerHTML =  zvanja;
+    red.appendChild(svojstvo);
+    red.appendChild(sadrzaj);
+    table.appendChild(red);
+    while (red.firstChild){
+        red.removeChild(red.firstChild);
+    }
+    svojstvo.innerHTML = 'index_igraca: '
+    sadrzaj.innerHTML = index_igraca;
+    red.appendChild(svojstvo);
+    red.appendChild(sadrzaj);
     table.appendChild(sadrzaj);
 }
 
