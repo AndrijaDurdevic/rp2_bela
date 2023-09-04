@@ -543,7 +543,7 @@ function playPartija() {
 function playDjeljenje() {
     switch (faza) {
         case 2:
-            console.log("case2 cekam adut iz playDjeljenje");
+            console.log("faza 2 cekam adut iz playDjeljenje");
             waitForAdut();
             break;
         case 3:
@@ -555,7 +555,7 @@ function playDjeljenje() {
             faza = 4;
             break;
         case 4:
-            //zavrsio jedan krug(svi su bacili kartu), nastavi u istom tonu
+            //baci kartu
             console.log("faza 4, sljedeci krug");
             displayCardsInHand();
             waitPotez();
@@ -718,6 +718,7 @@ function waitForAdut() {
                 } else {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
+                        prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
