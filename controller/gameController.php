@@ -179,10 +179,18 @@ class GameController
         return;
     }
 
+    //zeznuta shema:
+    //provjeri koje tko ima najjacu kartu(kojem timu ide)
+    //pogleda koji je adut pa izracuna bodove
+    //isprazni stol
+    //stavi sljedeceg na potez
+    //AKO je zadnji krug:
+    //zavrsi djeljenje(endDealing)
     function zavrsiKrug(){
         $game_info = Dijeljenje::getPlayerCards($_SESSION['id']);
         $player_game_info = [];
     
+        $player_game_info['imena_igraca'] = json_decode($game_info['imena_igraca']);
         $index = 0;
         for($index = 0; $index<4; $index++){
             if($player_game_info['imena_igraca'][$index] == $_SESSION['username'])

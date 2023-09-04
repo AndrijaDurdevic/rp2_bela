@@ -772,7 +772,8 @@ function zavrsiKrug() {
             console.log(response.message);
             init().then(function () {
                 displayCardsOnTable()
-                skupiKarte();   //ANIMACIJA
+                //ovo treba bit prije inita ako zelimo doc do informacija sta je baceno
+                //skupiKarte();   //ANIMACIJA
                 playDjeljenje();
             }).catch(function (error) {
                 console.error(error);
