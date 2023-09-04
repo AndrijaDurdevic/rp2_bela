@@ -46,19 +46,39 @@ var username;
 
 function displayCardsOnTable() {
     let sredinaStola = document.getElementById('karte-na-stolu');
+
+    // Clear the existing cards on the table
     while (sredinaStola.firstChild) {
         sredinaStola.removeChild(sredinaStola.firstChild);
     }
-    for (let i = 0; i < karte_stol.length; i++) {
-        if (karte_stol[i] === null) continue;
-        else {
-            let img = document.createElement('img');
+
+    // Check if there are any cards to display
+    if (karte_stol.length > 0) {
+        // Calculate the center index for the cross
+        const centerIndex = Math.floor(karte_stol.length / 2);
+
+        for (let i = 0; i < karte_stol.length; i++) {
+            if (karte_stol[i] === null) continue;
+
+            const img = document.createElement('img');
             img.src = "images/" + karte_stol[i]['slika'];
             img.style.transform = 'scale(0.8)';
+
+            // Calculate the rotation angle for the cross
+            const rotation = (i - centerIndex) * 45; // 45 degrees between each card
+
+            // Apply CSS styles for positioning and rotation
+            img.style.position = 'absolute';
+            img.style.left = '50%';
+            img.style.top = '50%';
+            img.style.transformOrigin = 'center center';
+            img.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
+
             sredinaStola.appendChild(img);
         }
     }
 }
+
 
 function pickCard() {
     const ruka = document.getElementById("your-hand");
@@ -597,6 +617,8 @@ function updateAdut() {
                     console.log(response.message);
                     init().then(function () {
                         prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        setTimeout(function () {
+                        }, 3000);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
@@ -747,6 +769,8 @@ function waitForAdut() {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
                         prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        setTimeout(function () {
+                        }, 3000);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
@@ -834,10 +858,9 @@ function prikaziZvanja(zvanja) {
             zvanje.appendChild(img);
         }
         stol.appendChild(zvanje);
-
         setTimeout(function () {
-            stol.removeChild(zvanje);
-        }, 3000);
+            stol.removeChild(stol.firstChild);
+        }, 2500);
     }
 }
 
