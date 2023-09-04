@@ -46,7 +46,9 @@ var username;
 
 function displayCardsOnTable() {
     let sredinaStola = document.getElementById('karte-na-stolu');
-    sredinaStola.innerHtml = "";
+    while (sredinaStola.firstChild) {
+        sredinaStola.removeChild(sredinaStola.firstChild);
+    }
     for (let i = 0; i < karte_stol.length; i++) {
         if (karte_stol[i] === null) continue;
         else {
@@ -529,8 +531,7 @@ function playDjeljenje() {
             console.log("case3 prikazi 8 karata");
             displayCardsInHand();
             prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
-            waitPotez();
-            //prikaziZvanja();  // ANIMACIJA
+            faza = 4;
             break;
         case 4:
             //zavrsio jedan krug(svi su bacili kartu), nastavi u istom tonu
@@ -794,15 +795,16 @@ function prikaziRezultatDjeljenja() {
 }
 
 function DEBUGprintNumbers(){
-    table = document.getElementById(id="DEBUGnumbers");
-    onTurn = document.createElement('td');
-    onTurn = na_potezu;
-
+    let table = document.getElementById(id="DEBUGnumbers");
+    let onTurn = document.createElement('td');
+    onTurn.innerHTML  = na_potezu;
+    table.appendChild(onTurn);
 }
 $(document).ready(function () {
     init().then(function () {
         displayPlayerNames();
         displayCardsOnTable();
+        DEBUGprintNumbers();
         console.log(karte_igrac);
         displayCardsInHand();
         playDjeljenje();
