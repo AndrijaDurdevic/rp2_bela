@@ -499,21 +499,21 @@ function init() {
 function DEBUGprintNumbers(){
     let table = document.getElementById(id="DEBUGnumbers");
     let sadrzaj = document.createElement('td');
-    sadrzaj.innerHTML  = na_potezu;
-    sadrzaj.innerHTML += faza;
-    sadrzaj.innerHTML += dupla;
-    sadrzaj.innerHTML += max_bodova;
-    sadrzaj.innerHTML += max_pobjeda;
-    sadrzaj.innerHTML += mjesa;
-    sadrzaj.innerHTML += imena_igraca;
-    sadrzaj.innerHTML += rezultat_igre;
-    sadrzaj.innerHTML += rezultat_partije;
-    sadrzaj.innerHTML += rezultat_djeljenja;
-    sadrzaj.innerHTML += karte_stol;
-    sadrzaj.innerHTML += karte_igrac;
-    sadrzaj.innerHTML += zvanja;
-    sadrzaj.innerHTML += index_igraca;
-    sadrzaj.innerHTML += username;
+    sadrzaj.innerHTML  = imena_igraca[na_potezu] + "\n";
+    sadrzaj.innerHTML += faza + "\n";
+    sadrzaj.innerHTML += dupla + "\n";
+    sadrzaj.innerHTML += max_bodova + "\n";
+    sadrzaj.innerHTML += max_pobjeda + "\n";
+    sadrzaj.innerHTML += imena_igraca[mjesa] + "\n";
+    sadrzaj.innerHTML += imena_igraca + "\n";
+    sadrzaj.innerHTML += rezultat_igre + "\n";
+    sadrzaj.innerHTML += rezultat_partije + "\n";
+    sadrzaj.innerHTML += rezultat_djeljenja + "\n";
+    sadrzaj.innerHTML += karte_stol + "\n";
+    sadrzaj.innerHTML += karte_igrac  + "\n";
+    sadrzaj.innerHTML += zvanja + "\n";
+    sadrzaj.innerHTML += index_igraca + "\n";
+    sadrzaj.innerHTML += username + "\n";
     table.appendChild(sadrzaj);
 }
 
