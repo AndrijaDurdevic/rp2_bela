@@ -624,7 +624,11 @@ function playDjeljenje() {
         case 5:
             console.log("faza 5, sluzi da uspjesno pokrenemo novi krug");
             faza = 4;
-            playDjeljenje();
+            init().then(function () {
+                playDjeljenje();
+            }).catch(function (error) {
+                console.error(error);
+            });
             break;
         case 6:
             console.log("faza 6, kraj djeljenja");
