@@ -730,7 +730,8 @@ function waitPotez() {
                     //netko je bacio kartu
                     //get faza
                     init().then(function () {
-                        displayCardsOnTable();   //ANIMACIJA
+                        displayCardsOnTable();  //ANIMACIJA
+                        getKarteNaStolu();
                         displayCardsInHand();
                         waitPotez();
                     }).catch(function (error) {
@@ -742,7 +743,8 @@ function waitPotez() {
                     //tvoj karta je vec na stolu: (ovdje se promjeni faza)
                     if (response.object['karte_stol'] != null) {
                         init().then(function () {
-                            displayCardsOnTable();   //ANIMACIJA
+                            displayCardsOnTable();//ANIMACIJA
+                            getKarteNaStolu();
                             displayCardsInHand();
                             zavrsiKrug();
                         }).catch(function (error) {
@@ -753,6 +755,7 @@ function waitPotez() {
                     else {
                         init().then(function () {
                             displayCardsOnTable();   //ANIMACIJA
+                            getKarteNaStolu();
                             displayCardsInHand();
                             pickCard(); //display hands ima samo ispisivanje karata, ovdje se napravi da se neka moze kliknuti
                         }).catch(function (error) {
