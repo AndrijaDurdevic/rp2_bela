@@ -890,7 +890,9 @@ function displayZvanja(zvanja) {
         }
         stol.appendChild(zvanje);
         setTimeout(function () {
-            stol.removeChild(stol.firstChild);
+            while (stol.firstChild){
+                stol.removeChild(stol.firstChild);
+            }
         }, 2500);
     }
 }
