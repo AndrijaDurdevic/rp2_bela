@@ -61,10 +61,10 @@ function displayCardsOnTable() {
         // Calculate the center index for the cross
 
         for (let i = index_igraca; i < index_igraca + karte_stol.length; i++) {
-            if (karte_stol[i] === null) continue;
+            if (karte_stol[i%4] === null) continue;
 
             const img = document.createElement('img');
-            img.src = "images/" + karte_stol[i]['slika'];
+            img.src = "images/" + karte_stol[i%4]['slika'];
             img.style.transform = 'scale(0.8)';
 
             // Calculate the rotation angle for the cross
