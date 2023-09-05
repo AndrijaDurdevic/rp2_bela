@@ -79,6 +79,7 @@ class Dijeljenje implements JsonSerializable{
             return null;
         }
         $row['imena_igraca'] = json_decode($row['imena_igraca']);
+        $row['karte_na_stolu'] = json_decode($row['karte_na_stolu']);
         return $row;
         
     }

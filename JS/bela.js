@@ -61,10 +61,10 @@ function displayCardsOnTable() {
         // Calculate the center index for the cross
 
         for (let i = index_igraca; i < index_igraca + karte_stol.length; i++) {
-            if (karte_stol[i] === null) continue;
+            if (karte_stol[i%4] === null) continue;
 
             const img = document.createElement('img');
-            img.src = "images/" + karte_stol[i]['slika'];
+            img.src = "images/" + karte_stol[i%4]['slika'];
             img.style.transform = 'scale(0.8)';
 
             // Calculate the rotation angle for the cross
@@ -90,13 +90,13 @@ function pickCard() {
     raspon /= 2;
 
     for (let i = 0; i < karte.length; i++) {
-        karte[i].removeEventListener("click", function () {
-            if (1) {
-                karte_stol.push(karte[i]);
-                displayCardsOnTable();
-                ruka.removeChild(karte[i]);
-            }
-        });
+        // karte[i].removeEventListener("click", function () {
+        //     if (1) {
+        //         karte_stol.push(karte[i]);
+        //         displayCardsOnTable();
+        //         ruka.removeChild(karte[i]);
+        //     }
+        // });
         karte[i].addEventListener("mouseover", function () {
             karte[i].style.transform = "scale(1.2)";
             karte[i].style.border = "2px solid yellow";
@@ -749,8 +749,8 @@ function waitPotez() {
                 //ti si na potezu:
                 else {
                     //tvoj karta je vec na stolu: (ovdje se promjeni faza)
-                    console.log("ovo je kao pripadna karta "+response.object['karte_na_stolu'][index_igraca]);
-                    if (response.object['karte_na_stolu'][index_igraca] != null && 0) {
+                    //console.log(response.object['karte_na_stolu']);
+                    if (response.object['karte_na_stolu'][index_igraca] !== null) {
                         console.log("misli da je vec karta na stolu");
                         init().then(function () {
                             displayCardsOnTable();//ANIMACIJA
