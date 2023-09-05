@@ -499,11 +499,11 @@ class Dijeljenje implements JsonSerializable{
         //TODO prodi po svim kartama na stolu, saznaj koja je najjaca karta i azuriraj bazu primjereno
         //dohvati iz baze: karte sa stola, rezultat dijeljenja, adut
         try {
-            $karte_na_stolu = array_fill(0, 4, null);
+            $karte_na_stolu = json_encode(array_fill(0, 4, null));
             $db = DB::getConnection();
             //ovo poziva onaj koj je prvi bacio kartu znaci sljedeci je sljedeci prvi
             //TODO azurirat rezultat isto
-            $st = $db->prepare('UPDATE games SET na_potezu = (na_potezu + 1) % 4, mjesa = (mjesa + 1) % 4, faza = faza + 1, karte_na_stolu = :karte_na_stolu WHERE id = :id');
+            $st = $db->prepare('UPDATE games SET na_potezu = (na_potezu + 1) % 4, mjesa = (mjesa + 1) % 4, faza = 5, karte_na_stolu = :karte_na_stolu WHERE id = :id');
             $st->execute(array('id' => $id, 'karte_na_stolu' => $karte_na_stolu));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
