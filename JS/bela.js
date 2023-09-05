@@ -113,22 +113,22 @@ function pickCard() {
 
         });
         karte[i].addEventListener("click", function (){
-                karte[i].removeEventListener("click", arguments.callee);
-                karte[i].removeEventListener("mouseover", arguments.callee);
-                karte[i].removeEventListener("mouseout", arguments.callee);
-                //ajax poziv za azuriranje baze
-                // bacenaKarta(i);
-                bacenaKarta(i).then(function() {
-                    init().then(function() {
-                        displayCardsInHand();
-                        displayCardsOnTable();
-                        playDjeljenje();
-                    }).catch(function(error) {
-                        console.error(error);
-                    });
+            karte[i].removeEventListener("click", arguments.callee);
+            karte[i].removeEventListener("mouseover", arguments.callee);
+            karte[i].removeEventListener("mouseout", arguments.callee);
+            //ajax poziv za azuriranje baze
+            // bacenaKarta(i);
+            bacenaKarta(i).then(function() {
+                init().then(function() {
+                    displayCardsInHand();
+                    displayCardsOnTable();
+                    playDjeljenje();
                 }).catch(function(error) {
                     console.error(error);
                 });
+            }).catch(function(error) {
+                console.error(error);
+            });
 
             // img.style.transform = `translate(
             // ${table.clientWidth/2 + Math.random()*10}px,
@@ -300,157 +300,157 @@ function pickAdut() {
 
 function bacenaKarta(i) {
     return new Promise(function (resolve, reject) {
-    switch (i) {
-        case 0:
-            bacenaKarta0();
-            break;
-        case 1:
-            bacenaKarta1();
-            break;
-        case 2:
-            bacenaKarta2();
-            break;
-        case 3:
-            bacenaKarta3();
-            break;
-        case 4:
-            bacenaKarta4();
-            break;
-        case 5:
-            bacenaKarta5();
-            break;
-        case 6:
-            bacenaKarta6();
-            break;
-        case 7:
-            bacenaKarta7();
-            break;
-    }
-    resolve();
+        switch (i) {
+            case 0:
+                bacenaKarta0();
+                break;
+            case 1:
+                bacenaKarta1();
+                break;
+            case 2:
+                bacenaKarta2();
+                break;
+            case 3:
+                bacenaKarta3();
+                break;
+            case 4:
+                bacenaKarta4();
+                break;
+            case 5:
+                bacenaKarta5();
+                break;
+            case 6:
+                bacenaKarta6();
+                break;
+            case 7:
+                bacenaKarta7();
+                break;
+        }
+        resolve();
     });
 }
 
 //'ko nema u glavi ima u nogama
 function bacenaKarta0(){
-    
-        $.ajax({
-          url: "index.php?rt=game/bacenaKarta0",
-          data: {},
-          method: "POST",
-          dataType: "json",
-          success: function(response) {
+
+    $.ajax({
+        url: "index.php?rt=game/bacenaKarta0",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function(response) {
             console.log(response.object);
             // resolve(); // Resolve the promise to indicate success
-          },
-          error: function(xhr, status, error) {
+        },
+        error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
-          }
-        });
+        }
+    });
 }
 function bacenaKarta1(){
-        $.ajax({
-          url: "index.php?rt=game/bacenaKarta1",
-          data: {},
-          method: "POST",
-          dataType: "json",
-          success: function(response) {
+    $.ajax({
+        url: "index.php?rt=game/bacenaKarta1",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function(response) {
             console.log(response.object);
             // resolve(); // Resolve the promise to indicate success
-          },
-          error: function(xhr, status, error) {
+        },
+        error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
-          }
-        });
+        }
+    });
 }
 function bacenaKarta2(){
-        $.ajax({
-          url: "index.php?rt=game/bacenaKarta2",
-          data: {},
-          method: "POST",
-          dataType: "json",
-          success: function(response) {
+    $.ajax({
+        url: "index.php?rt=game/bacenaKarta2",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function(response) {
             console.log(response.object);
             // resolve(); // Resolve the promise to indicate success
-          },
-          error: function(xhr, status, error) {
+        },
+        error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
-          }
-        });
+        }
+    });
 }
 function bacenaKarta3(){
-        $.ajax({
-          url: "index.php?rt=game/bacenaKarta3",
-          data: {},
-          method: "POST",
-          dataType: "json",
-          success: function(response) {
+    $.ajax({
+        url: "index.php?rt=game/bacenaKarta3",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function(response) {
             console.log(response.object);
             // resolve(); // Resolve the promise to indicate success
-          },
-          error: function(xhr, status, error) {
+        },
+        error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
-          }
-        });
+        }
+    });
 }
 function bacenaKarta4(){
-        $.ajax({
-          url: "index.php?rt=game/bacenaKarta4",
-          data: {},
-          method: "POST",
-          dataType: "json",
-          success: function(response) {
+    $.ajax({
+        url: "index.php?rt=game/bacenaKarta4",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function(response) {
             console.log(response.object);
             // resolve(); // Resolve the promise to indicate success
-          },
-          error: function(xhr, status, error) {
+        },
+        error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
-          }
-        });
+        }
+    });
 }
 function bacenaKarta5(){
-        $.ajax({
-          url: "index.php?rt=game/bacenaKarta5",
-          data: {},
-          method: "POST",
-          dataType: "json",
-          success: function(response) {
+    $.ajax({
+        url: "index.php?rt=game/bacenaKarta5",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function(response) {
             console.log(response.object);
             // resolve(); // Resolve the promise to indicate success
-          },
-          error: function(xhr, status, error) {
+        },
+        error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
-          }
-        });
+        }
+    });
 }
 function bacenaKarta6(){
-        $.ajax({
-          url: "index.php?rt=game/bacenaKarta6",
-          data: {},
-          method: "POST",
-          dataType: "json",
-          success: function(response) {
+    $.ajax({
+        url: "index.php?rt=game/bacenaKarta6",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function(response) {
             console.log(response.object);
             // resolve(); // Resolve the promise to indicate success
-          },
-          error: function(xhr, status, error) {
+        },
+        error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
-          }
-        });
+        }
+    });
 }
 function bacenaKarta7(){
-        $.ajax({
-          url: "index.php?rt=game/bacenaKarta7",
-          data: {},
-          method: "POST",
-          dataType: "json",
-          success: function(response) {
+    $.ajax({
+        url: "index.php?rt=game/bacenaKarta7",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function(response) {
             console.log(response.object);
             // resolve(); // Resolve the promise to indicate success
-          },
-          error: function(xhr, status, error) {
+        },
+        error: function(xhr, status, error) {
             reject(error); // Reject the promise if there's an error
-          }
-        });
+        }
+    });
 }
 
 function getZvanja() {
