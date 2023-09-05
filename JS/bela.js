@@ -52,8 +52,12 @@ function displayCardsOnTable() {
         sredinaStola.removeChild(sredinaStola.firstChild);
     }
 
-    // Check if there are any cards to display
-    if (karte_stol.length > 0) {
+    //provjerit koliko ih je razlicito od null(uvijek je niz 'duljine' 4)
+    let num_of_cards = 0;
+    for(let i = 0; i < 4; i++){
+        if(karte_stol[i] != null) num_of_cards++;
+    }
+    if (num_of_cards > 0) {
         // Calculate the center index for the cross
         const centerIndex = Math.floor(karte_stol.length / 2);
 
@@ -514,7 +518,7 @@ function init() {
                 for (index_igraca = 0; index_igraca < 4; index_igraca++) {
                     if (imena_igraca[index_igraca] == username) break;
                 }
-
+                console.log("izvrsena inicijalizacija, indeks igraca: "+index_igraca+", karte na stolu: "+karte_stol);
                 resolve(); // Resolve the promise to indicate success
             },
             error: function (xhr, status, error) {
@@ -539,7 +543,6 @@ function DEBUGprintNumbers() {
         table.appendChild(row);
     }
 
-    // Example usage:
     addRow("na_potezu:", imena_igraca[na_potezu]);
     addRow("faza:", faza);
     addRow("mjesa:", imena_igraca[mjesa]);
@@ -587,7 +590,12 @@ function playDjeljenje() {
             displayCardsInHand();
             // prikaziZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
             //faza = 4;
-            waitPotez();
+            init().then(function () {
+                waitPotez();
+            }).catch(function (error) {
+                console.error(error);
+            });
+            // waitPotez();
             break;
         case 4:
             //baci kartu
@@ -722,7 +730,9 @@ function waitPotez() {
                 //ti si na potezu:
                 else {
                     //tvoj karta je vec na stolu: (ovdje se promjeni faza)
-                    if (response.object['karte_stol'][response.object['na_potezu']] != null) {
+                    console.log("ovo je kao pripadna karta "+response.object['karte_na_stolu'][index_igraca]);
+                    if (response.object['karte_na_stolu'][index_igraca] != null && 0) {
+                        console.log("misli da je vec karta na stolu");
                         init().then(function () {
                             displayCardsOnTable();   //ANIMACIJA
                             displayCardsInHand();
