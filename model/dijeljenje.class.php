@@ -83,6 +83,24 @@ class Dijeljenje implements JsonSerializable{
         
     }
 
+    static function getKarteNaStolu($id){
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('SELECT karte_na_stolu FROM games WHERE id=:id');
+            $st->execute(array('id' => $id));
+        } catch (PDOException $e) {
+            exit('PDO error ' . $e->getMessage());
+        }
+
+        $row = $st->fetch(PDO::FETCH_ASSOC); // Specify fetch mode as PDO::FETCH_ASSOC
+        if ($row === false) {
+            return null;
+        }
+        $row['imena_igraca'] = json_decode($row['imena_igraca']);
+        return $row;
+
+    }
+
     static function getZvanja($id){
         try {
             $db = DB::getConnection();
