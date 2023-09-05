@@ -18,6 +18,7 @@
             <td id="vi">0</td>
         </tr>
     </table>
+    <table id="DEBUG-table"></table>
 </div>
 
 <div class="bela-table" id="table">
@@ -25,12 +26,32 @@
     <div class="player" id="opponent1"></div>
     <div class="player" id="opponent2"></div>
     <div class="you" id="your-hand"></div>
-    <div class="karte-na-stolu" id="karte-na-stolu"></div>
+    <div class="karte-na-stolu" id="karte-na-stolu">
+        <table>
+            <tbody>
+            <tr>
+                <td ></td>
+                <td id="top"></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td id="left"></td>
+                <td></td>
+                <td id="right"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td id="bot"></td>
+                <td></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <div class="textbox top" id="ally-name"></div>
 <div class="textbox right" id="enemy-rt"></div>
-<div class="textbox bottom"><?php echo($_SESSION['username'])?></div>
+<div class="textbox bottom"><?php echo($_SESSION['username']) ?></div>
 <div class="textbox left" id="enemy-lt"></div>
 
 <div class="custom-div" id="adut-box"></div>

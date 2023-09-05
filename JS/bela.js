@@ -36,6 +36,11 @@ var zvanja;
 var index_igraca;
 var username;
 
+function removeNodeChildren (node){
+    while (node.firstChild){
+        node.removeChild(node.firstChild);
+    }
+}
 
 //analogon ovom je valjda dohvati vlastite karte s baze
 //ovdje se dodjeljuju karte igracima
@@ -44,40 +49,43 @@ var username;
 //     karte_igrac = cards;
 // }
 
+function clearCardsOnTable() {
+    let top = document.getElementById('top');
+    let left = document.getElementById('left');
+    let right = document.getElementById('right');
+    let bot = document.getElementById('bot');
+
+    removeNodeChildren(top);
+    removeNodeChildren(left);
+    removeNodeChildren(right);
+    removeNodeChildren(bot);
+}
+
 function displayCardsOnTable() {
-    let sredinaStola = document.getElementById('karte-na-stolu');
+    clearCardsOnTable();
 
-    // Clear the existing cards on the table
-    while (sredinaStola.firstChild) {
-        sredinaStola.removeChild(sredinaStola.firstChild);
-    }
+    let top = document.getElementById('top');
+    let left = document.getElementById('left');
+    let right = document.getElementById('right');
+    let bot = document.getElementById('bot');
 
-    //provjerit koliko ih je razlicito od null(uvijek je niz 'duljine' 4)
-    let num_of_cards = 0;
-    for(let i = 0; i < 4; i++){
-        if(karte_stol[i] != null) num_of_cards++;
-    }
-    if (num_of_cards > 0) {
-        // Calculate the center index for the cross
-
-        for (let i = index_igraca; i < index_igraca + karte_stol.length; i++) {
-            if (karte_stol[i%4] === null) continue;
-
-            const img = document.createElement('img');
-            img.src = "images/" + karte_stol[i%4]['slika'];
-            img.style.transform = 'scale(0.8)';
-
-            // Calculate the rotation angle for the cross
-            const rotation = (i + 1) * 90; // 45 degrees between each card
-
-            // Apply CSS styles for positioning and rotation
-            img.style.position = 'absolute';
-            img.style.left = '50%';
-            img.style.top = '50%';
-            img.style.transformOrigin = 'center center';
-            img.style.transform = `translate(${((-1)^i)*10}px, ${((-1)^i)*10}px) rotate(${rotation}deg)`;
-
-            sredinaStola.appendChild(img);
+    for (let i = 0; i < karte_stol.length; i++) {
+        if (karte_stol[i] == null) continue;
+        else {
+            let img = document.createElement("img");
+            img.src = "images/" + karte_stol[i]['slika'];
+            if (i == index_igraca){
+                bot.appendChild(img);
+            }
+            if (i == (index_igraca + 1) % 4){
+                right.appendChild(img);
+            }
+            if (i == (index_igraca + 2) % 4){
+                top.appendChild(img);
+            }
+            if (i == (index_igraca + 3) % 4){
+                left.appendChild(img);
+            }
         }
     }
 }
@@ -510,7 +518,7 @@ function getHand() {
 }
 
 function init() {
-    return new Promise(function (resolve, reject) {
+    let returnValue = new Promise(function (resolve, reject) {
         $.ajax({
             url: "index.php?rt=game/initGame",
             data: {},
@@ -544,10 +552,20 @@ function init() {
             }
         });
     });
+    DEBUGprintNumbers();
+    return returnValue;
+}
+
+function clearNodeChildren (node) {
+    while (node.firstChild) {
+        node.removeChild(node.firstChild);
+    }
 }
 
 function DEBUGprintNumbers() {
-    let table = document.getElementById('score-table');
+    let table = document.getElementById('DEBUG-table');
+
+    clearNodeChildren(table);
 
     // Create a function to add a new row with key-value pair
     function addRow(key, value) {
@@ -566,9 +584,23 @@ function DEBUGprintNumbers() {
     addRow("mjesa:", imena_igraca[mjesa]);
     addRow("rezultat_partije:", rezultat_partije);
     addRow("rezultat_djeljenja:", rezultat_djeljenja);
-    addRow("karte_stol:", karte_stol);
+    if (!karte_stol.every(element => element === null)){
+        for (let i = 0; i < karte_stol.length; i++) {
+            if (karte_stol[i] != null) {
+                addRow("karte_stol:", karte_stol[i]['slika']);
+            }
+        }
+    }
+    else {
+        addRow("karte_stol:", 'none');
+    }
     addRow("zvanja:", zvanja);
     addRow("index_igraca:", index_igraca);
+    console.log(karte_stol);
+}
+
+function DEBUGprintCardsOnTable() {
+
 }
 
 
@@ -915,7 +947,6 @@ $(document).ready(function () {
     init().then(function () {
         displayPlayerNames();
         displayCardsOnTable();
-        DEBUGprintNumbers();
         console.log(karte_igrac);
         displayCardsInHand();
         playDjeljenje();
