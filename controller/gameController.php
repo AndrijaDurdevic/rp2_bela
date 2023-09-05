@@ -198,7 +198,7 @@ class GameController
         }
         $index_karta_igraca = "karte_".$index;
         $player_game_info['karte_igrac'] = json_decode($game_info[$index_karta_igraca]);
-        if(count($player_game_info['karte_igrac']) == 0){
+        if(count($player_game_info['karte_igrac']) == 0 && 0){
             Dijeljenje::endDealing($_SESSION['id']);
         }
         else{
