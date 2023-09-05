@@ -623,6 +623,7 @@ function playDjeljenje() {
             break;
         case 5:
             console.log("faza 5, sluzi da uspjesno pokrenemo novi krug");
+            //TODO: AZURIRAJ FAZU ?? JEL POTREBNO OVO UOPCE ONDA
             faza = 4;
             init().then(function () {
                 playDjeljenje();
