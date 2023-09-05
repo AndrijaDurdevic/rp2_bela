@@ -56,7 +56,7 @@ function displayCardsOnTable() {
     if (karte_stol.length > 0) {
         // Calculate the center index for the cross
 
-        for (let i = 0; i < karte_stol.length; i++) {
+        for (let i = index_igraca; i < index_igraca + karte_stol.length; i++) {
             if (karte_stol[i] === null) continue;
 
             const img = document.createElement('img');
@@ -64,14 +64,14 @@ function displayCardsOnTable() {
             img.style.transform = 'scale(0.8)';
 
             // Calculate the rotation angle for the cross
-            const rotation = i * 90; // 45 degrees between each card
+            const rotation = (i + 1) * 90; // 45 degrees between each card
 
             // Apply CSS styles for positioning and rotation
             img.style.position = 'absolute';
             img.style.left = '50%';
             img.style.top = '50%';
             img.style.transformOrigin = 'center center';
-            img.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
+            img.style.transform = `translate(${((-1)^i)*10}px, ${((-1)^i)*10}px) rotate(${rotation}deg)`;
 
             sredinaStola.appendChild(img);
         }
@@ -458,6 +458,25 @@ function getZvanja() {
             dataType: "json",
             success: function (response) {
                 console.log(response.object);
+                resolve(); // Resolve the promise to indicate success
+            },
+            error: function (xhr, status, error) {
+                reject(error); // Reject the promise if there's an error
+            }
+        });
+    });
+}
+
+function getKarteNaStolu() {
+    return new Promise(function (resolve, reject) {
+        $.ajax({
+            url: "index.php?rt=game/getKarteNaStolu",
+            data: {},
+            method: "POST",
+            dataType: "json",
+            success: function (response) {
+                console.log(response.object);
+                karte_stol = response.object;
                 resolve(); // Resolve the promise to indicate success
             },
             error: function (xhr, status, error) {

@@ -209,6 +209,10 @@ class GameController
         return;
     }
 
+
+    function getKarteNaStolu () {
+
+    }
     function getHand() {
         $game_info = Dijeljenje::getPlayerCards($_SESSION['id']);
         $player_game_info = [];
