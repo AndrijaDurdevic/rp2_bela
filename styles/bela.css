@@ -6,9 +6,9 @@ body {
 
 .bela-table {
     top: 10%;
-    left: 5%;
-    width: 900px;
-    height: 800px;
+    left: 300px;
+    width: 700px;
+    height: 600px;
     transform: scale(0.7); /* Standard syntax */
     background-color: #228b22;
     border: 10px solid #006400;
