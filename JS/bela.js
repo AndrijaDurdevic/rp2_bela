@@ -673,18 +673,20 @@ function playDjeljenje() {
             displayCardsInHand();
             waitPotez();
             break;
+        // //ne treba nam faza koja krece novi krug jer se to sve radi u backendu
+        // case 5:
+        //     console.log("faza 5, sluzi da uspjesno pokrenemo novi krug");
+        //     //TODO: AZURIRAJ FAZU ?? JEL POTREBNO OVO UOPCE ONDA
+        //     faza = 4;
+        //     init().then(function () {
+        //         playDjeljenje();
+        //     }).catch(function (error) {
+        //         console.error(error);
+        //     });
+        //     break;
         case 5:
-            console.log("faza 5, sluzi da uspjesno pokrenemo novi krug");
-            //TODO: AZURIRAJ FAZU ?? JEL POTREBNO OVO UOPCE ONDA
-            faza = 4;
-            init().then(function () {
-                playDjeljenje();
-            }).catch(function (error) {
-                console.error(error);
-            });
-            break;
-        case 6:
-            console.log("faza 6, kraj djeljenja");
+            console.log("faza 5, kraj djeljenja");
+            //pribrajaju se bodovi, zavrsilo je djeljenje
             return;
     }
 }
