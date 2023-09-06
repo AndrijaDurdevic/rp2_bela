@@ -273,7 +273,7 @@ function pickAdut() {
     // Loop through the image URLs array and create image elements
     for (let i = 0; i < options.length; i++) {
         let image = document.createElement("img");
-        image.src = adutOptions[i];
+        image.src = options[i];
         image.style.width = "50px";
         image.style.height = "50px";
         image.id = options[i];
@@ -930,16 +930,26 @@ function odigrajBela() {
     }
 }
 
-function prikaziAdut() {
-    img = document.createElement('img');
+function displayAdut() {
+    let img = document.createElement('img');
     img.src = adut;
+    img.style.width = "50px";
+    img.style.height = "50px";
     let razilka = na_zvanju - index_igraca;
+    let playerAdut;
     if (razlika == 0) {
         playerAdut = document.getElementById('you');
     }
     if (razlika == -1 || razilka == 3) {
         playerAdut = document.getElementById('enemy-lt');
     }
+    if (razlika == -3 || razilka == 1) {
+        playerAdut = document.getElementById('enemy-rt');
+    }
+    if (razlika == -2 || razilka == 2) {
+        playerAdut = document.getElementById('ally-name');
+    }
+    playerAdut.appendChild(img);
 }
 
 function displayPlayerNames() {
@@ -994,6 +1004,9 @@ $(document).ready(function () {
         displayCardsOnTable();
         displayCardsInHand();
         playDjeljenje();
+        if (adut != 'none') {
+            displayAdut();
+        }
     }).catch(function (error) {
         console.error(error);
     });
