@@ -244,10 +244,6 @@ class Igra implements JsonSerializable{
         return 0;
     }
 
-
-
-
-
     static function getGame($id){
         try
         {

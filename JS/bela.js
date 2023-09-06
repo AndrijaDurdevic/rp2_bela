@@ -565,7 +565,7 @@ function init() {
                 for (index_igraca = 0; index_igraca < 4; index_igraca++) {
                     if (imena_igraca[index_igraca] == username) break;
                 }
-                console.log("izvrsena inicijalizacija, indeks igraca: "+index_igraca+", karte na stolu: "+karte_stol);
+                console.log("izvrsena inicijalizacija, na_zvanju: "+na_zvanju+", karte na stolu: "+karte_stol);
                 DEBUGprintNumbers();
                 resolve(); // Resolve the promise to indicate success
             },
