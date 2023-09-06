@@ -80,7 +80,9 @@ try
 		'karte_0 varchar(5000) NOT NULL,' .
 		'karte_1 varchar(500) NOT NULL,' .
 		'karte_2 varchar(500) NOT NULL,' .
-		'karte_3 varchar(500) NOT NULL)'
+		'karte_3 varchar(500) NOT NULL,'.
+        'auzmis int NOT NULL,' .
+        'igrac_koji_je_zvao int NOT NOT)'
 	);
 	//vidi kak se koristi i jel ima smisla izvadit na_potezu
 	//javno stanje ima atribute:
