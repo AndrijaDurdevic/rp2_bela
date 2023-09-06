@@ -8,7 +8,7 @@ let cardsAtStart = [
     'images/8h.jpg', 'images/8t.jpg', 'images/8k.jpg', 'images/8p.jpg',
     'images/7h.jpg', 'images/7t.jpg', 'images/7k.jpg', 'images/7p.jpg'];
 
-let adut = 'none';
+let adut = '-';
 
 let adutOptions = ['images/herc.png', 'images/karo.png', 'images/pik.png', 'images/tref.png', 'images/pass.png'];
 let adutOptionsMus = ['images/herc.png', 'images/karo.png', 'images/pik.png', 'images/tref.png'];
@@ -62,14 +62,16 @@ function clearCardsOnTable() {
     let right = document.getElementById('right');
     let bot = document.getElementById('bot');
 
-    if(top != null) removeNodeChildren(top);
-    if(left != null) removeNodeChildren(left);
-    if(right != null) removeNodeChildren(right);
-    if(bot != null) removeNodeChildren(bot);
+    if (top != null) removeNodeChildren(top);
+    if (left != null) removeNodeChildren(left);
+    if (right != null) removeNodeChildren(right);
+    if (bot != null) removeNodeChildren(bot);
 }
+
 var cardsSet = false;
+
 function displayCardsOnTable() {
-    if(cardsSet) clearCardsOnTable();
+    if (cardsSet) clearCardsOnTable();
     else cardsSet = true;
 
     let top = document.getElementById('top');
@@ -83,18 +85,18 @@ function displayCardsOnTable() {
             let img = document.createElement("img");
             img.src = "images/" + karte_stol[i]['slika'];
             if (i == index_igraca) {
-                if(bot != null) bot.appendChild(img);
+                if (bot != null) bot.appendChild(img);
             }
             if (i == (index_igraca + 1) % 4) {
                 img.style.transform = `rotate(90deg)`;
-                if(right != null) right.appendChild(img);
+                if (right != null) right.appendChild(img);
             }
             if (i == (index_igraca + 2) % 4) {
-                if(top != null) top.appendChild(img);
+                if (top != null) top.appendChild(img);
             }
             if (i == (index_igraca + 3) % 4) {
                 img.style.transform = `rotate(90deg)`;
-                if(left != null) left.appendChild(img);
+                if (left != null) left.appendChild(img);
             }
         }
     }
@@ -576,6 +578,9 @@ function init() {
                 }
                 console.log("izvrsena inicijalizacija, indeks igraca: " + index_igraca + ", karte na stolu: " + karte_stol);
                 DEBUGprintNumbers();
+                if (adut != '-'){
+                    displayAdut();
+                }
                 resolve(); // Resolve the promise to indicate success
             },
             error: function (xhr, status, error) {
@@ -933,11 +938,23 @@ function odigrajBela() {
 
 function displayAdut() {
     let img = document.createElement('img');
-    img.src = adut;
+    if (adut == 'k') {
+        img.src = "images/karo.png";
+    }
+    if (adut == 'p') {
+        img.src = "images/pik.png"
+    }
+    if (adut == 't') {
+        img.src = "images/tref.png"
+    }
+    if (adut == 'h') {
+        img.src = "images/herc.png"
+    }
     console.log(adut);
     img.style.width = "50px";
     img.style.height = "50px";
     let razilka = na_zvanju - index_igraca;
+    console.log(razilka);
     let playerAdut;
     if (razlika == 0) {
         playerAdut = document.getElementById('you');
@@ -1006,9 +1023,6 @@ $(document).ready(function () {
         displayCardsOnTable();
         displayCardsInHand();
         playDjeljenje();
-        if (adut != 'none') {
-            displayAdut();
-        }
     }).catch(function (error) {
         console.error(error);
     });
