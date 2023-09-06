@@ -520,7 +520,7 @@ function getHand() {
 }
 
 function init() {
-    let returnValue = new Promise(function (resolve, reject) {
+    new Promise(function (resolve, reject) {
         $.ajax({
             url: "index.php?rt=game/initGame",
             data: {},
@@ -547,6 +547,7 @@ function init() {
                     if (imena_igraca[index_igraca] == username) break;
                 }
                 console.log("izvrsena inicijalizacija, indeks igraca: "+index_igraca+", karte na stolu: "+karte_stol);
+                DEBUGprintNumbers();
                 resolve(); // Resolve the promise to indicate success
             },
             error: function (xhr, status, error) {
@@ -554,8 +555,6 @@ function init() {
             }
         });
     });
-    DEBUGprintNumbers();
-    return returnValue;
 }
 
 function clearNodeChildren (node) {
