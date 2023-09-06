@@ -355,6 +355,7 @@ function bacenaKarta0(){
             // resolve(); // Resolve the promise to indicate success
         },
         error: function(xhr, status, error) {
+            console.log("greska u bacenaKarta0");
             reject(error); // Reject the promise if there's an error
         }
     });
@@ -370,6 +371,7 @@ function bacenaKarta1(){
             // resolve(); // Resolve the promise to indicate success
         },
         error: function(xhr, status, error) {
+            console.log("greska u bacenaKarta1");
             reject(error); // Reject the promise if there's an error
         }
     });
@@ -385,6 +387,7 @@ function bacenaKarta2(){
             // resolve(); // Resolve the promise to indicate success
         },
         error: function(xhr, status, error) {
+            console.log("greska u bacenaKarta2");
             reject(error); // Reject the promise if there's an error
         }
     });
@@ -400,6 +403,7 @@ function bacenaKarta3(){
             // resolve(); // Resolve the promise to indicate success
         },
         error: function(xhr, status, error) {
+            console.log("greska u bacenaKarta3");
             reject(error); // Reject the promise if there's an error
         }
     });
@@ -415,6 +419,7 @@ function bacenaKarta4(){
             // resolve(); // Resolve the promise to indicate success
         },
         error: function(xhr, status, error) {
+            console.log("greska u bacenaKarta4");
             reject(error); // Reject the promise if there's an error
         }
     });
@@ -430,6 +435,7 @@ function bacenaKarta5(){
             // resolve(); // Resolve the promise to indicate success
         },
         error: function(xhr, status, error) {
+            console.log("greska u bacenaKarta5");
             reject(error); // Reject the promise if there's an error
         }
     });
@@ -445,6 +451,7 @@ function bacenaKarta6(){
             // resolve(); // Resolve the promise to indicate success
         },
         error: function(xhr, status, error) {
+            console.log("greska u bacenaKarta6");
             reject(error); // Reject the promise if there's an error
         }
     });
@@ -460,6 +467,7 @@ function bacenaKarta7(){
             // resolve(); // Resolve the promise to indicate success
         },
         error: function(xhr, status, error) {
+            console.log("greska u bacenaKarta7");
             reject(error); // Reject the promise if there's an error
         }
     });
@@ -477,30 +485,32 @@ function getZvanja() {
                 resolve(); // Resolve the promise to indicate success
             },
             error: function (xhr, status, error) {
+                console.log("greska u getZvanja");
                 reject(error); // Reject the promise if there's an error
             }
         });
     });
 }
 
-function getKarteNaStolu() {
-    return new Promise(function (resolve, reject) {
-        $.ajax({
-            url: "index.php?rt=game/getKarteNaStolu",
-            data: {},
-            method: "POST",
-            dataType: "json",
-            success: function (response) {
-                console.log("Iz getKarteNaStolu: "+response.object);
-                karte_stol = response.object;
-                resolve(); // Resolve the promise to indicate success
-            },
-            error: function (xhr, status, error) {
-                reject(error); // Reject the promise if there's an error
-            }
-        });
-    });
-}
+// function getKarteNaStolu() {
+//     return new Promise(function (resolve, reject) {
+//         $.ajax({
+//             url: "index.php?rt=game/getKarteNaStolu",
+//             data: {},
+//             method: "POST",
+//             dataType: "json",
+//             success: function (response) {
+//                 console.log("Iz getKarteNaStolu: "+response.object);
+//                 karte_stol = response.object;
+//                 resolve(); // Resolve the promise to indicate success
+//             },
+//             error: function (xhr, status, error) {
+//                 console.log("greska u getKarteNaStolu");
+//                 reject(error); // Reject the promise if there's an error
+//             }
+//         });
+//     });
+// }
 
 function getHand() {
     return new Promise(function (resolve, reject) {
@@ -510,7 +520,7 @@ function getHand() {
             method: "POST",
             dataType: "json",
             success: function (response) {
-                console.log("Iz getKarteNaStolu: "+response.object);
+                console.log("Iz getHand: "+response.object);
                 karte_igrac = response.object;
                 resolve(); // Resolve the promise to indicate success
             },
@@ -553,6 +563,7 @@ function init() {
                 resolve(); // Resolve the promise to indicate success
             },
             error: function (xhr, status, error) {
+                console.log("greska u init");
                 reject(error); // Reject the promise if there's an error
             }
         });
@@ -704,6 +715,7 @@ function updateAdut() {
                         }, 3000);
                         playDjeljenje();
                     }).catch(function (error) {
+                        console.log("greska u setPik");
                         console.error(error);
                     });
                 }
@@ -720,6 +732,7 @@ function updateAdut() {
                     init().then(function () {
                         playDjeljenje();
                     }).catch(function (error) {
+                        console.log("greska u init");
                         console.error(error);
                     });
                 }
@@ -736,6 +749,7 @@ function updateAdut() {
                     init().then(function () {
                         playDjeljenje();
                     }).catch(function (error) {
+                        console.log("greska u init");
                         console.error(error);
                     });
                 }
@@ -752,6 +766,7 @@ function updateAdut() {
                     init().then(function () {
                         playDjeljenje();
                     }).catch(function (error) {
+                        console.log("greska u init");
                         console.error(error);
                     });
                 }
@@ -786,7 +801,7 @@ function waitPotez() {
                         //skupiKarte();   //ANIMACIJA
                         playDjeljenje();
                     }).catch(function (error) {
-                        console.log("greska u waitPotez");
+                        console.log("greska u init");
                         console.error(error);
                     });
                 }
@@ -797,10 +812,11 @@ function waitPotez() {
                     //get faza
                     init().then(function () {
                         displayCardsOnTable();  //ANIMACIJA
-                        getKarteNaStolu();
+                        // getKarteNaStolu();
                         displayCardsInHand();
                         waitPotez();
                     }).catch(function (error) {
+                        console.log("greska u init");
                         console.error(error);
                     });
                 }
@@ -812,10 +828,11 @@ function waitPotez() {
                         console.log("misli da je vec karta na stolu");
                         init().then(function () {
                             displayCardsOnTable();//ANIMACIJA
-                            getKarteNaStolu();
+                            // getKarteNaStolu();
                             displayCardsInHand();
                             zavrsiKrug();
                         }).catch(function (error) {
+                            console.log("greska u init");
                             console.error(error);
                         });
                     }
@@ -823,10 +840,11 @@ function waitPotez() {
                     else {
                         init().then(function () {
                             displayCardsOnTable();   //ANIMACIJA
-                            getKarteNaStolu();
+                            // getKarteNaStolu();
                             displayCardsInHand();
                             pickCard(); //display hands ima samo ispisivanje karata, ovdje se napravi da se neka moze kliknuti
                         }).catch(function (error) {
+                            console.log("greska u init");
                             console.error(error);
                         });
                     }
@@ -834,6 +852,7 @@ function waitPotez() {
                 resolve(); // Resolve the promise to indicate success
             },
             error: function (xhr, status, error) {
+                console.log("greska u waitPotez");
                 reject(error); // Reject the promise if there's an error
             }
         });
