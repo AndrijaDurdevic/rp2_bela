@@ -78,12 +78,14 @@ function displayCardsOnTable() {
                 bot.appendChild(img);
             }
             if (i == (index_igraca + 1) % 4){
+                img.style.transform = `rotate(90deg)`;
                 right.appendChild(img);
             }
             if (i == (index_igraca + 2) % 4){
                 top.appendChild(img);
             }
             if (i == (index_igraca + 3) % 4){
+                img.style.transform = `rotate(90deg)`;
                 left.appendChild(img);
             }
         }
