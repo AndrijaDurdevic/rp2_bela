@@ -109,27 +109,19 @@ body {
 }
 
 .name-box.top {
-    top: 300px;
-    left: 650px;
     transform: translateX(-50%);
 }
 
 .name-box.right {
-    top: 600px;
-    left: 1000px;
     transform: translateY(-50%);
     writing-mode: vertical-lr;
 }
 
 .name-box.bottom {
-    bottom: 900px;
-    left: 650px;
     transform: translateX(-50%);
 }
 
 .name-box.left {
-    top: 600px;
-    left: 300px;
     transform: translateY(-50%) rotate(180deg);
 }
 
@@ -146,23 +138,23 @@ body {
 }
 
 .textbox.top {
-    left: 50%;
-    top: 12%;
+    top: 300px;
+    left: 650px;
 }
 
 .textbox.right {
-    top: 50%;
-    right: 12%;
+    top: 600px;
+    left: 900px;
 }
 
 .textbox.left {
-    top: 50%;
-    left: 12%;
+    top: 600px;
+    left: 300px;
 }
 
 .textbox.bottom{
-    bottom: 12%;
-    left: 50%;
+    top: 900px;
+    left: 650px
 }
 
 .custom-div {

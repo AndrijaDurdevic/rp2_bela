@@ -525,7 +525,7 @@ function getHand() {
             method: "POST",
             dataType: "json",
             success: function (response) {
-                console.log("Iz getHand: "+response.object);
+                console.log("Iz getHand: " + response.object);
                 karte_igrac = response.object;
                 resolve(); // Resolve the promise to indicate success
             },
@@ -565,7 +565,7 @@ function init() {
                 for (index_igraca = 0; index_igraca < 4; index_igraca++) {
                     if (imena_igraca[index_igraca] == username) break;
                 }
-                console.log("izvrsena inicijalizacija, na_zvanju: "+na_zvanju+", karte na stolu: "+karte_stol);
+                console.log("izvrsena inicijalizacija, indeks igraca: " + index_igraca + ", karte na stolu: " + karte_stol);
                 DEBUGprintNumbers();
                 resolve(); // Resolve the promise to indicate success
             },
@@ -577,32 +577,12 @@ function init() {
     });
 }
 
-function clearNodeChildren (node) {
+function clearNodeChildren(node) {
     while (node.firstChild) {
         node.removeChild(node.firstChild);
     }
 }
 
-function displaySelectedAdut (){
-    if (adut != null){
-        index_igraca_koji_zove = 1;
-        index_igraca = 3;
-        let razlika = index_igraca_koji_zove - index_igraca;
-        if (razlika = 0) {
-            let igracKojiZove = document.getElementById('you');
-        }
-        if (razlika = (-1 || 3)) {
-            let igracKojiZove = document.getElementById('enemy-lt');
-        }
-        if (razlika = (1 || -3)) {
-            let igracKojiZove = document.getElementById('enemy-rt');
-        }
-        if (razlika = (-2 || 2)) {
-            let igracKojiZove = document.getElementById('ally');
-        }
-        igracKojiZove.appendChild()
-    }
-}
 
 function DEBUGprintNumbers() {
     let table = document.getElementById('DEBUG-table');
@@ -626,14 +606,13 @@ function DEBUGprintNumbers() {
     addRow("mjesa:", imena_igraca[mjesa]);
     addRow("rezultat_partije:", rezultat_partije);
     addRow("rezultat_djeljenja:", rezultat_djeljenja);
-    if (!karte_stol.every(element => element === null)){
+    if (!karte_stol.every(element => element === null)) {
         for (let i = 0; i < karte_stol.length; i++) {
             if (karte_stol[i] != null) {
                 addRow("karte_stol:", karte_stol[i]['slika']);
             }
         }
-    }
-    else {
+    } else {
         addRow("karte_stol:", 'none');
     }
     addRow("zvanja:", zvanja);
@@ -642,14 +621,14 @@ function DEBUGprintNumbers() {
 
 
 function isPartijaOver() {
-    if (rezultat_igre[0] === max_pobjeda || rezultat_igre[1] === max_pobjeda){
+    if (rezultat_igre[0] === max_pobjeda || rezultat_igre[1] === max_pobjeda) {
         return true;
     }
     return false;
 }
 
 function isDjeljenjeOver() {
-    if (rezultat_djeljenja[0] >= max_bodova || rezultat_djeljenja[1] >= max_bodova){
+    if (rezultat_djeljenja[0] >= max_bodova || rezultat_djeljenja[1] >= max_bodova) {
         return true;
     }
     return false;
