@@ -608,10 +608,6 @@ function DEBUGprintNumbers() {
     addRow("index_igraca:", index_igraca);
 }
 
-function DEBUGprintCardsOnTable() {
-
-}
-
 
 function isPartijaOver() {
     if (rezultat_igre[0] === max_pobjeda || rezultat_igre[1] === max_pobjeda){
