@@ -730,6 +730,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
+                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u setKaro");
@@ -747,6 +748,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
+                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u setTref");
@@ -764,6 +766,7 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
+                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u herc");
