@@ -253,6 +253,8 @@ function pickAdut() {
     container.style.height = "50px";
     container.style.background = "none";
     container.style.display = "flex";
+    container.style.marginRight = "150px";
+
 
     let text = document.createElement("div");
     text.style.color = "black";
@@ -922,7 +924,13 @@ function odigrajBela() {
 function prikaziAdut() {
     img = document.createElement('img');
     img.src = adut;
-    document.getElementById('adut-box').appendChild(img);
+    let razilka = na_zvanju - index_igraca;
+    if (razlika == 0) {
+        playerAdut = document.getElementById('you');
+    }
+    if (razlika == -1 || razilka ==3) {
+        playerAdut = document.getElementById('enemy-lt');
+    }
 }
 
 function displayPlayerNames() {
