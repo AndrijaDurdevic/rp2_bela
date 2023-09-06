@@ -51,7 +51,7 @@
 
 <div class="textbox top" id="ally-name"></div>
 <div class="textbox right" id="enemy-rt"></div>
-<div class="textbox bottom"><?php echo($_SESSION['username']) ?></div>
+<div class="textbox bottom" id="you"><?php echo($_SESSION['username']) ?></div>
 <div class="textbox left" id="enemy-lt"></div>
 
 <div class="custom-div" id="adut-box"></div>
