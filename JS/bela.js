@@ -683,18 +683,20 @@ function playDjeljenje() {
             displayCardsInHand();
             waitPotez();
             break;
+        // //ne treba nam faza koja krece novi krug jer se to sve radi u backendu
+        // case 5:
+        //     console.log("faza 5, sluzi da uspjesno pokrenemo novi krug");
+        //     //TODO: AZURIRAJ FAZU ?? JEL POTREBNO OVO UOPCE ONDA
+        //     faza = 4;
+        //     init().then(function () {
+        //         playDjeljenje();
+        //     }).catch(function (error) {
+        //         console.error(error);
+        //     });
+        //     break;
         case 5:
-            console.log("faza 5, sluzi da uspjesno pokrenemo novi krug");
-            //TODO: AZURIRAJ FAZU ?? JEL POTREBNO OVO UOPCE ONDA
-            faza = 4;
-            init().then(function () {
-                playDjeljenje();
-            }).catch(function (error) {
-                console.error(error);
-            });
-            break;
-        case 6:
-            console.log("faza 6, kraj djeljenja");
+            console.log("faza 5, kraj djeljenja");
+            //pribrajaju se bodovi, zavrsilo je djeljenje
             return;
     }
 }
@@ -732,7 +734,7 @@ function updateAdut() {
                     init().then(function () {
                         playDjeljenje();
                     }).catch(function (error) {
-                        console.log("greska u init");
+                        console.log("greska u setKaro");
                         console.error(error);
                     });
                 }
@@ -749,7 +751,7 @@ function updateAdut() {
                     init().then(function () {
                         playDjeljenje();
                     }).catch(function (error) {
-                        console.log("greska u init");
+                        console.log("greska u setTref");
                         console.error(error);
                     });
                 }
@@ -766,7 +768,7 @@ function updateAdut() {
                     init().then(function () {
                         playDjeljenje();
                     }).catch(function (error) {
-                        console.log("greska u init");
+                        console.log("greska u herc");
                         console.error(error);
                     });
                 }
@@ -801,7 +803,7 @@ function waitPotez() {
                         //skupiKarte();   //ANIMACIJA
                         playDjeljenje();
                     }).catch(function (error) {
-                        console.log("greska u init");
+                        console.log("greska u liniji 794");
                         console.error(error);
                     });
                 }
@@ -816,7 +818,7 @@ function waitPotez() {
                         displayCardsInHand();
                         waitPotez();
                     }).catch(function (error) {
-                        console.log("greska u init");
+                        console.log("greska u liniji 809");
                         console.error(error);
                     });
                 }
@@ -832,7 +834,7 @@ function waitPotez() {
                             displayCardsInHand();
                             zavrsiKrug();
                         }).catch(function (error) {
-                            console.log("greska u init");
+                            console.log("greska u liniji 825");
                             console.error(error);
                         });
                     }
@@ -844,7 +846,7 @@ function waitPotez() {
                             displayCardsInHand();
                             pickCard(); //display hands ima samo ispisivanje karata, ovdje se napravi da se neka moze kliknuti
                         }).catch(function (error) {
-                            console.log("greska u init");
+                            console.log("greska u liniji 837");
                             console.error(error);
                         });
                     }
