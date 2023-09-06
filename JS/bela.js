@@ -40,7 +40,7 @@ var na_zvanju;
 var index_igraca_koji_zove;
 
 function removeNodeChildren(node) {
-    if (node.hasChildNodes()) {
+    if (node != null) {
         const children = node.children;
         for (let i = 0; i < children.length; i++) {
             if (children[i] == null) continue;
