@@ -5,7 +5,7 @@ body {
 }
 
 .bela-table {
-    top: 10%;
+    top: 300px;
     left: 300px;
     width: 700px;
     height: 600px;
@@ -53,20 +53,6 @@ body {
     left: 50%;
     transform: translateX(-50%);
 }
-
-.dealer-chip {
-    position: absolute;
-    height: 10px;
-    width: 10px;
-    background-color: dodgerblue;
-    border-radius: 50%;
-    border: 5px black;
-    font-size: 5px;
-    display: flex;
-    justify-content: center;
-    color: black;
-}
-
 
 .player:nth-child(1) {
     top: 0;
@@ -123,28 +109,27 @@ body {
 }
 
 .name-box.top {
-    top: 10%;
-    left: 50%;
+    top: 300px;
+    left: 650px;
     transform: translateX(-50%);
 }
 
 .name-box.right {
-    top: 50%;
-    right: 10%;
-    left: calc(100% + 20px);
+    top: 600px;
+    left: 1000px;
     transform: translateY(-50%);
     writing-mode: vertical-lr;
 }
 
 .name-box.bottom {
-    bottom: 10%;
-    left: 50%;
+    bottom: 900px;
+    left: 650px;
     transform: translateX(-50%);
 }
 
 .name-box.left {
-    top: 50%;
-    left: 10%;
+    top: 600px;
+    left: 300px;
     transform: translateY(-50%) rotate(180deg);
 }
 
@@ -190,6 +175,7 @@ body {
     border-radius: 5px;
     font-size: 16px;
 }
+
 
 td {
     width: 100px; /* Set the width */
