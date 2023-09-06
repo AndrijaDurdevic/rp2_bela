@@ -492,25 +492,25 @@ function getZvanja() {
     });
 }
 
-function getKarteNaStolu() {
-    return new Promise(function (resolve, reject) {
-        $.ajax({
-            url: "index.php?rt=game/getKarteNaStolu",
-            data: {},
-            method: "POST",
-            dataType: "json",
-            success: function (response) {
-                console.log("Iz getKarteNaStolu: "+response.object);
-                karte_stol = response.object;
-                resolve(); // Resolve the promise to indicate success
-            },
-            error: function (xhr, status, error) {
-                console.log("greska u getKarteNaStolu");
-                reject(error); // Reject the promise if there's an error
-            }
-        });
-    });
-}
+// function getKarteNaStolu() {
+//     return new Promise(function (resolve, reject) {
+//         $.ajax({
+//             url: "index.php?rt=game/getKarteNaStolu",
+//             data: {},
+//             method: "POST",
+//             dataType: "json",
+//             success: function (response) {
+//                 console.log("Iz getKarteNaStolu: "+response.object);
+//                 karte_stol = response.object;
+//                 resolve(); // Resolve the promise to indicate success
+//             },
+//             error: function (xhr, status, error) {
+//                 console.log("greska u getKarteNaStolu");
+//                 reject(error); // Reject the promise if there's an error
+//             }
+//         });
+//     });
+// }
 
 function getHand() {
     return new Promise(function (resolve, reject) {
@@ -520,7 +520,7 @@ function getHand() {
             method: "POST",
             dataType: "json",
             success: function (response) {
-                console.log("Iz getKarteNaStolu: "+response.object);
+                console.log("Iz getHand: "+response.object);
                 karte_igrac = response.object;
                 resolve(); // Resolve the promise to indicate success
             },
@@ -802,7 +802,7 @@ function waitPotez() {
                     //get faza
                     init().then(function () {
                         displayCardsOnTable();  //ANIMACIJA
-                        getKarteNaStolu();
+                        // getKarteNaStolu();
                         displayCardsInHand();
                         waitPotez();
                     }).catch(function (error) {
@@ -818,7 +818,7 @@ function waitPotez() {
                         console.log("misli da je vec karta na stolu");
                         init().then(function () {
                             displayCardsOnTable();//ANIMACIJA
-                            getKarteNaStolu();
+                            // getKarteNaStolu();
                             displayCardsInHand();
                             zavrsiKrug();
                         }).catch(function (error) {
@@ -830,7 +830,7 @@ function waitPotez() {
                     else {
                         init().then(function () {
                             displayCardsOnTable();   //ANIMACIJA
-                            getKarteNaStolu();
+                            // getKarteNaStolu();
                             displayCardsInHand();
                             pickCard(); //display hands ima samo ispisivanje karata, ovdje se napravi da se neka moze kliknuti
                         }).catch(function (error) {
