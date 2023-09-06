@@ -219,7 +219,7 @@ class Igra implements JsonSerializable{
             $st = $db->prepare('UPDATE games SET imena_igraca = :imena_igraca WHERE id = :id');
             $st->execute(array('imena_igraca' => $j_imena_igraca, 'id' => $this->id));
         } catch (PDOException $e) {
-            exit("PDO error [update lobby]: " . $e->getMessage());
+            exit("PDO error [update games]: " . $e->getMessage());
         }
 
         return true;
@@ -305,7 +305,7 @@ class Igra implements JsonSerializable{
                 for($j = $i; $j < 3; $j++){
                     $igraci[$j] = $igraci[$j + 1];
                 }
-                $igraci[4] = '-';
+                $igraci[3] = '-';
                 break;
             }
         }
