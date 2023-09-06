@@ -489,7 +489,7 @@ function getKarteNaStolu() {
             method: "POST",
             dataType: "json",
             success: function (response) {
-                console.log(response.object);
+                console.log("Iz getKarteNaStolu: "+response.object);
                 karte_stol = response.object;
                 resolve(); // Resolve the promise to indicate success
             },
@@ -508,7 +508,7 @@ function getHand() {
             method: "POST",
             dataType: "json",
             success: function (response) {
-                console.log(response.object);
+                console.log("Iz getKarteNaStolu: "+response.object);
                 karte_igrac = response.object;
                 resolve(); // Resolve the promise to indicate success
             },
@@ -520,7 +520,7 @@ function getHand() {
 }
 
 function init() {
-    new Promise(function (resolve, reject) {
+    return new Promise(function (resolve, reject) {
         $.ajax({
             url: "index.php?rt=game/initGame",
             data: {},
@@ -597,7 +597,6 @@ function DEBUGprintNumbers() {
     }
     addRow("zvanja:", zvanja);
     addRow("index_igraca:", index_igraca);
-    console.log(karte_stol);
 }
 
 function DEBUGprintCardsOnTable() {
@@ -635,7 +634,7 @@ function playDjeljenje() {
             waitForAdut();
             break;
         case 3:
-            console.log(karte_igrac);
+            console.log("iz playDjeljenje: " + karte_igrac);
             //napravi animaciju talona?
             console.log("faza 3 prikazi 8 karata");
             displayCardsInHand();
@@ -948,7 +947,6 @@ $(document).ready(function () {
     init().then(function () {
         displayPlayerNames();
         displayCardsOnTable();
-        console.log(karte_igrac);
         displayCardsInHand();
         playDjeljenje();
     }).catch(function (error) {
