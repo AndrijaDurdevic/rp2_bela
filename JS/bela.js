@@ -934,6 +934,7 @@ function odigrajBela() {
 function displayAdut() {
     let img = document.createElement('img');
     img.src = adut;
+    console.log(adut);
     img.style.width = "50px";
     img.style.height = "50px";
     let razilka = na_zvanju - index_igraca;
