@@ -407,7 +407,7 @@ class Dijeljenje implements JsonSerializable{
         }
     }
 
-    static function setAdut($id, $adut) {
+    static function setAdut($id, $username, $adut) {
         // try {
         //     $db = DB::getConnection();
         //     $st = $db->prepare('SELECT karte_0, karte_1, karte_2, karte_3 FROM games WHERE id=:id');
@@ -432,11 +432,31 @@ class Dijeljenje implements JsonSerializable{
         // $karte[0] = $row['karte_0'];
         // $karte[2] = $row['karte_2'];
         // $karte[3] = $row['karte_3'];
-    
+
+
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('UPDATE games SET adut = :adut, na_potezu = (mjesa + 1) % 4, faza = 3 WHERE id = :id');
-            $st->execute(array('adut' => $adut, 'id' => $id));
+            $st = $db->prepare('SELECT imena_igraca FROM games WHERE id=:id');
+            $st->execute(array('id' => $id));
+        } catch (PDOException $e) {
+            exit('PDO error ' . $e->getMessage());
+        }
+    
+        $row = $st->fetch();
+        if ($row === false) {
+            return null;
+        }
+        $imena_igraca = json_decode($row['imena_igraca']);
+        $na_zvanju = 0;
+        for($na_zvanju = 0; $na_zvanju < 4; $na_zvanju++){
+            if($imena_igraca[$na_zvanju] == $username){
+                break;
+            }
+        }
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('UPDATE games SET adut = :adut, na_potezu = (mjesa + 1) % 4, faza = 3, na_zvanju =: na_zvanju WHERE id = :id');
+            $st->execute(array('adut' => $adut, 'id' => $id, 'na_zvanju' => $na_zvanju));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
         }

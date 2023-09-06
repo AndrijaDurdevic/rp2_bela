@@ -166,7 +166,7 @@ class GameController
         //$igra = new Igra(-1, -1, -1, -1, $_SESSION['id']);
         if($adut != '-'){
         //ako je pozvan adut azuriraj na_redu = mjesa+1, faza = faza+1, adut = :adut
-            Dijeljenje::setAdut($_SESSION['id'], $adut);
+            Dijeljenje::setAdut($_SESSION['id'], $_SESSION['username'], $adut);
             $message = sprintf("postavio adut ".$adut);
             echo json_encode(new Message(null, $message));
         }

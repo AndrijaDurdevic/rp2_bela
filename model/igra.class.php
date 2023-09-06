@@ -51,6 +51,7 @@ class Igra implements JsonSerializable{
             $j_game_type = 1; //1 - public, 0 - private
             $j_mjesa = 0; //mjesa(int)
             $j_auzmes = 0; //auzmes(int)
+            $j_na_zvanju = 0; //na_zvanju(int)
             $j_adut = '-';
             $j_imena_igraca = json_encode($this->imena_igraca);  //imena(array string)
             $j_rezultat_igre = json_encode($this->rezultat);    //rezultat(array int)
@@ -79,9 +80,9 @@ class Igra implements JsonSerializable{
             try
             {
                 $db = DB::getConnection();
-                $st = $db->prepare( 'INSERT INTO games (id, faza, game_type, dupla, max_bodova, max_pobjeda, na_potezu, mjesa, auzmes, adut, imena_igraca, rezultat_igre, rezultat_partije, rezultat_djeljenja, zvanja, karte_na_stolu, karte_0, karte_1, karte_2, karte_3) VALUES (:id, :faza, :game_type, :dupla, :max_bodova, :max_pobjeda, :na_potezu, :mjesa, :auzmes, :adut, :imena_igraca, :rezultat_igre, :rezultat_partije, :rezultat_djeljenja, :zvanja, :karte_na_stolu, :karte_0, :karte_1, :karte_2, :karte_3)' );
+                $st = $db->prepare( 'INSERT INTO games (id, faza, game_type, dupla, max_bodova, max_pobjeda, na_potezu, mjesa, auzmes, na_zvanju, adut, imena_igraca, rezultat_igre, rezultat_partije, rezultat_djeljenja, zvanja, karte_na_stolu, karte_0, karte_1, karte_2, karte_3) VALUES (:id, :faza, :game_type, :dupla, :max_bodova, :max_pobjeda, :na_potezu, :mjesa, :auzmes, :na_zvanju, :adut, :imena_igraca, :rezultat_igre, :rezultat_partije, :rezultat_djeljenja, :zvanja, :karte_na_stolu, :karte_0, :karte_1, :karte_2, :karte_3)' );
 
-                $st->execute( array('id' => $j_id, 'faza'=>$j_faza, 'game_type'=>$j_game_type, 'dupla'=>$j_dupla, 'max_bodova'=>$j_max_bodova, 'max_pobjeda'=>$j_max_pobjeda, 'na_potezu' => $j_na_potezu, 'mjesa' => $j_mjesa, 'auzmes' => $j_auzmes, 'adut' => $j_adut, 'imena_igraca' => $j_imena_igraca, 'rezultat_igre' => $j_rezultat_igre, 'rezultat_partije' => $j_rezultat_partije, 'rezultat_djeljenja' => $j_rezultat_djeljenja, 'zvanja' => $j_zvanja, 'karte_na_stolu' => $j_karte_na_stolu, 'karte_0' => $j_karte_0, 'karte_1' => $j_karte_1, 'karte_2' => $j_karte_2, 'karte_3' => $j_karte_3) );
+                $st->execute( array('id' => $j_id, 'faza'=>$j_faza, 'game_type'=>$j_game_type, 'dupla'=>$j_dupla, 'max_bodova'=>$j_max_bodova, 'max_pobjeda'=>$j_max_pobjeda, 'na_potezu' => $j_na_potezu, 'mjesa' => $j_mjesa, 'auzmes' => $j_auzmes, 'na_zvanju' => $j_na_zvanju, 'adut' => $j_adut, 'imena_igraca' => $j_imena_igraca, 'rezultat_igre' => $j_rezultat_igre, 'rezultat_partije' => $j_rezultat_partije, 'rezultat_djeljenja' => $j_rezultat_djeljenja, 'zvanja' => $j_zvanja, 'karte_na_stolu' => $j_karte_na_stolu, 'karte_0' => $j_karte_0, 'karte_1' => $j_karte_1, 'karte_2' => $j_karte_2, 'karte_3' => $j_karte_3) );
             }
             catch( PDOException $e ) { exit( "PDO error [games]: " . $e->getMessage() ); }
 

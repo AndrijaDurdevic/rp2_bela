@@ -70,6 +70,7 @@ try
 		'na_potezu int NOT NULL,' .
 		'mjesa int NOT NULL,' .
 		'auzmes int NOT NULL,' .
+		'na_zvanju int NOT NULL,' .
 		'adut varchar(1) NOT NULL,' .
 		'imena_igraca varchar(1000) NOT NULL,' .
 		'rezultat_igre varchar(500) NOT NULL,' .
@@ -80,9 +81,7 @@ try
 		'karte_0 varchar(5000) NOT NULL,' .
 		'karte_1 varchar(500) NOT NULL,' .
 		'karte_2 varchar(500) NOT NULL,' .
-		'karte_3 varchar(500) NOT NULL,'.
-        'auzmis int NOT NULL,' .
-        'igrac_koji_je_zvao int NOT NOT)'
+		'karte_3 varchar(500) NOT NULL)'
 	);
 	//vidi kak se koristi i jel ima smisla izvadit na_potezu
 	//javno stanje ima atribute:
