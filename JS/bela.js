@@ -579,8 +579,22 @@ function clearNodeChildren (node) {
 
 function displaySelectedAdut (){
     if (adut != null){
+        index_igraca_koji_zove = 1;
+        index_igraca = 3;
         let razlika = index_igraca_koji_zove - index_igraca;
-        let igracKojiZove = document.getElementById();
+        if (razlika = 0) {
+            let igracKojiZove = document.getElementById('you');
+        }
+        if (razlika = (-1 || 3)) {
+            let igracKojiZove = document.getElementById('enemy-lt');
+        }
+        if (razlika = (1 || -3)) {
+            let igracKojiZove = document.getElementById('enemy-rt');
+        }
+        if (razlika = (-2 || 2)) {
+            let igracKojiZove = document.getElementById('ally');
+        }
+        igracKojiZove.appendChild()
     }
 }
 
@@ -618,10 +632,6 @@ function DEBUGprintNumbers() {
     }
     addRow("zvanja:", zvanja);
     addRow("index_igraca:", index_igraca);
-}
-
-function DEBUGprintCardsOnTable() {
-
 }
 
 
