@@ -35,6 +35,8 @@ var karte_igrac = [];
 var zvanja;
 var index_igraca;
 var username;
+var auzmis;
+var index_igraca_koji_zove;
 
 function removeNodeChildren (node){
     while (node.firstChild){
@@ -560,6 +562,13 @@ function init() {
 function clearNodeChildren (node) {
     while (node.firstChild) {
         node.removeChild(node.firstChild);
+    }
+}
+
+function displaySelectedAdut (){
+    if (adut != null){
+        let razlika = index_igraca_koji_zove - index_igraca;
+        let igracKojiZove = document.getElementById();
     }
 }
 
