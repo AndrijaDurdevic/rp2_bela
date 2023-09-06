@@ -40,12 +40,13 @@ var na_zvanju;
 var index_igraca_koji_zove;
 
 function removeNodeChildren(node) {
-    const children = node.children;
-    for (let i = 0; i < children.length; i++) {
-        if (children[i] == null) continue;
-        node.removeChild(children[i]);
+    if (node.hasChildNodes()) {
+        const children = node.children;
+        for (let i = 0; i < children.length; i++) {
+            if (children[i] == null) continue;
+            node.removeChild(children[i]);
+        }
     }
-
 }
 
 //analogon ovom je valjda dohvati vlastite karte s baze
