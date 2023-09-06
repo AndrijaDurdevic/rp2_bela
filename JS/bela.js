@@ -767,6 +767,7 @@ function waitPotez() {
                         //skupiKarte();   //ANIMACIJA
                         playDjeljenje();
                     }).catch(function (error) {
+                        console.log("greska u waitPotez");
                         console.error(error);
                     });
                 }
@@ -848,6 +849,7 @@ function waitForAdut() {
                 resolve(); // Resolve the promise to indicate success
             },
             error: function (xhr, status, error) {
+                console.log("greska u waitForAdut");
                 reject(error); // Reject the promise if there's an error
             }
         });
