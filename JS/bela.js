@@ -208,8 +208,6 @@ function displayCardsInHand() {
         if (karte_stol[(index_igraca + 3) % 4] != null) duljina_gore = karte_igrac.length - 1;
         else duljina_lijevo = karte_igrac.length;
     }
-
-
     //ovi forovi su za ostale igrace
     for (let i = 0; i < duljina_lijevo; i++) {
         let img = document.createElement("img");
