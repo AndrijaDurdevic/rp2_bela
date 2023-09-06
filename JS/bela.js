@@ -35,7 +35,8 @@ var karte_igrac = [];
 var zvanja;
 var index_igraca;
 var username;
-var auzmis;
+var auzmes;
+var na_zvanju;
 var index_igraca_koji_zove;
 
 function removeNodeChildren (node){
@@ -558,6 +559,8 @@ function init() {
                 karte_stol = response.object['karte_stol'];
                 karte_igrac = response.object['karte_igrac'];
                 username = response.object['username'];
+                auzmes = response.object['auzmes'];
+                na_zvanju = response.object['na_zvanju'];
 
                 for (index_igraca = 0; index_igraca < 4; index_igraca++) {
                     if (imena_igraca[index_igraca] == username) break;
