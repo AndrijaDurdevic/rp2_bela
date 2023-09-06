@@ -4,4 +4,6 @@
     height: 10%;
     background-color: red;
     color: #fff;
+    position: fixed;
+    bottom: 0;
 }
