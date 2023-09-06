@@ -40,6 +40,7 @@ var index_igraca_koji_zove;
 
 function removeNodeChildren (node){
     while (node.firstChild){
+        if (node.firstChild == null) continue;
         node.removeChild(node.firstChild);
     }
 }
