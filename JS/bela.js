@@ -62,10 +62,10 @@ function clearCardsOnTable() {
     let right = document.getElementById('right');
     let bot = document.getElementById('bot');
 
-    removeNodeChildren(top);
-    removeNodeChildren(left);
-    removeNodeChildren(right);
-    removeNodeChildren(bot);
+    if(top != null) removeNodeChildren(top);
+    if(left != null) removeNodeChildren(left);
+    if(right != null) removeNodeChildren(right);
+    if(bot != null) removeNodeChildren(bot);
 }
 var cardsSet = false;
 function displayCardsOnTable() {
@@ -83,18 +83,18 @@ function displayCardsOnTable() {
             let img = document.createElement("img");
             img.src = "images/" + karte_stol[i]['slika'];
             if (i == index_igraca) {
-                bot.appendChild(img);
+                if(bot != null) bot.appendChild(img);
             }
             if (i == (index_igraca + 1) % 4) {
                 img.style.transform = `rotate(90deg)`;
-                right.appendChild(img);
+                if(right != null) right.appendChild(img);
             }
             if (i == (index_igraca + 2) % 4) {
-                top.appendChild(img);
+                if(top != null) top.appendChild(img);
             }
             if (i == (index_igraca + 3) % 4) {
                 img.style.transform = `rotate(90deg)`;
-                left.appendChild(img);
+                if(left != null) left.appendChild(img);
             }
         }
     }
