@@ -3,6 +3,7 @@ body {
     background-color: #006400;
     margin: 0;
     font-family: "Lato", sans-serif;
+    height: 100%;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
