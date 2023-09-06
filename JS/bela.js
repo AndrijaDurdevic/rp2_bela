@@ -67,9 +67,10 @@ function clearCardsOnTable() {
     removeNodeChildren(right);
     removeNodeChildren(bot);
 }
-
+var cardsSet = false;
 function displayCardsOnTable() {
-    clearCardsOnTable();
+    if(cardsSet) clearCardsOnTable();
+    else cardsSet = true;
 
     let top = document.getElementById('top');
     let left = document.getElementById('left');
