@@ -42,8 +42,8 @@ function removeNodeChildren (node){
     if (node.hasChildNodes()){
         const children = node.children;
         for (let i = 0; i < children.length; i++) {
-            if (node.firstChild == null) continue;
-            node.removeChild(node.firstChild);
+            if (children[i] == null) continue;
+            node.removeChild(children[i]);
         }
     }
 }
