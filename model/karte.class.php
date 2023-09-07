@@ -164,7 +164,13 @@ class Karte implements JsonSerializable {
                         }
                     }
                 }
-            }            
+            }   
+            //nema ni decka ni devetke 
+            for($i = 0; $i < 4; $i++){
+                if($karte_na_stolu[$i]['slika'] == $groupedKarte[$adut][0]['slika']){
+                    return $i;
+                }
+            }        
         }
         else{
             //trazena karta je prva poredana u toj boji
