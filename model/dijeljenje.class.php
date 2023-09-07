@@ -435,13 +435,11 @@ class Dijeljenje implements JsonSerializable{
             }
         }
 
-        //sortiraj karte prema adutu
         $karte_0 = json_decode($row['karte_0'], true);
         $karte_1 = json_decode($row['karte_1'], true);
         $karte_2 = json_decode($row['karte_2'], true);
         $karte_3 = json_decode($row['karte_3'], true);
-        //TODO ispisati kako izgleda karta_0 npr
-        //var_dump($karte_0);
+        //sortiraj karte prema adutu
         $j_karte_0 = json_encode(Karte::resortCardsInHand($karte_0, $adut));
         $j_karte_1 = json_encode(Karte::resortCardsInHand($karte_1, $adut));
         $j_karte_2 = json_encode(Karte::resortCardsInHand($karte_2, $adut));
@@ -500,23 +498,38 @@ class Dijeljenje implements JsonSerializable{
     }
     static function endDealing($id) {
         try {
+            $db = DB::getConnection();
+            $st = $db->prepare('SELECT karte_na_stolu, adut, rezultat_djeljenja, na_potezu FROM games WHERE id=:id');
+            $st->execute(array('id' => $id));
+        } catch (PDOException $e) {
+            exit('PDO error ' . $e->getMessage());
+        }
+    
+        //nadi tko je pozvao
+        $row = $st->fetch();
+        if ($row === false) {
+            return null;
+        }
+        $najjaca_karta_index = Karte::findStrongestCard(json_decode($row['karte_na_stolu'], true), $row['adut'], $row['na_potezu']);
+        $tim_najjaceg = $najjaca_karta_index % 2;
+        //sad znamo ko je bacio najjacu kartu, treba jos i izbrojat karte
+        $points = Karte::countCards(json_decode($row['karte_na_stolu'], true), $row['adut']);
+
+        //sad mozemo dobrom timu pribrojati bodove
+        $rezultat_djeljenja = json_decode($row['rezultat_djeljenja']);
+        $rezultat_djeljenja[$tim_najjaceg] += $points; 
+        $rezultat_djeljenja = json_encode($rezultat_djeljenja);
+
+        try {
             $karte_na_stolu = json_encode(array_fill(0, 4, null));
             $db = DB::getConnection();
-            //ovo poziva onaj koj je prvi bacio kartu znaci sljedeci je sljedeci prvi
-            $st = $db->prepare('UPDATE games SET na_potezu = (na_potezu + 2) % 4, mjesa = (mjesa + 1) % 4, faza = 5, karte_na_stolu = :karte_na_stolu WHERE id = :id');
-            $st->execute(array('id' => $id, 'karte_na_stolu' => $karte_na_stolu));
+            $st = $db->prepare('UPDATE games SET na_potezu = (na_potezu + 2) % 4, mjesa = (mjesa + 1) % 4, faza = 5; karte_na_stolu = :karte_na_stolu, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
+            $st->execute(array('id' => $id, 'karte_na_stolu' => $karte_na_stolu, 'rezultat_djeljenja' => $rezultat_djeljenja, 'na_potezu' => $najjaca_karta_index));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
         }
     }
     static function endCircle($id) {
-        //TODO prodi po svim kartama na stolu, saznaj koja je najjaca karta i azuriraj bazu primjereno
-        //dohvati iz baze: karte sa stola, rezultat dijeljenja, adut
-
-        //kontaktiraj bazu, saznaj karte na stolu, poredaj ih(kopiju), saznaj tko je bacio najjacu kartu
-        //ako ima aduta gledaj najjaci adut, ako nema pogledaj koja je najjaca u boji dna
-        //
-
         try {
             $db = DB::getConnection();
             $st = $db->prepare('SELECT karte_na_stolu, adut, rezultat_djeljenja, na_potezu FROM games WHERE id=:id');
@@ -543,8 +556,6 @@ class Dijeljenje implements JsonSerializable{
         try {
             $karte_na_stolu = json_encode(array_fill(0, 4, null));
             $db = DB::getConnection();
-            //ovo poziva onaj koj je prvi bacio kartu znaci sljedeci je sljedeci prvi
-            //zapravo mjesa se ne mjenja a na potezu je onaj tko je pobjedio
             $st = $db->prepare('UPDATE games SET na_potezu = :na_potezu, karte_na_stolu = :karte_na_stolu, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
             $st->execute(array('id' => $id, 'karte_na_stolu' => $karte_na_stolu, 'rezultat_djeljenja' => $rezultat_djeljenja, 'na_potezu' => $najjaca_karta_index));
         } catch (PDOException $e) {
