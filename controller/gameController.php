@@ -204,7 +204,7 @@ class GameController
             Dijeljenje::endDealing($_SESSION['id']);
         }
         else{
-            Dijeljenje::endCircle($_SESSION['id']);
+            Dijeljenje::endDealing($_SESSION['id']);
         }
         $message = sprintf("skupili karte sa stola");
         echo json_encode(new Message(null, $message));
