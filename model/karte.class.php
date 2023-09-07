@@ -138,6 +138,18 @@ class Karte implements JsonSerializable {
             if ($boja == $adut && isset($groupedKarte[$boja])) {
                 //najjaca karta je na indeksu 0
                 usort($groupedKarte[$boja], function ($a, $b) {
+                    if($b['vrijednost'] == 3){
+                        if($a['vrijednost'] != 7){
+                            return -1;
+                        }
+                        else return 1;
+                    }
+                    if($a['vrijednost'] == 3){
+                        if($b['vrijednost'] != 7){
+                            return -1;
+                        }
+                        else return 1;
+                    }
                     return $b['vrijednost'] - $a['vrijednost'];
                 });
             }
