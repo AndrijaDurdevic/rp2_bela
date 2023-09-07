@@ -959,13 +959,13 @@ function displayAdut() {
     if (razlika == 0) {
         playerAdut = document.getElementById('you');
     }
-    if (razlika == -1 || razilka == 3) {
+    if (razlika == -1 || razlika == 3) {
         playerAdut = document.getElementById('enemy-lt');
     }
-    if (razlika == -3 || razilka == 1) {
+    if (razlika == -3 || razlika == 1) {
         playerAdut = document.getElementById('enemy-rt');
     }
-    if (razlika == -2 || razilka == 2) {
+    if (razlika == -2 || razlika == 2) {
         playerAdut = document.getElementById('ally-name');
     }
     playerAdut.appendChild(img);
