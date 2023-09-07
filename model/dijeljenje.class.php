@@ -518,6 +518,8 @@ class Dijeljenje implements JsonSerializable{
         //sad mozemo dobrom timu pribrojati bodove
         $rezultat_djeljenja = json_decode($row['rezultat_djeljenja']);
         $rezultat_djeljenja[$tim_najjaceg] += $points; 
+        //zadnji stih +10
+        $rezultat_djeljenja[$tim_najjaceg] += 10; 
         $rezultat_djeljenja = json_encode($rezultat_djeljenja);
 
         try {

@@ -150,54 +150,54 @@ class Karte implements JsonSerializable {
                     //     }
                     //     else return 1;
                     // }
-                    return $b['vrijednost'] - $a['vrijednost'];
+                    return $a['vrijednost'] - $b['vrijednost'];
                 });
             }
         }
-        //TODO: somehow display these values !
-        foreach($groupedKarte as $boja){
-            foreach($boja as $karta){
-                echo "<p>karta: " . $karta['slika'] . "</p>";
-            }
-        }
+        // //TODO: somehow display these values !
+        // foreach($groupedKarte as $boja){
+        //     foreach($boja as $karta){
+        //         echo "<p>karta: " . $karta['slika'] . "</p>";
+        //     }
+        // }
         //ako ima aduta nadi najjaci i vrati indeks na kojem se nalazi
-        if(isset($groupedKarte[$adut])){
-            //provjeri jel ima decka(vrijednost 4), ako ne provjeri ima li devetke(vrijednost 2)
-            foreach ($groupedKarte[$adut] as $karta) {
-                if($karta['vrijednost'] == 4){
-                    //nasli smo kartu
-                    for($i = 0; $i < 4; $i++){
-                        if($karte_na_stolu[$i]['slika'] == $karta['slika']){
-                            return $i;
-                        }
-                    }
-                }
-            }
-            foreach ($groupedKarte[$adut] as $karta) {
-                if($karta['vrijednost'] == 2){
-                    //nasli smo kartu
-                    for($i = 0; $i < 4; $i++){
-                        if($karte_na_stolu[$i]['slika'] == $karta['slika']){
-                            return $i;
-                        }
-                    }
-                }
-            }   
-            //nema ni decka ni devetke 
-            for($i = 0; $i < 4; $i++){
-                if($karte_na_stolu[$i]['slika'] == $groupedKarte[$adut][0]['slika']){
-                    return $i;
-                }
-            }        
-        }
-        else{
+        // if(isset($groupedKarte[$adut])){
+        //     //provjeri jel ima decka(vrijednost 4), ako ne provjeri ima li devetke(vrijednost 2)
+        //     foreach ($groupedKarte[$adut] as $karta) {
+        //         if($karta['vrijednost'] == 4){
+        //             //nasli smo kartu
+        //             for($i = 0; $i < 4; $i++){
+        //                 if($karte_na_stolu[$i]['slika'] == $karta['slika']){
+        //                     return $i;
+        //                 }
+        //             }
+        //         }
+        //     }
+        //     foreach ($groupedKarte[$adut] as $karta) {
+        //         if($karta['vrijednost'] == 2){
+        //             //nasli smo kartu
+        //             for($i = 0; $i < 4; $i++){
+        //                 if($karte_na_stolu[$i]['slika'] == $karta['slika']){
+        //                     return $i;
+        //                 }
+        //             }
+        //         }
+        //     }   
+        //     //nema ni decka ni devetke 
+        //     for($i = 0; $i < 4; $i++){
+        //         if($karte_na_stolu[$i]['slika'] == $groupedKarte[$adut][0]['slika']){
+        //             return $i;
+        //         }
+        //     }        
+        // }
+        // else{
             //trazena karta je prva poredana u toj boji
             for($i = 0; $i < 4; $i++){
                 if($karte_na_stolu[$i]['slika'] == $groupedKarte[$karte_na_stolu[$na_potezu]['boja']][0]['slika']){
                     return $i;
                 }
             }
-        }
+        // }
     }
 
     public static function countCards($karte_na_stolu, $adut) {
