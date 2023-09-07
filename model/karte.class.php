@@ -156,7 +156,7 @@ class Karte implements JsonSerializable {
         }
         foreach($groupedKarte as $boja){
             foreach($boja as $karta){
-                echo "karta: " . $karta['slika'] . "\n";
+                echo "<p>karta: " . $karta['slika'] . "</p>";
             }
         }
         //ako ima aduta nadi najjaci i vrati indeks na kojem se nalazi
