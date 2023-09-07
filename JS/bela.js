@@ -668,10 +668,11 @@ function playDjeljenje() {
             console.log("iz playDjeljenje: " + karte_igrac);
             //napravi animaciju talona?
             console.log("faza 3 prikazi 8 karata");
-            displayCardsInHand();
             // displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
             //faza = 4;
             init().then(function () {
+                displayCardsInHand();
+                displayCardsOnTable();
                 waitPotez();
             }).catch(function (error) {
                 console.error(error);
@@ -681,7 +682,8 @@ function playDjeljenje() {
         case 4:
             //baci kartu
             console.log("faza 4, sljedeci krug");
-            displayCardsInHand();
+            // displayCardsOnTable();
+            // displayCardsInHand();
             waitPotez();
             break;
         // //ne treba nam faza koja krece novi krug jer se to sve radi u backendu
@@ -716,6 +718,7 @@ function updateAdut() {
                         displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
                         setTimeout(function () {
                         }, 3000);
+                        displayCardsInHand();
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u setPik");
@@ -734,6 +737,9 @@ function updateAdut() {
                     console.log(response.message);
                     init().then(function () {
                         displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        setTimeout(function () {
+                        }, 3000);
+                        displayCardsInHand();
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u setKaro");
@@ -752,6 +758,9 @@ function updateAdut() {
                     console.log(response.message);
                     init().then(function () {
                         displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        setTimeout(function () {
+                        }, 3000);
+                        displayCardsInHand();
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u setTref");
@@ -770,6 +779,9 @@ function updateAdut() {
                     console.log(response.message);
                     init().then(function () {
                         displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        setTimeout(function () {
+                        }, 3000);
+                        displayCardsInHand();
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u herc");
@@ -804,7 +816,8 @@ function waitPotez() {
                 if (response.object['faza'] != faza) {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
-                        //skupiKarte();   //ANIMACIJA
+                        displayCardsOnTable();
+                        displayCardsInHand();
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u liniji 794");
@@ -817,8 +830,7 @@ function waitPotez() {
                     //netko je bacio kartu
                     //get faza
                     init().then(function () {
-                        displayCardsOnTable();  //ANIMACIJA
-                        // getKarteNaStolu();
+                        displayCardsOnTable();
                         displayCardsInHand();
                         waitPotez();
                     }).catch(function (error) {
@@ -833,8 +845,7 @@ function waitPotez() {
                     if (response.object['karte_na_stolu'][index_igraca] !== null) {
                         console.log("misli da je vec karta na stolu");
                         init().then(function () {
-                            displayCardsOnTable();//ANIMACIJA
-                            // getKarteNaStolu();
+                            displayCardsOnTable();
                             displayCardsInHand();
                             zavrsiKrug();
                         }).catch(function (error) {
@@ -845,8 +856,7 @@ function waitPotez() {
                     //baci kartu
                     else {
                         init().then(function () {
-                            displayCardsOnTable();   //ANIMACIJA
-                            // getKarteNaStolu();
+                            displayCardsOnTable();
                             displayCardsInHand();
                             pickCard(); //display hands ima samo ispisivanje karata, ovdje se napravi da se neka moze kliknuti
                         }).catch(function (error) {
@@ -909,10 +919,12 @@ function zavrsiKrug() {
         dataType: "json",
         success: function (response) {
             console.log(response.message);
+            displayCardsOnTable();
+            setTimeout(function () {
+            }, 3000);
             init().then(function () {
-                displayCardsOnTable()
-                //ovo treba bit prije inita ako zelimo doc do informacija sta je baceno
-                //skupiKarte();   //ANIMACIJA
+                displayCardsOnTable();
+                displayCardsInHand();
                 playDjeljenje();
             }).catch(function (error) {
                 console.error(error);
