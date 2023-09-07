@@ -81,7 +81,132 @@ class Karte implements JsonSerializable {
         return $poslozeneKarte;
     }
     
+    //poslozi karte u nakon biranja aduta
+    public static function resortCardsInHand($karte, $adut) {
+        $groupedKarte = [];
+        $poslozeneKarte = [];
     
+        //grupiraj po boji
+        foreach ($karte as $karta) {
+            $boja = $karta['boja'];
+            if (!isset($groupedKarte[$boja])) {
+                $groupedKarte[$boja] = [];
+            }
+            $groupedKarte[$boja][] = $karta;
+        }
+    
+        $boje = ['t', 'k', 'h', 'p']; // Possible values for boja attribute
+        
+        //prvo istakni i poslozi adut(mozda bi trebalo prvo ostale karte i tek onda adut)
+        foreach ($boje as $boja) {
+            if ($adut != '-' && $boja == $adut && isset($groupedKarte[$boja])) {
+                usort($groupedKarte[$boja], function ($a, $b) {
+                    return $a['vrijednost'] - $b['vrijednost'];
+                });
+                $poslozeneKarte = array_merge($poslozeneKarte, $groupedKarte[$boja]);
+            }
+        }
+    
+        //onda prodi po ostalim bojama, dodaj ih i poslozi
+        foreach ($boje as $boja) {
+            if ($boja != $adut && isset($groupedKarte[$boja])) {
+                usort($groupedKarte[$boja], function ($a, $b) {
+                    return $a['vrijednost'] - $b['vrijednost'];
+                });
+                $poslozeneKarte = array_merge($poslozeneKarte, $groupedKarte[$boja]);
+            }
+        }
+    
+        return $poslozeneKarte;
+    }
+
+    public static function findStrongestCard($karte_na_stolu, $adut) {
+        $groupedKarte = [];    
+        //grupiraj po boji
+        foreach ($karte_na_stolu as $karta) {
+            $boja = $karta['boja'];
+            if (!isset($groupedKarte[$boja])) {
+                $groupedKarte[$boja] = [];
+            }
+            $groupedKarte[$boja][] = $karta;
+        }
+    
+        $boje = ['t', 'k', 'h', 'p']; // Possible values for boja attribute
+        
+        //prvo istakni i poslozi adut(mozda bi trebalo prvo ostale karte i tek onda adut)
+        foreach ($boje as $boja) {
+            if ($boja == $adut && isset($groupedKarte[$boja])) {
+                //najjaca karta je na indeksu 0
+                usort($groupedKarte[$boja], function ($a, $b) {
+                    return $b['vrijednost'] - $a['vrijednost'];
+                });
+            }
+        }
+        //ako ima aduta nadi najjaci i vrati indeks na kojem se nalazi
+        if(isset($groupedKarte[$adut])){
+            //provjeri jel ima decka(vrijednost 4), ako ne provjeri ima li devetke(vrijednost 2)
+            foreach ($groupedKarte[$adut] as $karta) {
+                if($karta['vrijednost'] == 4){
+                    //nasli smo kartu
+                    for($i = 0; $i < 4; $i++){
+                        if($karte_na_stolu[$i]['slika'] == $karta['slika']){
+                            return $i;
+                        }
+                    }
+                }
+            }
+            foreach ($groupedKarte[$adut] as $karta) {
+                if($karta['vrijednost'] == 2){
+                    //nasli smo kartu
+                    for($i = 0; $i < 4; $i++){
+                        if($karte_na_stolu[$i]['slika'] == $karta['slika']){
+                            return $i;
+                        }
+                    }
+                }
+            }            
+        }
+        else{
+            //trazena karta je prva poredana u toj boji
+            for($i = 0; $i < 4; $i++){
+                if($karte_na_stolu[$i]['slika'] == $groupedKarte[$karte_na_stolu[0]['boja']][0]['slika']){
+                    return $i;
+                }
+            }
+        }
+    }
+
+    public static function countCards($karte_na_stolu, $adut) {
+        $count = 0;
+        foreach ($karte_na_stolu as $karta) {
+            switch ($karta['vrijednost']){
+                case 0:
+                    break;
+                case 1:
+                    break;
+                case 2:
+                    if($karta['boja'] == $adut) $count += 14;
+                    break;
+                case 3:
+                    $count += 10;
+                    break;
+                case 4:
+                    if($karta['boja'] == $adut) $count += 20;
+                    else $count += 2;
+                    break;
+                case 5:
+                    $count += 3;
+                    break;
+                case 6:
+                    $count += 4;
+                    break;
+                case 7:
+                    $count += 11;
+                    break;
+            }
+        }
+        return $count;
+    }
 
     //vjvr nece trebati:
     static function promjesaj($karte) {
