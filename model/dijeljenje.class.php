@@ -510,7 +510,7 @@ class Dijeljenje implements JsonSerializable{
         if ($row === false) {
             return null;
         }
-        $najjaca_karta_index = Karte::findStrongestCard(json_decode($row['karte_na_stolu'], true), $row['adut'], $row['na_potezu']);
+        $najjaca_karta_index = 3;//Karte::findStrongestCard(json_decode($row['karte_na_stolu'], true), $row['adut'], $row['na_potezu']);
         $tim_najjaceg = $najjaca_karta_index % 2;
         //sad znamo ko je bacio najjacu kartu, treba jos i izbrojat karte
         $points = Karte::countCards(json_decode($row['karte_na_stolu'], true), $row['adut']);
