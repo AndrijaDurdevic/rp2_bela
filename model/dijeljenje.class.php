@@ -375,7 +375,6 @@ class Dijeljenje implements JsonSerializable{
     static function dealCards($id, $karte) {
         $br_igraca = 4;
         $nacin_djeljenja = [3, 3, 2]; // prvo djelimo 3 karte pa 3 pa 2
-        $br_karata = 32; //ne treba brijem
         $igraci = array_fill(0, $br_igraca, []); // Initialize empty arrays for each player
     
         //dohvati ko je na redu / ko mjesa
@@ -391,13 +390,20 @@ class Dijeljenje implements JsonSerializable{
             }
         }
 
-        //postavi u bazu
-        $j_karte_0 = json_encode(Karte::sortCardsInHand($igraci[0], $adut));
-        $j_karte_1 = json_encode(Karte::sortCardsInHand($igraci[1], $adut));
-        $j_karte_2 = json_encode(Karte::sortCardsInHand($igraci[2], $adut));
-        $j_karte_3 = json_encode(Karte::sortCardsInHand($igraci[3], $adut));
+        // Sort only the first 6 cards in each player's hand
+        for ($i = 0; $i < $br_igraca; $i++) {
+            $sortedPart = array_slice($igraci[$i], 0, 6);
+            $sortedPart = Karte::sortCardsInHand($sortedPart, $adut);
+            $unsortedPart = array_slice($igraci[$i], 6);
+            $igraci[$i] = array_merge($sortedPart, $unsortedPart);
+        }
+        $j_karte_0 = json_encode($igraci[0]);
+        $j_karte_1 = json_encode($igraci[1]);
+        $j_karte_2 = json_encode($igraci[2]);
+        $j_karte_3 = json_encode($igraci[3]);
         //takoder prelazimo u sljedecu fazu(fazu 2 - podjeljeno 6 karata, zvanje)
 
+        //postavi u bazu
         try {
             $db = DB::getConnection();
             $st = $db->prepare('UPDATE games SET karte_0 = :karte_0, karte_1 = :karte_1, karte_2 = :karte_2, karte_3 = :karte_3, faza = 2 WHERE id = :id');
@@ -408,40 +414,15 @@ class Dijeljenje implements JsonSerializable{
     }
 
     static function setAdut($id, $username, $adut) {
-        // try {
-        //     $db = DB::getConnection();
-        //     $st = $db->prepare('SELECT karte_0, karte_1, karte_2, karte_3 FROM games WHERE id=:id');
-        //     $st->execute(array('id' => $id));
-        // } catch (PDOException $e) {
-        //     exit('PDO error ' . $e->getMessage());
-        // }
-    
-        // $row = $st->fetch();
-        // if ($row === false) {
-        //     return null;
-        // }
-    
-        // $karte = [];
-        // var_dump($row);
-        // $karte[0] = $row['karte_0'];
-
-        // $karte[1] = json_decode($row['karte_1']);
-        // // $karte[1] = Karte::posloziKarte($karte[1], $adut);
-        // $karte[1] = json_encode($karte[1]);
-    
-        // $karte[0] = $row['karte_0'];
-        // $karte[2] = $row['karte_2'];
-        // $karte[3] = $row['karte_3'];
-
-
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('SELECT imena_igraca FROM games WHERE id=:id');
+            $st = $db->prepare('SELECT imena_igraca, karte_0, karte_1, karte_2, karte_3 FROM games WHERE id=:id');
             $st->execute(array('id' => $id));
         } catch (PDOException $e) {
             exit('PDO error ' . $e->getMessage());
         }
     
+        //nadi tko je pozvao
         $row = $st->fetch();
         if ($row === false) {
             return null;
@@ -453,10 +434,23 @@ class Dijeljenje implements JsonSerializable{
                 break;
             }
         }
+
+        //sortiraj karte prema adutu
+        $karte_0 = json_decode($row['karte_0'], true);
+        $karte_1 = json_decode($row['karte_1'], true);
+        $karte_2 = json_decode($row['karte_2'], true);
+        $karte_3 = json_decode($row['karte_3'], true);
+        //TODO ispisati kako izgleda karta_0 npr
+        //var_dump($karte_0);
+        $j_karte_0 = json_encode(Karte::resortCardsInHand($karte_0, $adut));
+        $j_karte_1 = json_encode(Karte::resortCardsInHand($karte_1, $adut));
+        $j_karte_2 = json_encode(Karte::resortCardsInHand($karte_2, $adut));
+        $j_karte_3 = json_encode(Karte::resortCardsInHand($karte_3, $adut));
+
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('UPDATE games SET adut = :adut, na_potezu = (mjesa + 1) % 4, faza = 3, na_zvanju =:na_zvanju WHERE id = :id');
-            $st->execute(array('adut' => $adut, 'id' => $id, 'na_zvanju' => $na_zvanju));
+            $st = $db->prepare('UPDATE games SET adut = :adut, na_potezu = (mjesa + 1) % 4, faza = 3, na_zvanju = :na_zvanju, karte_0 = :karte_0, karte_1 = :karte_1, karte_2 = :karte_2, karte_3 =:karte_3 WHERE id = :id');
+            $st->execute(array('adut' => $adut, 'id' => $id, 'na_zvanju' => $na_zvanju, 'karte_0' => $j_karte_0, 'karte_1' => $j_karte_1, 'karte_2' => $j_karte_2, 'karte_3' => $j_karte_3));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
         }
@@ -518,14 +512,41 @@ class Dijeljenje implements JsonSerializable{
     static function endCircle($id) {
         //TODO prodi po svim kartama na stolu, saznaj koja je najjaca karta i azuriraj bazu primjereno
         //dohvati iz baze: karte sa stola, rezultat dijeljenja, adut
+
+        //kontaktiraj bazu, saznaj karte na stolu, poredaj ih(kopiju), saznaj tko je bacio najjacu kartu
+        //ako ima aduta gledaj najjaci adut, ako nema pogledaj koja je najjaca u boji dna
+        //
+
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('SELECT karte_na_stolu, adut, rezultat_djeljenja FROM games WHERE id=:id');
+            $st->execute(array('id' => $id));
+        } catch (PDOException $e) {
+            exit('PDO error ' . $e->getMessage());
+        }
+    
+        //nadi tko je pozvao
+        $row = $st->fetch();
+        if ($row === false) {
+            return null;
+        }
+        $najjaca_karta_index = Karte::findStrongestCard(json_decode($row['karte_na_stolu'], true), $row['adut']);
+        $tim_najjaceg = $najjaca_karta_index % 2;
+        //sad znamo ko je bacio najjacu kartu, treba jos i izbrojat karte
+        $points = Karte::countCards(json_decode($row['karte_na_stolu'], true), $row['adut']);
+
+        //sad mozemo dobrom timu pribrojati bodove
+        $rezultat_djeljenja = json_decode($row['rezultat_djeljenja']);
+        $rezultat_djeljenja[$tim_najjaceg] += $points; 
+        $rezultat_djeljenja = json_encode($rezultat_djeljenja);
+
         try {
             $karte_na_stolu = json_encode(array_fill(0, 4, null));
             $db = DB::getConnection();
             //ovo poziva onaj koj je prvi bacio kartu znaci sljedeci je sljedeci prvi
-            //TODO azurirat rezultat isto
             //zapravo mjesa se ne mjenja a na potezu je onaj tko je pobjedio
-            $st = $db->prepare('UPDATE games SET na_potezu = (na_potezu + 1) % 4, karte_na_stolu = :karte_na_stolu WHERE id = :id');
-            $st->execute(array('id' => $id, 'karte_na_stolu' => $karte_na_stolu));
+            $st = $db->prepare('UPDATE games SET na_potezu = :na_potezu, karte_na_stolu = :karte_na_stolu, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
+            $st->execute(array('id' => $id, 'karte_na_stolu' => $karte_na_stolu, 'rezultat_djeljenja' => $rezultat_djeljenja, 'na_potezu' => $najjaca_karta_index));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
         }
