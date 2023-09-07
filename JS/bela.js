@@ -919,9 +919,6 @@ function zavrsiKrug() {
         dataType: "json",
         success: function (response) {
             console.log(response.message);
-            displayCardsOnTable();
-            setTimeout(function () {
-            }, 3000);
             init().then(function () {
                 displayCardsOnTable();
                 displayCardsInHand();
