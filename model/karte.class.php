@@ -120,7 +120,7 @@ class Karte implements JsonSerializable {
         return $poslozeneKarte;
     }
 
-    public static function findStrongestCard($karte_na_stolu, $adut) {
+    public static function findStrongestCard($karte_na_stolu, $adut, $na_potezu) {
         $groupedKarte = [];    
         //grupiraj po boji
         foreach ($karte_na_stolu as $karta) {
@@ -175,7 +175,7 @@ class Karte implements JsonSerializable {
         else{
             //trazena karta je prva poredana u toj boji
             for($i = 0; $i < 4; $i++){
-                if($karte_na_stolu[$i]['slika'] == $groupedKarte[$karte_na_stolu[0]['boja']][0]['slika']){
+                if($karte_na_stolu[$i]['slika'] == $groupedKarte[$karte_na_stolu[$na_potezu]['boja']][0]['slika']){
                     return $i;
                 }
             }

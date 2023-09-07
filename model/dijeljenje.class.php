@@ -519,7 +519,7 @@ class Dijeljenje implements JsonSerializable{
 
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('SELECT karte_na_stolu, adut, rezultat_djeljenja FROM games WHERE id=:id');
+            $st = $db->prepare('SELECT karte_na_stolu, adut, rezultat_djeljenja, na_potezu FROM games WHERE id=:id');
             $st->execute(array('id' => $id));
         } catch (PDOException $e) {
             exit('PDO error ' . $e->getMessage());
@@ -530,7 +530,7 @@ class Dijeljenje implements JsonSerializable{
         if ($row === false) {
             return null;
         }
-        $najjaca_karta_index = Karte::findStrongestCard(json_decode($row['karte_na_stolu'], true), $row['adut']);
+        $najjaca_karta_index = Karte::findStrongestCard(json_decode($row['karte_na_stolu'], true), $row['adut'], $row['na_potezu']);
         $tim_najjaceg = $najjaca_karta_index % 2;
         //sad znamo ko je bacio najjacu kartu, treba jos i izbrojat karte
         $points = Karte::countCards(json_decode($row['karte_na_stolu'], true), $row['adut']);
