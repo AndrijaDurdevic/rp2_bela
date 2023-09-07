@@ -953,8 +953,8 @@ function displayAdut() {
     console.log(adut);
     img.style.width = "50px";
     img.style.height = "50px";
-    let razilka = 0;
-    console.log(razilka);
+    let razlika = 0;
+    console.log(razlika);
     let playerAdut;
     if (razlika == 0) {
         playerAdut = document.getElementById('you');
