@@ -150,7 +150,7 @@ class Karte implements JsonSerializable {
                     //     }
                     //     else return 1;
                     // }
-                    return $a['vrijednost'] - $b['vrijednost'];
+                    return $b['vrijednost'] - $a['vrijednost'];
                 });
             }
         }
@@ -193,6 +193,8 @@ class Karte implements JsonSerializable {
         // else{
             //trazena karta je prva poredana u toj boji
             for($i = 0; $i < 4; $i++){
+                //mozda se drugacije pristupa nultom elementu, vjvr ne
+                //if($karte_na_stolu[$i]['slika'] == (current($groupedKarte[$karte_na_stolu[$na_potezu]['boja']]))['slika']){
                 if($karte_na_stolu[$i]['slika'] == $groupedKarte[$karte_na_stolu[$na_potezu]['boja']][0]['slika']){
                     return $i;
                 }
