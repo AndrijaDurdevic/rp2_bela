@@ -157,12 +157,12 @@ class Karte implements JsonSerializable {
                 // });
             }
         }
-        // //TODO: somehow display these values !
-        // foreach($groupedKarte as $boja){
-        //     foreach($boja as $karta){
-        //         echo "<p>karta: " . $karta['slika'] . "</p>";
-        //     }
-        // }
+        //TODO: display these values !
+        foreach($groupedKarte as $boja){
+            foreach($boja as $karta){
+                echo "<p>karta: " . $karta['slika'] . "</p>";
+            }
+        }
         //ako ima aduta nadi najjaci i vrati indeks na kojem se nalazi
         // if(isset($groupedKarte[$adut])){
         //     //provjeri jel ima decka(vrijednost 4), ako ne provjeri ima li devetke(vrijednost 2)
