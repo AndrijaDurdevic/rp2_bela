@@ -572,6 +572,7 @@ function init() {
                 username = response.object['username'];
                 auzmes = response.object['auzmes'];
                 na_zvanju = response.object['na_zvanju'];
+                adut = response.object['adut'];
 
                 for (index_igraca = 0; index_igraca < 4; index_igraca++) {
                     if (imena_igraca[index_igraca] == username) break;
