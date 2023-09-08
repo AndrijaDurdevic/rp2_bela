@@ -631,6 +631,9 @@ function DEBUGprintNumbers() {
     }
     addRow("zvanja:", zvanja);
     addRow("index_igraca:", index_igraca);
+    if (adut != '-'){
+        addRow("adut", adut);
+    }
 }
 
 
@@ -954,10 +957,9 @@ function displayAdut() {
     if (adut == 'h') {
         img.src = "images/herc.png"
     }
-    console.log(adut);
     img.style.width = "50px";
     img.style.height = "50px";
-    let razlika = 0;
+    let razlika = index_igraca - index_igraca_koji_zove;
     console.log(razlika);
     let playerAdut;
     if (razlika == 0) {
@@ -972,7 +974,9 @@ function displayAdut() {
     if (razlika == -2 || razlika == 2) {
         playerAdut = document.getElementById('ally-name');
     }
-    playerAdut.appendChild(img);
+    if (!playerAdut.hasChildNodes()){
+        playerAdut.appendChild(img);
+    }
 }
 
 function displayPlayerNames() {
