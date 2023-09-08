@@ -127,13 +127,17 @@ class Karte implements JsonSerializable
         //proci po svim kartama
         $noseca_boja = '-';
         $najjaca_karta_index = $na_potezu;
-        $najjaca_karta_snaga = 3;
+        $najjaca_karta_snaga = 6;
 
         foreach($karte_na_stolu as $karta){
+            if($najjaca_karta_snaga < $karta['vrijednost']){
+                return $index;
+                // $najjaca_karta_snaga = $karta['vrijednost'];
+                // $najjaca_karta_index = $index;
+            }
             if($noseca_boja == '-') $noseca_boja = $karta['boja'];
             if($karta['boja'] == $noseca_boja){
                 if($najjaca_karta_snaga < $karta['vrijednost']){
-                    return $index;
                     $najjaca_karta_snaga = $karta['vrijednost'];
                     $najjaca_karta_index = $index;
                 }
