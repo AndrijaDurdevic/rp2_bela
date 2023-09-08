@@ -145,7 +145,7 @@ class Karte implements JsonSerializable
 
     public static function findStrongestCard($karte_na_stolu, $adut, $na_potezu) {
 
-        $index = $na_potezu;
+        $index = 0;
         //proci po svim kartama
         $noseca_boja = '-';
         $najjaca_karta_index = $na_potezu;
@@ -164,7 +164,7 @@ class Karte implements JsonSerializable
                     $najjaca_karta_index = $index;
                 }
             }
-            $index = ($index + 1) % 4;
+            $index++;
         }
         return $index;
 
