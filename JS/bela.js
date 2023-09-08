@@ -670,14 +670,14 @@ function playDjeljenje() {
             console.log("faza 3 prikazi 8 karata");
             // displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
             //faza = 4;
-            init().then(function () {
-                displayCardsInHand();
-                displayCardsOnTable();
-                waitPotez();
-            }).catch(function (error) {
-                console.error(error);
-            });
-            // waitPotez();
+            // init().then(function () {
+            //     displayCardsInHand();
+            //     displayCardsOnTable();
+            //     waitPotez();
+            // }).catch(function (error) {
+            //     console.error(error);
+            // });
+            waitPotez();
             break;
         case 4:
             //baci kartu
