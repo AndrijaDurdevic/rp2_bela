@@ -961,7 +961,6 @@ function displayAdut() {
     img.style.height = "50px";
     //if(index_igraca_koji_zove == null)
     let razlika = index_igraca - na_zvanju;
-    console.log(razlika);
     let playerAdut = null;
     if (razlika == 0) {
         playerAdut = document.getElementById('you');
