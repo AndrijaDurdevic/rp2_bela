@@ -27,12 +27,6 @@ class Lobby implements JsonSerializable{
         $this->broj_igraca = $row['broj_igraca'];
         $this->imena_igraca = [];   //ne treba brijem
         $this->imena_igraca = json_decode($row['imena_igraca']);    //rezultat(array int)
-
-        $html = '<table style="left: 1100px; top: 100px">';
-        $html .= "<tr><td>\"broj igraca:\"</td><td>" . $this->broj_igraca . "</td></tr>";
-        $html .= "</table>";
-
-        echo $html;
     }
 
     function __set($prop, $val) {
