@@ -124,10 +124,10 @@ class Karte implements JsonSerializable
     public static function findStrongestCard($karte_na_stolu, $adut, $na_potezu) {
 
         $index = $na_potezu;
-        // //proci po svim kartama
+        //proci po svim kartama
         $noseca_boja = '-';
         $najjaca_karta_index = $na_potezu;
-        $najjaca_karta_snaga = 0;
+        $najjaca_karta_snaga = -1;
 
         foreach($karte_na_stolu as $karta){
             if($noseca_boja == '-') $noseca_boja = $karta['boja'];
@@ -139,7 +139,7 @@ class Karte implements JsonSerializable
             }
             $index = ($index + 1) % 4;
         }
-        return 1;
+        return $index;
 
 
 
