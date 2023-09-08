@@ -121,12 +121,36 @@ class Karte implements JsonSerializable
         return $poslozeneKarte;
     }
 
+    public function findFirstColor ($karte_na_stolu, $na_potezu) {
+        $br_minusa = 0;
+        foreach ($karte_na_stolu as $karta){
+            if ($karta == '-'){
+                $br_minusa++;
+            }
+        }
+
+        if ($br_minusa == 4){
+            $noseca_boja_index = $na_potezu;
+        }
+        if ($br_minusa == 3){
+            $noseca_boja_index = ($na_potezu + 3) % 4;
+        }
+        if ($br_minusa == 2){
+            $noseca_boja_index = ($na_potezu + 2) % 4;
+        }
+        if ($br_minusa == 1){
+            $noseca_boja_index = ($na_potezu + 1) % 4;
+        }
+        return $karte_na_stolu[$noseca_boja_index];
+    }
+
     public static function findStrongestCard($karte_na_stolu, $adut, $na_potezu) {
+
 
         $index = $na_potezu;
         // //proci po svim kartama
-        $noseca_boja = '-';
         $najjaca_karta_index = $na_potezu;
+        $noseca_boja = '-';
         $najjaca_karta_snaga = 0;
 
         foreach($karte_na_stolu as $karta){
