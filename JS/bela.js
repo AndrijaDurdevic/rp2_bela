@@ -974,7 +974,7 @@ function displayAdut() {
     if (razlika == -2 || razlika == 2) {
         playerAdut = document.getElementById('ally-name');
     }
-    if(playerAdut != null){
+    if(!playerAdut.contains(img)){
         playerAdut.appendChild(img);
     }
 }
