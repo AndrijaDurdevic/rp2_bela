@@ -158,7 +158,7 @@ class Karte implements JsonSerializable {
             }
         }
         //TODO: display these values !
-        $html = '<table style="right: 100px; top: 100px">';
+        $html = '<table style="left: 1100px; top: 100px">';
         foreach($groupedKarte as $boja){
             $html .= "<tr>";
             foreach($boja as $karta){
