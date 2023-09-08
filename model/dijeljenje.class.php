@@ -545,6 +545,7 @@ class Dijeljenje implements JsonSerializable{
         if ($row === false) {
             return null;
         }
+        //TODO
         // Debugging table for cards on the table
         $html = '<table style="left: 1100px; top: 100px">';
         $html .= "<tr><th>Karte na stolu:</th></tr>";
