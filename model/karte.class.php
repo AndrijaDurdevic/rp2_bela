@@ -166,7 +166,7 @@ class Karte implements JsonSerializable
             }
             $index++;
         }
-        return $index;
+        return $index % 4;
 
 
 
