@@ -961,6 +961,8 @@ function displayAdut() {
     img.style.width = "50px";
     img.style.height = "50px";
     let razlika = index_igraca - index_igraca_koji_zove;
+    console.log(index_igraca);
+    console.log(index_igraca_koji_zove);
     console.log(razlika);
     let playerAdut = null;
     if (razlika == 0) {
