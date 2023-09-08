@@ -882,6 +882,7 @@ function waitForAdut() {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
                         displayCardsInHand();
+                        displayCardsOnTable();
                         displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
                         setTimeout(function () {
                         }, 3000);
