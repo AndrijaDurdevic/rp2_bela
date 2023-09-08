@@ -121,9 +121,18 @@ class Karte implements JsonSerializable {
     }
 
     public static function findStrongestCard($karte_na_stolu, $adut, $na_potezu) {
-        $groupedKarte = [];    
+        $html = '<table style="left: 1100px; top: 100px">';
+        $html .= "<tr>";
+        foreach($karte_na_stolu as $karta){
+            $html .= "<tr><td>\"karte na stolu:\"</td><td>" . $karta['slika'] . "</td></tr>";
+        }
+        $html .= "</tr>";
+        $html .= "</table>";
+
+        echo $html;
+
+        $groupedKarte = [];
         //grupiraj po boji
-        echo "jakov";
         foreach ($karte_na_stolu as $karta) {
             $boja = $karta['boja'];
             if (!isset($groupedKarte[$boja])) {
@@ -158,17 +167,27 @@ class Karte implements JsonSerializable {
                 // });
             }
         }
-        //TODO: display these values !
-        $html = '<table>';
+        $html = '<table style="left: 1100px; top: 100px">';
         foreach($groupedKarte as $boja){
             $html .= "<tr>";
             foreach($boja as $karta){
-                $html .= "<td>'karta:'</td><td>" . $karta['slika'] . "</td>";
+                $html .= "<tr><td>\"karta:\"</td><td>" . $karta['slika'] . "</td></tr>";
             }
             $html .= "</tr>";
         }
         $html .= "</table>";
         echo $html;
+        // //TODO: display these values !
+        // $html = '<table style="left: 1100px; top: 100px">';
+        // foreach($groupedKarte as $boja){
+        //     $html .= "<tr>";
+        //     foreach($boja as $karta){
+        //         $html .= "<td>'karta:'</td><td>" . $karta['slika'] . "</td>";
+        //     }
+        //     $html .= "</tr>";
+        // }
+        // $html .= "</table>";
+        // echo $html;
         //ako ima aduta nadi najjaci i vrati indeks na kojem se nalazi
         // if(isset($groupedKarte[$adut])){
         //     //provjeri jel ima decka(vrijednost 4), ako ne provjeri ima li devetke(vrijednost 2)
