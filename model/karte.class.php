@@ -121,17 +121,17 @@ class Karte implements JsonSerializable {
     }
 
     public static function findStrongestCard($karte_na_stolu, $adut, $na_potezu) {
-        $html = '<table style="left: 1100px; top: 100px">';
-        $html .= "<tr>";
-        foreach($karte_na_stolu as $karta){
-            $html .= "<tr><td>\"karte na stolu:\"</td><td>" . $karta['slika'] . "</td></tr>";
-        }
-        $html .= "</tr>";
-        $html .= "</table>";
+    // Debugging table for cards on the table
+    $html = '<table style="left: 1100px; top: 100px">';
+    $html .= "<tr><th>Karte na stolu:</th></tr>";
+    foreach ($karte_na_stolu as $karta) {
+        $html .= "<tr><td>" . $karta['slika'] . "</td></tr>";
+    }
+    $html .= "</table>";
 
         echo $html;
-
-        $groupedKarte = [];
+        
+        $groupedKarte = [];    
         //grupiraj po boji
         foreach ($karte_na_stolu as $karta) {
             $boja = $karta['boja'];
@@ -149,76 +149,18 @@ class Karte implements JsonSerializable {
                 usort($groupedKarte[$boja], function ($a, $b) {
                     return $a->vrijednost - $b->vrijednost;
                 });
-                //najjaca karta je na indeksu 0
-                // usort($groupedKarte[$boja], function ($a, $b) {
-                //     // if($b['vrijednost'] == 3){
-                //     //     if($a['vrijednost'] != 7){
-                //     //         return -1;
-                //     //     }
-                //     //     else return 1;
-                //     // }
-                //     // if($a['vrijednost'] == 3){
-                //     //     if($b['vrijednost'] != 7){
-                //     //         return -1;
-                //     //     }
-                //     //     else return 1;
-                //     // }
-                //     return $b['vrijednost'] - $a['vrijednost'];
-                // });
             }
         }
         $html = '<table style="left: 1100px; top: 100px">';
-        foreach($groupedKarte as $boja){
-            $html .= "<tr>";
-            foreach($boja as $karta){
-                $html .= "<tr><td>\"karta:\"</td><td>" . $karta['slika'] . "</td></tr>";
+        foreach ($groupedKarte as $boja => $karte) {
+            $html .= "<tr><th>Karta:</th></tr>";
+            foreach ($karte as $karta) {
+                $html .= "<tr><td>" . $karta['slika'] . "</td></tr>";
             }
-            $html .= "</tr>";
         }
         $html .= "</table>";
+
         echo $html;
-        // //TODO: display these values !
-        // $html = '<table style="left: 1100px; top: 100px">';
-        // foreach($groupedKarte as $boja){
-        //     $html .= "<tr>";
-        //     foreach($boja as $karta){
-        //         $html .= "<td>'karta:'</td><td>" . $karta['slika'] . "</td>";
-        //     }
-        //     $html .= "</tr>";
-        // }
-        // $html .= "</table>";
-        // echo $html;
-        //ako ima aduta nadi najjaci i vrati indeks na kojem se nalazi
-        // if(isset($groupedKarte[$adut])){
-        //     //provjeri jel ima decka(vrijednost 4), ako ne provjeri ima li devetke(vrijednost 2)
-        //     foreach ($groupedKarte[$adut] as $karta) {
-        //         if($karta['vrijednost'] == 4){
-        //             //nasli smo kartu
-        //             for($i = 0; $i < 4; $i++){
-        //                 if($karte_na_stolu[$i]['slika'] == $karta['slika']){
-        //                     return $i;
-        //                 }
-        //             }
-        //         }
-        //     }
-        //     foreach ($groupedKarte[$adut] as $karta) {
-        //         if($karta['vrijednost'] == 2){
-        //             //nasli smo kartu
-        //             for($i = 0; $i < 4; $i++){
-        //                 if($karte_na_stolu[$i]['slika'] == $karta['slika']){
-        //                     return $i;
-        //                 }
-        //             }
-        //         }
-        //     }   
-        //     //nema ni decka ni devetke 
-        //     for($i = 0; $i < 4; $i++){
-        //         if($karte_na_stolu[$i]['slika'] == $groupedKarte[$adut][0]['slika']){
-        //             return $i;
-        //         }
-        //     }        
-        // }
-        // else{
             //trazena karta je prva poredana u toj boji
             for($i = 0; $i < 4; $i++){
                 //mozda se drugacije pristupa nultom elementu, vjvr ne
@@ -227,7 +169,6 @@ class Karte implements JsonSerializable {
                     return $i;
                 }
             }
-        // }
     }
 
     public static function countCards($karte_na_stolu, $adut) {
