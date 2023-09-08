@@ -156,14 +156,14 @@ class Karte implements JsonSerializable
         foreach($karte_na_stolu as $karta){
             if($noseca_boja == '-') $noseca_boja = $karta['boja'];
             if($karta['boja'] == $noseca_boja){
-                if($najjaca_karta_snaga < intval($karta['vrijednost'])){
-                    $najjaca_karta_snaga = intval($karta['vrijednost']);
+                if($najjaca_karta_snaga < $karta['vrijednost']){
+                    $najjaca_karta_snaga = $karta['vrijednost'];
                     $najjaca_karta_index = $index;
                 }
             }
             $index = ($index + 1) % 4;
         }
-        return $najjaca_karta_index;
+        return 1;
 
 
 
