@@ -37,7 +37,6 @@ var index_igraca;
 var username;
 var auzmes;
 var na_zvanju;
-var index_igraca_koji_zove;
 
 function removeNodeChildren(node) {
     if (node != null) {
@@ -960,9 +959,8 @@ function displayAdut() {
     }
     img.style.width = "50px";
     img.style.height = "50px";
-    let razlika = index_igraca - index_igraca_koji_zove;
-    console.log(index_igraca);
-    console.log(index_igraca_koji_zove);
+    //if(index_igraca_koji_zove == null)
+    let razlika = index_igraca - na_zvanju;
     console.log(razlika);
     let playerAdut = null;
     if (razlika == 0) {
