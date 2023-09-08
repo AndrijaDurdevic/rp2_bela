@@ -136,22 +136,25 @@ class Karte implements JsonSerializable {
         //prvo istakni i poslozi adut(mozda bi trebalo prvo ostale karte i tek onda adut)
         foreach ($boje as $boja) {
             if ($boja == $adut && isset($groupedKarte[$boja])) {
-                //najjaca karta je na indeksu 0
                 usort($groupedKarte[$boja], function ($a, $b) {
-                    // if($b['vrijednost'] == 3){
-                    //     if($a['vrijednost'] != 7){
-                    //         return -1;
-                    //     }
-                    //     else return 1;
-                    // }
-                    // if($a['vrijednost'] == 3){
-                    //     if($b['vrijednost'] != 7){
-                    //         return -1;
-                    //     }
-                    //     else return 1;
-                    // }
-                    return $b['vrijednost'] - $a['vrijednost'];
+                    return $a->vrijednost - $b->vrijednost;
                 });
+                //najjaca karta je na indeksu 0
+                // usort($groupedKarte[$boja], function ($a, $b) {
+                //     // if($b['vrijednost'] == 3){
+                //     //     if($a['vrijednost'] != 7){
+                //     //         return -1;
+                //     //     }
+                //     //     else return 1;
+                //     // }
+                //     // if($a['vrijednost'] == 3){
+                //     //     if($b['vrijednost'] != 7){
+                //     //         return -1;
+                //     //     }
+                //     //     else return 1;
+                //     // }
+                //     return $b['vrijednost'] - $a['vrijednost'];
+                // });
             }
         }
         // //TODO: somehow display these values !

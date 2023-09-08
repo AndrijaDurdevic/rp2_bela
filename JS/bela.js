@@ -708,6 +708,7 @@ function updateAdut() {
                         setTimeout(function () {
                         }, 3000);
                         displayCardsInHand();
+                        displayCardsOnTable();
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u setPik");
@@ -729,6 +730,7 @@ function updateAdut() {
                         setTimeout(function () {
                         }, 3000);
                         displayCardsInHand();
+                        displayCardsOnTable();
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u setKaro");
@@ -750,6 +752,7 @@ function updateAdut() {
                         setTimeout(function () {
                         }, 3000);
                         displayCardsInHand();
+                        displayCardsOnTable();
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u setTref");
@@ -771,6 +774,7 @@ function updateAdut() {
                         setTimeout(function () {
                         }, 3000);
                         displayCardsInHand();
+                        displayCardsOnTable();
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u herc");
