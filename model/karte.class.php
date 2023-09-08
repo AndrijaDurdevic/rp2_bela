@@ -2,7 +2,8 @@
 require_once __DIR__ . "/karta.class.php";
 
 //ova klasa predstavlja neki niz karata
-class Karte implements JsonSerializable {
+class Karte implements JsonSerializable
+{
 
     protected $karte; //Karta[32] neka permutacija
 
