@@ -121,16 +121,13 @@ class Karte implements JsonSerializable {
     }
 
     public static function findStrongestCard($karte_na_stolu, $adut, $na_potezu) {
-    // // Debugging table for cards on the table
-    // $html = '<table style="left: 1100px; top: 100px">';
-    // $html .= "<tr><th>Karte na stolu:</th></tr>";
-    // foreach ($karte_na_stolu as $karta) {
-    //     $html .= "<tr><td>" . $karta['slika'] . "</td></tr>";
-    // }
-    // $html .= "</table>";
 
-    //echo $html;
-        
+
+        // //proci po svim kartama
+        // $noseca_boja = $karte_na_stolu[0]['boja'];
+        // $najjaca_karta_index = $na_potezu;
+        // $najjaca_karta_snaga = $karte_na_stolu[0]['vrijednost'];
+
         $groupedKarte = [];    
         //grupiraj po boji
         foreach ($karte_na_stolu as $karta) {
@@ -147,16 +144,33 @@ class Karte implements JsonSerializable {
         foreach ($boje as $boja) {
             if ($boja == $adut && isset($groupedKarte[$boja])) {
                 usort($groupedKarte[$boja], function ($a, $b) {
-                    return $a->vrijednost - $b->vrijednost;
+                    return $a['vrijednost'] - $b['vrijednost'];
                 });
+                //najjaca karta je na indeksu 0
+                // usort($groupedKarte[$boja], function ($a, $b) {
+                //     // if($b['vrijednost'] == 3){
+                //     //     if($a['vrijednost'] != 7){
+                //     //         return -1;
+                //     //     }
+                //     //     else return 1;
+                //     // }
+                //     // if($a['vrijednost'] == 3){
+                //     //     if($b['vrijednost'] != 7){
+                //     //         return -1;
+                //     //     }
+                //     //     else return 1;
+                //     // }
+                //     return $b['vrijednost'] - $a['vrijednost'];
+                // });
             }
         }
         // $html = '<table style="left: 1100px; top: 100px">';
-        // foreach ($groupedKarte as $boja => $karte) {
-        //     $html .= "<tr><th>Karta:</th></tr>";
-        //     foreach ($karte as $karta) {
-        //         $html .= "<tr><td>" . $karta['slika'] . "</td></tr>";
+        // foreach($groupedKarte as $boja){
+        //     $html .= "<tr>";
+        //     foreach($boja as $karta){
+        //         $html .= "<tr><td>\"karta:\"</td><td>" . $karta['slika'] . "</td></tr>";
         //     }
+        //     $html .= "</tr>";
         // }
         // $html .= "</table>";
 
