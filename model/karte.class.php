@@ -121,13 +121,13 @@ class Karte implements JsonSerializable {
     }
 
     public static function findStrongestCard($karte_na_stolu, $adut, $na_potezu) {
-    // Debugging table for cards on the table
-    $html = '<table style="left: 1100px; top: 100px">';
-    $html .= "<tr><th>Karte na stolu:</th></tr>";
-    foreach ($karte_na_stolu as $karta) {
-        $html .= "<tr><td>" . $karta['slika'] . "</td></tr>";
-    }
-    $html .= "</table>";
+    // // Debugging table for cards on the table
+    // $html = '<table style="left: 1100px; top: 100px">';
+    // $html .= "<tr><th>Karte na stolu:</th></tr>";
+    // foreach ($karte_na_stolu as $karta) {
+    //     $html .= "<tr><td>" . $karta['slika'] . "</td></tr>";
+    // }
+    // $html .= "</table>";
 
     echo $html;
         
@@ -151,16 +151,16 @@ class Karte implements JsonSerializable {
                 });
             }
         }
-        $html = '<table style="left: 1100px; top: 100px">';
-        foreach ($groupedKarte as $boja => $karte) {
-            $html .= "<tr><th>Karta:</th></tr>";
-            foreach ($karte as $karta) {
-                $html .= "<tr><td>" . $karta['slika'] . "</td></tr>";
-            }
-        }
-        $html .= "</table>";
+        // $html = '<table style="left: 1100px; top: 100px">';
+        // foreach ($groupedKarte as $boja => $karte) {
+        //     $html .= "<tr><th>Karta:</th></tr>";
+        //     foreach ($karte as $karta) {
+        //         $html .= "<tr><td>" . $karta['slika'] . "</td></tr>";
+        //     }
+        // }
+        // $html .= "</table>";
     
-        echo $html;
+        // echo $html;
             //trazena karta je prva poredana u toj boji
             for($i = 0; $i < 4; $i++){
                 //mozda se drugacije pristupa nultom elementu, vjvr ne
