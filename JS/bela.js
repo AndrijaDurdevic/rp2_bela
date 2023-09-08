@@ -962,7 +962,7 @@ function displayAdut() {
     img.style.height = "50px";
     let razlika = index_igraca - index_igraca_koji_zove;
     console.log(razlika);
-    let playerAdut;
+    let playerAdut = null;
     if (razlika == 0) {
         playerAdut = document.getElementById('you');
     }
@@ -975,8 +975,10 @@ function displayAdut() {
     if (razlika == -2 || razlika == 2) {
         playerAdut = document.getElementById('ally-name');
     }
-    if (!playerAdut.hasChildNodes()){
-        playerAdut.appendChild(img);
+    if(playerAdut != null){
+        if (!playerAdut.hasChildNodes()){
+            playerAdut.appendChild(img);
+        }
     }
 }
 
