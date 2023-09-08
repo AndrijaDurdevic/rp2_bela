@@ -123,6 +123,7 @@ class Karte implements JsonSerializable {
     public static function findStrongestCard($karte_na_stolu, $adut, $na_potezu) {
         $groupedKarte = [];    
         //grupiraj po boji
+        echo "jakov";
         foreach ($karte_na_stolu as $karta) {
             $boja = $karta['boja'];
             if (!isset($groupedKarte[$boja])) {
@@ -158,7 +159,7 @@ class Karte implements JsonSerializable {
             }
         }
         //TODO: display these values !
-        $html = '<table style="left: 1100px; top: 100px">';
+        $html = '<table>';
         foreach($groupedKarte as $boja){
             $html .= "<tr>";
             foreach($boja as $karta){
