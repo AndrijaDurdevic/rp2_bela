@@ -121,14 +121,13 @@ class Karte implements JsonSerializable
         return $poslozeneKarte;
     }
 
-    public function findFirstColor ($karte_na_stolu, $na_potezu) {
+    public static function findFirstColor ($karte_na_stolu, $na_potezu) {
         $br_minusa = 0;
         foreach ($karte_na_stolu as $karta){
             if ($karta == '-'){
                 $br_minusa++;
             }
         }
-
         if ($br_minusa == 4){
             $noseca_boja_index = $na_potezu;
         }
@@ -152,6 +151,8 @@ class Karte implements JsonSerializable
         $najjaca_karta_index = $na_potezu;
         $noseca_boja = '-';
         $najjaca_karta_snaga = 0;
+        $a = findFirstColor($karte_na_stolu,$na_potezu);
+        echo findFirstColor($karte_na_stolu,$na_potezu);
 
         foreach($karte_na_stolu as $karta){
             if($noseca_boja == '-') $noseca_boja = $karta['boja'];
