@@ -6,7 +6,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
     <link rel="stylesheet" href="styles/bela.css">
 </head>
-<body>
+<body id="body">
 <div class="scoreboard">
     <table id="score-table">
         <tr>
@@ -66,3 +66,4 @@
 </html>
 
 <?php require_once __DIR__ . '/_footer_user.php'; ?>
+

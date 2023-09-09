@@ -634,6 +634,7 @@ function DEBUGprintNumbers() {
     if (adut != '-'){
         addRow("adut", adut);
     }
+    addRow('auzmies', auzmes);
 }
 
 
@@ -974,6 +975,7 @@ function displayAdut() {
     if (razlika == -2 || razlika == 2) {
         playerAdut = document.getElementById('ally-name');
     }
+    console.log (playerAdut);
     if(!playerAdut.contains(img)){
         playerAdut.appendChild(img);
     }
