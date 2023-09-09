@@ -121,52 +121,37 @@ class Karte implements JsonSerializable
         return $poslozeneKarte;
     }
 
-    public static function findFirstColor ($karte_na_stolu, $na_potezu) {
-        $br_minusa = 0;
-        foreach ($karte_na_stolu as $karta){
-            if ($karta == '-'){
-                $br_minusa++;
-            }
-        }
-        if ($br_minusa == 4){
-            $noseca_boja_index = $na_potezu;
-        }
-        if ($br_minusa == 3){
-            $noseca_boja_index = ($na_potezu + 3) % 4;
-        }
-        if ($br_minusa == 2){
-            $noseca_boja_index = ($na_potezu + 2) % 4;
-        }
-        if ($br_minusa == 1){
-            $noseca_boja_index = ($na_potezu + 1) % 4;
-        }
-        return $karte_na_stolu[$noseca_boja_index];
-    }
+    public static function findStrongestCard($karte_na_stolu, $adut, $na_zvanju) {
 
-    public static function findStrongestCard($karte_na_stolu, $adut, $na_potezu) {
-
-        $index = 0;
         //proci po svim kartama
         $noseca_boja = '-';
-        $najjaca_karta_index = $na_potezu;
-        $najjaca_karta_snaga = 6;
-
+        $najjaca_karta_index = $na_zvanju;
+        $najjaca_karta_snaga = -1;
+        //petlja samo za saznat boju na dnu
+        $index = 0;
         foreach($karte_na_stolu as $karta){
-            if($najjaca_karta_snaga < $karta['vrijednost']){
-                return $index;
-                // $najjaca_karta_snaga = $karta['vrijednost'];
-                // $najjaca_karta_index = $index;
+            if($index == $na_zvanju){
+                $noseca_boja = $karta['boja'];
+                break;
             }
-            if($noseca_boja == '-') $noseca_boja = $karta['boja'];
-            if($karta['boja'] == $noseca_boja){
-                if($najjaca_karta_snaga < $karta['vrijednost']){
-                    $najjaca_karta_snaga = $karta['vrijednost'];
-                    $najjaca_karta_index = $index;
-                }
-            }
-            $index++;
+            $index = ($index + 1) % 4;
         }
-        return $index % 4;
+        //trazimo najjacu kartu
+        $index = 0;
+        foreach($karte_na_stolu as $karta){
+            //nasli smo prvi adut
+            if($adut != $noseca_boja && $adut == $karta['boja']){
+                $noseca_boja = $adut;
+                //bilokoj adut je sad najjaci
+                $najjaca_karta_snaga = -1;
+            }
+            if($noseca_boja == $karta['boja'] && $najjaca_karta_snaga < $karta['vrijednost']){
+                $najjaca_karta_snaga = $karta['vrijednost'];
+                $najjaca_karta_index = $index;
+            }
+            $index = ($index + 1) % 4;
+        }
+        return $najjaca_karta_index;
 
 
 
@@ -270,6 +255,86 @@ class Karte implements JsonSerializable
         //         $na_potezu = ($na_potezu + 1) % 4;
         //     }
         // // }
+    }
+
+    //funkcija za trazenje dozvoljenih karata
+    //funkcija za trazenje jacih karata od zadane karte
+    //dobimo karte(od nekog igraca u ruci), druge karte(na stolu)
+    //vraca array s dozvoljenim indeksima()
+    public static function isLegalCard($karte_u_ruci, $karte_na_stolu, $adut, $na_zvanju){
+        //prvo provjeri koju boju smije baciti
+        //nade se boja koja kupi
+        //ako ima tu boju onda smije baciti samo neke od njih
+        //ako nema tu boju smije baciti aduta ako ima
+        //ako nema ni aduta onda smije baciti sve boje(<-- bez daljnje provjere)
+        //onda provjeri koje karte su jace od karte na stolu(ako nema jacih smije baciti sve iz te boje)
+        //posebna provjera za sve desetke te decka i devetku u adutua
+
+        $noseca_boja = '-';
+        //petlja samo za saznat nosecu boju
+        $index = 0;
+        foreach($karte_na_stolu as $karta){
+            // if($karta['boja'] = $adut){
+            //     $noseca_boja = $adut;
+            //     break;
+            // }
+            if($index == $na_zvanju){
+                $noseca_boja = $karta['boja'];
+                break;
+            }
+            $index = ($index + 1) % 4;
+        }
+
+        //treba nam najjaca karta iz danih karata
+        $najjaca_karta_na_stolu = Karte::findStrongestCard($karte_na_stolu, $adut, $na_zvanju);
+
+        //sad kad ovo imamo je jasno da nam ne treba gornja logika nego mozemo samo konstantno pristupit boji tog elementa
+        $noseca_karta_boja = $karte_na_stolu[$najjaca_karta_na_stolu]['boja'];
+        $noseca_karta_vrijednost = $karte_na_stolu[$najjaca_karta_na_stolu]['vrijednost'];
+
+        //sada biramo karte iz ruke koje smijemo baciti(indexe)
+        $legal_move = [];
+        //prvi krug biramo samo jace karte
+        $index = 0;
+        foreach($karte_u_ruci as $karta){
+            if($karta['boja'] == $noseca_boja){
+                //TODO dodaj logiku za 10, i adut
+                if($karta['vrijednost'] > $noseca_karta_vrijednost){
+                    $legal_move[] = $index;
+                }
+            }
+            // else if($noseca_boja != $adut && $karta['boja'] == $adut){
+            //     $legal_move[] = $index;
+            // }
+        $index++;
+        }
+        //ako je prazno znaci nema jacih, moze bilo koja u toj boji
+        //ako je idalje prazno znaci da nema te boje, sad granat prema tome je li ta boja adut ili ne
+        //...
+
+
+
+
+
+
+
+        //trazimo najjacu kartu
+        $index = 0;
+        foreach($karte_na_stolu as $karta){
+            //nasli smo prvi adut
+            if($adut != $noseca_boja && $adut == $karta['boja']){
+                $noseca_boja = $adut;
+                //bilokoj adut je sad najjaci
+                $najjaca_karta_snaga = -1;
+            }
+            if($noseca_boja == $karta['boja'] && $najjaca_karta_snaga < $karta['vrijednost']){
+                $najjaca_karta_snaga = $karta['vrijednost'];
+                $najjaca_karta_index = $index;
+            }
+            $index = ($index + 1) % 4;
+        }
+        return $najjaca_karta_index;
+
     }
 
     public static function countCards($karte_na_stolu, $adut) {
