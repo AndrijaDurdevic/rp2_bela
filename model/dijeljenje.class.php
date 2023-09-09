@@ -484,7 +484,8 @@ class Dijeljenje implements JsonSerializable{
         
         $auzmes = 0;
         if($karte_na_stolu[($index_igraca + 3) % 4] != null){
-            $dozvoljeni_potezi = []; Karte::isLegalCard(json_decode($row[$ime_karata], true), json_decode($row['karte_na_stolu'], true), $row['adut'], $row['na_zvanju']);
+            //TODO popravit is legal card i ubacit tu
+            $dozvoljeni_potezi = []; //Karte::isLegalCard(json_decode($row[$ime_karata], true), json_decode($row['karte_na_stolu'], true), $row['adut'], $row['na_zvanju']);
             $auzmes = 1;
             foreach($dozvoljeni_potezi as $dozvoljeni_index){
                 if($dozvoljeni_index == $index_karte){
