@@ -480,7 +480,7 @@ class Dijeljenje implements JsonSerializable{
 
         //provjeri je li legalan potez
         $debug_index = [];
-        $debug_index[] = $index_karte;
+        $debug_index[] = $index_karte - 1;
 
         $dozvoljeni_potezi = $debug_index;//Karte::isLegalCard($karte_igraca, $karte_na_stolu, $row['adut'], $row['na_zvanju']);
         $auzmes = 1;
