@@ -967,18 +967,16 @@ function displayAdut() {
         playerAdut = document.getElementById('you');
     }
     if (razlika == -1 || razlika == 3) {
-        playerAdut = document.getElementById('enemy-lt');
+        playerAdut = document.getElementById('enemy-rt');
     }
     if (razlika == -3 || razlika == 1) {
-        playerAdut = document.getElementById('enemy-rt');
+        playerAdut = document.getElementById('enemy-lt');
     }
     if (razlika == -2 || razlika == 2) {
         playerAdut = document.getElementById('ally-name');
     }
-    console.log (playerAdut);
-    if(!playerAdut.contains(img)){
-        playerAdut.appendChild(img);
-    }
+    clearNodeChildren(playerAdut);
+    playerAdut.appendChild(img);
 }
 
 function displayPlayerNames() {
