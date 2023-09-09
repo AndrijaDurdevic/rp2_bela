@@ -54,6 +54,10 @@
 <div class="textbox bottom" id="you"><?php echo($_SESSION['username']) ?></div>
 <div class="textbox left" id="enemy-lt"></div>
 
+<div class="auzmis-button" id="auzmis">
+    <button>auzmis</button>
+</div>
+
 <div class="custom-div" id="adut-box"></div>
 
 <script src="JS/bela.js"></script>
