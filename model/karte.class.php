@@ -123,6 +123,23 @@ class Karte implements JsonSerializable
 
     public static function findStrongestCard($karte_na_stolu, $adut, $na_zvanju) {
 
+        //decko u adutu?
+        $index = 0;
+        foreach($karte_na_stolu as $karta){
+            if($karta['boja'] == $adut && $karta['vrijednost'] == 4){
+                return $index;
+            }
+            $index++;
+        }
+        //deva u adutu?
+        $index = 0;
+        foreach($karte_na_stolu as $karta){
+            if($karta['boja'] == $adut && $karta['vrijednost'] == 2){
+                return $index;
+            }
+            $index++;
+        }
+
         //proci po svim kartama
         $noseca_boja = '-';
         $najjaca_karta_index = $na_zvanju;
@@ -145,9 +162,25 @@ class Karte implements JsonSerializable
                 //bilokoj adut je sad najjaci
                 $najjaca_karta_snaga = -1;
             }
-            if($noseca_boja == $karta['boja'] && $najjaca_karta_snaga < $karta['vrijednost']){
-                $najjaca_karta_snaga = $karta['vrijednost'];
-                $najjaca_karta_index = $index;
+            //moramo desetku posebno tretirati
+
+            else if($noseca_boja == $karta['boja']){
+                if($karta['vrijednost'] == 3){
+                    if($noseca_boja == $karta['boja'] && $najjaca_karta_snaga < 7){
+                        $najjaca_karta_snaga = $karta['vrijednost'];
+                        $najjaca_karta_index = $index;
+                    }
+                }
+                else if($najjaca_karta_snaga == 3){
+                    if($noseca_boja == $karta['boja'] && 6 < $karta['vrijednost']){
+                        $najjaca_karta_snaga = $karta['vrijednost'];
+                        $najjaca_karta_index = $index;
+                    }
+                }
+                else if($najjaca_karta_snaga < $karta['vrijednost']){
+                    $najjaca_karta_snaga = $karta['vrijednost'];
+                    $najjaca_karta_index = $index;
+                }
             }
             $index = ($index + 1) % 4;
         }
