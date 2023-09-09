@@ -975,10 +975,8 @@ function displayAdut() {
     if (razlika == -2 || razlika == 2) {
         playerAdut = document.getElementById('ally-name');
     }
-    if(!playerAdut.contains(img)){
-        playerAdut.appendChild(img);
-        console.log (playerAdut);
-    }
+    clearNodeChildren(playerAdut);
+    playerAdut.appendChild(img);
 }
 
 function displayPlayerNames() {
