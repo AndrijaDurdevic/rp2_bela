@@ -521,12 +521,14 @@ class Dijeljenje implements JsonSerializable{
         //zadnji stih +10
         $rezultat_djeljenja[$tim_najjaceg] += 10; 
         $rezultat_djeljenja = json_encode($rezultat_djeljenja);
+        $adut = '-';
 
         try {
             $karte_na_stolu = json_encode(array_fill(0, 4, null));
             $db = DB::getConnection();
-            $st = $db->prepare('UPDATE games SET faza = 5, na_potezu = (mjesa + 2) % 4, mjesa = (mjesa + 1) % 4, karte_na_stolu = :karte_na_stolu, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
-            $st->execute(array('id' => $id, 'karte_na_stolu' => $karte_na_stolu, 'rezultat_djeljenja' => $rezultat_djeljenja));
+            //ne treba mjenjati na_zvanju brijem
+            $st = $db->prepare('UPDATE games SET faza = 5, na_potezu = (mjesa + 2) % 4, mjesa = (mjesa + 1) % 4, auzmes = 0, adut = :adut, karte_na_stolu = :karte_na_stolu, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
+            $st->execute(array('id' => $id, 'adut' => $adut, 'karte_na_stolu' => $karte_na_stolu, 'rezultat_djeljenja' => $rezultat_djeljenja));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
         }
@@ -534,7 +536,7 @@ class Dijeljenje implements JsonSerializable{
     static function endCircle($id) {
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('SELECT na_potezu, adut, rezultat_djeljenja, karte_na_stolu FROM games WHERE id=:id');
+            $st = $db->prepare('SELECT na_zvanju, adut, rezultat_djeljenja, karte_na_stolu FROM games WHERE id=:id');
             $st->execute(array('id' => $id));
         } catch (PDOException $e) {
             exit('PDO error ' . $e->getMessage());
@@ -555,7 +557,7 @@ class Dijeljenje implements JsonSerializable{
         // }
 
         // $html .= "</table>";
-        $na_potezu = Karte::findStrongestCard($karte_na_stolu, $row['adut'], $row['na_potezu']);
+        $na_potezu = Karte::findStrongestCard($karte_na_stolu, $row['adut'], $row['na_zvanju']);
         $tim_najjaceg = $na_potezu % 2;
         //sad znamo ko je bacio najjacu kartu, treba jos i izbrojat karte
         $points = Karte::countCards($karte_na_stolu, $row['adut']);
