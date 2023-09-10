@@ -595,6 +595,7 @@ function init() {
 }
 
 function clearNodeChildren(node) {
+    if (node == null) return;
     while (node.firstChild) {
         node.removeChild(node.firstChild);
     }
@@ -604,7 +605,7 @@ function clearNodeChildren(node) {
 function DEBUGprintNumbers() {
     let table = document.getElementById('DEBUG-table');
 
-    if(table != null)clearNodeChildren(table);
+    clearNodeChildren(table);
 
     // Create a function to add a new row with key-value pair
     function addRow(key, value) {
