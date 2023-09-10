@@ -378,7 +378,7 @@ class Karte implements JsonSerializable
             //jaca iz zadane boje(nema aduta u prici)
             $index = 0;
             foreach($karte_u_ruci as $karta){
-                if($karta['boja'] == $adut){
+                if($karta['boja'] == $zadanja_boja){
                     //za desetku
                     if($karta['vrijednost'] == 3){
                         if($noseca_karta_vrijednost != 7){
