@@ -968,7 +968,7 @@ function displayAdut() {
     let razlika = index_igraca - na_zvanju;
     let playerAdut = null;
     if (razlika == 0) {
-        playerAdut = document.getElementById('you');
+        playerAdut = document.getElementById('bot');
     }
     if (razlika == -1 || razlika == 3) {
         playerAdut = document.getElementById('right');
