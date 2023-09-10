@@ -242,7 +242,6 @@ class Karte implements JsonSerializable
                 break;
             }
         }
-        return ($na_zvanju + 3) % 4;
         //trazimo najjacu kartu
         for($i = 0; $i < 4; $i++){
             $karta = $karte_na_stolu[$i];
