@@ -635,7 +635,7 @@ function DEBUGprintNumbers() {
     if (adut != '-'){
         addRow("adut", adut);
     }
-    addRow('auzmies', auzmes);
+    addRow('auzmes', auzmes);
 }
 
 
