@@ -638,7 +638,7 @@ function DEBUGprintNumbers() {
     if (adut != '-'){
         addRow("adut", adut);
     }
-    addRow('auzmies', auzmes);
+    addRow('auzmes', auzmes);
 }
 
 
@@ -969,15 +969,23 @@ function displayAdut() {
     let playerAdut = null;
     if (razlika == 0) {
         playerAdut = document.getElementById('bot-adut');
+        img.style.width = "50px";
+        img.style.height = "50px";
     }
     if (razlika == -1 || razlika == 3) {
         playerAdut = document.getElementById('right-adut');
+        img.style.width = "50px";
+        img.style.height = "50px";
     }
     if (razlika == -3 || razlika == 1) {
         playerAdut = document.getElementById('left-adut');
+        img.style.top = "400px";
+        img.style.left = "680px";
     }
     if (razlika == -2 || razlika == 2) {
         playerAdut = document.getElementById('top-adut');
+        img.style.top = "100px";
+        img.style.left = "680px";
     }
 
     if(!playerAdut.contains(img)){
