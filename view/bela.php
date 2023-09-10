@@ -50,18 +50,10 @@
 </div>
 
 
-<div class="top">
-    <div class="textbox top" id="ally-name"></div>
-</div>
-<div class="right">
-    <div class="textbox right" id="enemy-rt"></div>
-</div>
-<div class="bottom">
-    <div class="textbox bottom" id="you"><?php echo($_SESSION['username']) ?></div>
-</div>
-<div class="left">
-    <div class="textbox left" id="enemy-lt"></div>
-</div>
+<div class="textbox top" id="ally-name"></div>
+<div class="textbox right" id="enemy-rt"></div>
+<div class="textbox bottom" id="you"><?php echo($_SESSION['username']) ?></div>
+<div class="textbox left" id="enemy-lt"></div>
 
 <div class="auzmis-button" id="auzmis">
     <button>auzmis</button>
