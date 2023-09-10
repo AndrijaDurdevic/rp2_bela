@@ -225,8 +225,6 @@ class Karte implements JsonSerializable
                 return $i;
             }
         }
-        //TODO ova funkcija treba do kraja bit sredena
-        return ($na_zvanju + 3) % 4;
         //proci po svim kartama
         $noseca_boja = '-';
         $najjaca_karta_index = $na_zvanju;
