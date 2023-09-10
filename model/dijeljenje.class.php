@@ -503,9 +503,16 @@ class Dijeljenje implements JsonSerializable{
         }
         $novi_auzmes = [];
         //drugi tim ostaje isti
-        $novi_auzmes[($tim_igraca + 1) % 2] = $stari_auzmes[($tim_igraca + 1) % 2];
-        $novi_auzmes[$tim_igraca] = $auzmes;
-        $j_auzmes = json_encode($novi_auzmes);
+        if($tim_igraca == 0){
+            $novi_auzmes[] = $auzmes;
+            $novi_auzmes[] = $stari_auzmes[($tim_igraca + 1) % 2];
+            $j_auzmes = json_encode($novi_auzmes);
+        }
+        else{
+            $novi_auzmes[] = $stari_auzmes[($tim_igraca + 1) % 2];
+            $novi_auzmes[] = $auzmes;
+            $j_auzmes = json_encode($novi_auzmes);
+        }
         //stavi kartu na stol
         $karte_na_stolu[$index_igraca] = $karte_igraca[$index_karte];
         //izbrisi kartu iz ruke
