@@ -558,13 +558,17 @@ class Dijeljenje implements JsonSerializable{
         $rezultat_djeljenja[$tim_najjaceg] += 10; 
         $rezultat_djeljenja = json_encode($rezultat_djeljenja);
         $adut = '-';
+        $auzmes = [];
+        $auzmes[] = 0;
+        $auzmes[] = 0;
+        $auzmes = json_encode($auzmes);
 
         try {
             $karte_na_stolu = json_encode(array_fill(0, 4, null));
             $db = DB::getConnection();
             //ne treba mjenjati na_zvanju brijem
-            $st = $db->prepare('UPDATE games SET faza = 5, na_potezu = (mjesa + 2) % 4, mjesa = (mjesa + 1) % 4, auzmes = 0, adut = :adut, karte_na_stolu = :karte_na_stolu, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
-            $st->execute(array('id' => $id, 'adut' => $adut, 'karte_na_stolu' => $karte_na_stolu, 'rezultat_djeljenja' => $rezultat_djeljenja));
+            $st = $db->prepare('UPDATE games SET faza = 5, na_potezu = (mjesa + 2) % 4, mjesa = (mjesa + 1) % 4, auzmes = :auzmes, adut = :adut, karte_na_stolu = :karte_na_stolu, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
+            $st->execute(array('id' => $id, 'auzmes' => $auzmes, 'adut' => $adut, 'karte_na_stolu' => $karte_na_stolu, 'rezultat_djeljenja' => $rezultat_djeljenja));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
         }
