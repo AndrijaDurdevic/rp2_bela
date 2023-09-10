@@ -41,9 +41,6 @@
             </td>
         </tr>
     </table>
-    <div class="test">
-        <p>jakov je car</p>
-    </div>
     <script src="JS/lobby.js"></script>
     </body>
     </html>
