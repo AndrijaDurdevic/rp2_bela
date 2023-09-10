@@ -576,7 +576,7 @@ function init() {
                 for (index_igraca = 0; index_igraca < 4; index_igraca++) {
                     if (imena_igraca[index_igraca] == username) break;
                 }
-                console.log("izvrsena inicijalizacija, indeks igraca: " + index_igraca + ", karte na stolu: " + karte_stol);
+                console.log("izvrsena inicijalizacija");
                 DEBUGprintNumbers();
                 if (adut != '-'){
                     displayAdut();
@@ -592,6 +592,7 @@ function init() {
 }
 
 function clearNodeChildren(node) {
+    if (node == null) return;
     while (node.firstChild) {
         node.removeChild(node.firstChild);
     }
@@ -601,7 +602,7 @@ function clearNodeChildren(node) {
 function DEBUGprintNumbers() {
     let table = document.getElementById('DEBUG-table');
 
-    if(table != null)clearNodeChildren(table);
+    clearNodeChildren(table);
 
     // Create a function to add a new row with key-value pair
     function addRow(key, value) {
