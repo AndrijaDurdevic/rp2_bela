@@ -983,7 +983,7 @@ function displayAdut() {
     if (razlika == -2 || razlika == 2) {
         playerAdut = document.getElementById('top');
     }
-    if (playerAdut != null) clearNodeChildren(playerAdut);
+    clearNodeChildren(playerAdut);
     playerAdut.appendChild(img);
 }
 
