@@ -946,6 +946,8 @@ function odigrajBela() {
 
 function displayAdut() {
     let img = document.createElement('img');
+    let img1 = document.createElement('img');
+
     if (adut == 'k') {
         img.src = "images/karo.png";
     }
@@ -960,8 +962,11 @@ function displayAdut() {
     }
     img.style.width = "50px";
     img.style.height = "50px";
-    img.style.marginLeft = "50px";
-    //if(index_igraca_koji_zove == null)
+
+    img1.style.width = "50px";
+    img1.style.height = "50px";
+    img1.style.backgroundColor = "transparent";
+
     let razlika = index_igraca - na_zvanju;
     let playerAdut = null;
     if (razlika == 0) {
@@ -977,6 +982,7 @@ function displayAdut() {
         playerAdut = document.getElementById('ally-name');
     }
     clearNodeChildren(playerAdut);
+    playerAdut.appendChild(img1);
     playerAdut.appendChild(img);
 }
 
