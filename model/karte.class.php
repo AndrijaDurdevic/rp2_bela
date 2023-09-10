@@ -180,7 +180,7 @@ class Karte implements JsonSerializable
             }
             //moramo desetku posebno tretirati
 
-            else if($noseca_boja == $karta['boja']){
+            if($noseca_boja == $karta['boja']){
                 if($karta['vrijednost'] == 3){
                     if($noseca_boja == $karta['boja'] && $najjaca_karta_snaga < 7){
                         $najjaca_karta_snaga = $karta['vrijednost'];
@@ -226,7 +226,7 @@ class Karte implements JsonSerializable
             }
         }
         //TODO ova funkcija treba do kraja bit sredena
-        return ($na_zvanju + 3) % 4;
+        //return ($na_zvanju + 3) % 4;
         //proci po svim kartama
         $noseca_boja = '-';
         $najjaca_karta_index = $na_zvanju;
@@ -242,6 +242,7 @@ class Karte implements JsonSerializable
                 break;
             }
         }
+        return ($na_zvanju + 3) % 4;
         //trazimo najjacu kartu
         for($i = 0; $i < 4; $i++){
             $karta = $karte_na_stolu[$i];
@@ -255,8 +256,7 @@ class Karte implements JsonSerializable
                 $najjaca_karta_snaga = -1;
             }
             //moramo desetku posebno tretirati
-
-            else if($noseca_boja == $karta['boja']){
+            if($noseca_boja == $karta['boja']){
                 if($karta['vrijednost'] == 3){
                     if($noseca_boja == $karta['boja'] && $najjaca_karta_snaga < 7){
                         $najjaca_karta_snaga = $karta['vrijednost'];
