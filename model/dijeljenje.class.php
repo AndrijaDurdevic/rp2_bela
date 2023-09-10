@@ -457,7 +457,7 @@ class Dijeljenje implements JsonSerializable{
     static function throwCard($id, $index_karte, $username) {
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('SELECT adut, na_zvanju, karte_0, karte_1, karte_2, karte_3, karte_na_stolu, imena_igraca FROM games WHERE id=:id');
+            $st = $db->prepare('SELECT na_potezu, adut, na_zvanju, karte_0, karte_1, karte_2, karte_3, karte_na_stolu, imena_igraca FROM games WHERE id=:id');
             $st->execute(array('id' => $id));
         } catch (PDOException $e) {
             exit('PDO error ' . $e->getMessage());
@@ -485,7 +485,7 @@ class Dijeljenje implements JsonSerializable{
         $auzmes = 0;
         if($karte_na_stolu[($index_igraca + 3) % 4] != null){
             //TODO popravit is legal card i ubacit tu
-            $dozvoljeni_potezi = Karte::isLegalCard(json_decode($row[$ime_karata], true), json_decode($row['karte_na_stolu'], true), $row['adut'], $row['na_zvanju']);
+            $dozvoljeni_potezi = Karte::isLegalCard(json_decode($row[$ime_karata], true), json_decode($row['karte_na_stolu'], true), $row['adut'], $row['na_zvanju'], $row['na_potezu']);
             $auzmes = 1;
             foreach($dozvoljeni_potezi as $dozvoljeni_index){
                 if($dozvoljeni_index == $index_karte){
