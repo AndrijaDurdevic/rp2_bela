@@ -111,13 +111,13 @@ class Dijeljenje implements JsonSerializable{
             exit('PDO error ' . $e->getMessage());
         }
         
-        $row = $st->fetch(PDO::FETCH_ASSOC); // Specify fetch mode as PDO::FETCH_ASSOC
+        $row = $st->fetch(PDO::FETCH_ASSOC);
         if ($row === false) {
             return null;
         }
         $karte_igraca = [];
         for($i = 0; $i < 4; $i++){
-            $karte_igraca[$i] = json_decode($row['karte_'.$i], true); // Decode JSON string to associative array
+            $karte_igraca[$i] = json_decode($row['karte_'.$i], true);
         }
 
         //sada imamo array karata
@@ -457,7 +457,7 @@ class Dijeljenje implements JsonSerializable{
     static function throwCard($id, $index_karte, $username) {
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('SELECT na_potezu, adut, na_zvanju, karte_0, karte_1, karte_2, karte_3, karte_na_stolu, imena_igraca FROM games WHERE id=:id');
+            $st = $db->prepare('SELECT na_potezu, adut, auzmes, na_zvanju, karte_0, karte_1, karte_2, karte_3, karte_na_stolu, imena_igraca FROM games WHERE id=:id');
             $st->execute(array('id' => $id));
         } catch (PDOException $e) {
             exit('PDO error ' . $e->getMessage());
@@ -474,6 +474,7 @@ class Dijeljenje implements JsonSerializable{
                 break;
             }
         }
+        $tim_igraca = $index_igraca % 2;
         $ime_karata = 'karte_' . $index_igraca;
         $karte_igraca = json_decode($row[$ime_karata]);
         $karte_na_stolu = json_decode($row['karte_na_stolu']);
@@ -481,16 +482,16 @@ class Dijeljenje implements JsonSerializable{
         //provjeri je li legalan potez
         $debug_index = [];
         $debug_index[] = $index_karte-1;
+        $stari_auzmes = json_decode($row['auzmes'], true);
         
-        $auzmes = 0;
-        if($karte_na_stolu[($index_igraca + 3) % 4] != null){
+        $auzmes = $stari_auzmes[$tim_igraca];
+        if($karte_na_stolu[($index_igraca + 3) % 4] != null && $auzmes == 0){
             $prvi_bacio = ($index_igraca + 3) % 4;
             for($prvi_bacio = ($index_igraca + 3) % 4; $karte_na_stolu[$prvi_bacio] != null; $prvi_bacio = ($prvi_bacio + 3) % 4){
                 if($prvi_bacio == $index_igraca) break;//ovo realno ne treba
             }
             $prvi_bacio = ($prvi_bacio + 1) % 4;
 
-            //TODO popravit is legal card i ubacit tu
             $dozvoljeni_potezi = Karte::isLegalCard(json_decode($row[$ime_karata], true), json_decode($row['karte_na_stolu'], true), $row['adut'], $prvi_bacio, $row['na_potezu']);
             $auzmes = 1;
             foreach($dozvoljeni_potezi as $dozvoljeni_index){
@@ -500,6 +501,11 @@ class Dijeljenje implements JsonSerializable{
                 }
             }
         }
+        $novi_auzmes = [];
+        //drugi tim ostaje isti
+        $novi_auzmes[($tim_igraca + 1) % 2] = $stari_auzmes[($tim_igraca + 1) % 2];
+        $novi_auzmes[$tim_igraca] = $auzmes;
+        $j_auzmes = json_encode($novi_auzmes);
         //stavi kartu na stol
         $karte_na_stolu[$index_igraca] = $karte_igraca[$index_karte];
         //izbrisi kartu iz ruke
@@ -514,7 +520,7 @@ class Dijeljenje implements JsonSerializable{
         try {
             $db = DB::getConnection();
             $st = $db->prepare('UPDATE games SET na_potezu = (na_potezu + 1) % 4, auzmes = :auzmes, karte_na_stolu = :karte_na_stolu, karte_0 = :karte_0, karte_1 = :karte_1, karte_2 = :karte_2, karte_3 = :karte_3 WHERE id = :id');
-            $st->execute(array('auzmes' => $auzmes, 'karte_na_stolu' => $row['karte_na_stolu'], 'karte_0' => $row['karte_0'], 'karte_1' => $row['karte_1'], 'karte_2' => $row['karte_2'], 'karte_3' => $row['karte_3'], 'id' => $id));
+            $st->execute(array('auzmes' => $j_auzmes, 'karte_na_stolu' => $row['karte_na_stolu'], 'karte_0' => $row['karte_0'], 'karte_1' => $row['karte_1'], 'karte_2' => $row['karte_2'], 'karte_3' => $row['karte_3'], 'id' => $id));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
         }
