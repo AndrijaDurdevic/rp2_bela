@@ -480,17 +480,20 @@ class Dijeljenje implements JsonSerializable{
 
         //provjeri je li legalan potez
         $debug_index = [];
-        $debug_index[] = $index_karte - 1;
-
-        $dozvoljeni_potezi = $debug_index;//Karte::isLegalCard($karte_igraca, $karte_na_stolu, $row['adut'], $row['na_zvanju']);
-        $auzmes = 1;
-        foreach($dozvoljeni_potezi as $dozvoljeni_index){
-            if($dozvoljeni_index == $index_karte){
-                $auzmes = 0;
-                break;
+        $debug_index[] = $index_karte-1;
+        
+        $auzmes = 0;
+        if($karte_na_stolu[($index_igraca + 3) % 4] != null){
+            //TODO popravit is legal card i ubacit tu
+            $dozvoljeni_potezi = []; //Karte::isLegalCard(json_decode($row[$ime_karata], true), json_decode($row['karte_na_stolu'], true), $row['adut'], $row['na_zvanju']);
+            $auzmes = 1;
+            foreach($dozvoljeni_potezi as $dozvoljeni_index){
+                if($dozvoljeni_index == $index_karte){
+                    $auzmes = 0;
+                    break;
+                }
             }
         }
-
         //stavi kartu na stol
         $karte_na_stolu[$index_igraca] = $karte_igraca[$index_karte];
         //izbrisi kartu iz ruke
@@ -562,15 +565,6 @@ class Dijeljenje implements JsonSerializable{
             return null;
         }
         $karte_na_stolu = json_decode($row['karte_na_stolu'], true);
-        //TODO
-        // // Debugging table for cards on the table
-        // $html = '<table style="left: 1100px; top: 100px">';
-        // $html .= "<tr><th>Karte na stolu:</th></tr>";
-        // foreach ($karte_na_stolu as $karta) {
-        //     $html .= "<tr><td>" . $karta['slika'] . "</td></tr>";
-        // }
-
-        // $html .= "</table>";
         $na_potezu = Karte::findStrongestCard($karte_na_stolu, $row['adut'], $row['na_zvanju']);
         $tim_najjaceg = $na_potezu % 2;
         //sad znamo ko je bacio najjacu kartu, treba jos i izbrojat karte
