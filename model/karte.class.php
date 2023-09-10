@@ -219,14 +219,14 @@ class Karte implements JsonSerializable
         for($i = 0; $i < 4; $i++){
             $karta = $karte_na_stolu[$i];
             if($karta == null){
-                $index++;
                 continue;
             }
             if($karta['boja'] == $adut && $karta['vrijednost'] == 2){
                 return $i;
             }
         }
-
+        //TODO ova funkcija treba do kraja bit sredena
+        return ($na_zvanju + 3) % 4;
         //proci po svim kartama
         $noseca_boja = '-';
         $najjaca_karta_index = $na_zvanju;
