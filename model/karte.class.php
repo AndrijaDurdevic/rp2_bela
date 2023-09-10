@@ -204,9 +204,9 @@ class Karte implements JsonSerializable
     }
 
     //drugacije jer ima null vrijednosti
-    public static function findStrongestCardOnTable($karte_na_stolu, $adut, $na_zvanju, $na_potezu) {
+    public static function findStrongestCardOnTable($karte_na_stolu, $adut, $prvi_bacio, $na_potezu) {
         //decko u adutu?
-        for($i = $na_zvanju; $i != $na_potezu; $i = ($i + 1) % 4){
+        for($i = $prvi_bacio; $i != $na_potezu; $i = ($i + 1) % 4){
             $karta = $karte_na_stolu[$i];
             if($karta == null){
                 continue;
@@ -216,7 +216,7 @@ class Karte implements JsonSerializable
             }
         }
         //deva u adutu?
-        for($i = $na_zvanju; $i != $na_potezu; $i = ($i + 1) % 4){
+        for($i = $prvi_bacio; $i != $na_potezu; $i = ($i + 1) % 4){
             $karta = $karte_na_stolu[$i];
             if($karta == null){
                 continue;
@@ -227,21 +227,21 @@ class Karte implements JsonSerializable
         }
         //proci po svim kartama
         $noseca_boja = '-';
-        $najjaca_karta_index = $na_zvanju;
+        $najjaca_karta_index = $prvi_bacio;
         $najjaca_karta_snaga = -1;
         //petlja samo za saznat boju na dnu
-        for($i = $na_zvanju; $i != $na_potezu; $i = ($i + 1) % 4){
+        for($i = $prvi_bacio; $i != $na_potezu; $i = ($i + 1) % 4){
             $karta = $karte_na_stolu[$i];
             if($karta == null){
                 continue;
             }
-            if($i == $na_zvanju){
+            if($i == $prvi_bacio){
                 $noseca_boja = $karta['boja'];
                 break;
             }
         }
         //trazimo najjacu kartu
-        for($i = $na_zvanju; $i != $na_potezu; $i = ($i + 1) % 4){
+        for($i = $prvi_bacio; $i != $na_potezu; $i = ($i + 1) % 4){
             $karta = $karte_na_stolu[$i];
             if($karta == null){
                 continue;
@@ -278,12 +278,12 @@ class Karte implements JsonSerializable
     //funkcija za trazenje jacih karata od zadane karte
     //dobimo karte(od nekog igraca u ruci), druge karte(na stolu)
     //vraca array s dozvoljenim indeksima()
-    public static function isLegalCard($karte_u_ruci, $karte_na_stolu, $adut, $na_zvanju, $na_potezu){
+    public static function isLegalCard($karte_u_ruci, $karte_na_stolu, $adut, $prvi_bacio, $na_potezu){
         $noseca_boja = '-';
         //petlja samo za saznat nosecu boju
         $index = 0;
         foreach($karte_na_stolu as $karta){
-            if($index == $na_zvanju){
+            if($index == $prvi_bacio){
                 $noseca_boja = $karta['boja'];
                 break;
             }
@@ -291,7 +291,7 @@ class Karte implements JsonSerializable
         }
 
         //treba nam najjaca karta iz danih karata
-        $najjaca_karta_na_stolu = Karte::findStrongestCardOnTable($karte_na_stolu, $adut, $na_zvanju, $na_potezu);
+        $najjaca_karta_na_stolu = Karte::findStrongestCardOnTable($karte_na_stolu, $adut, $prvi_bacio, $na_potezu);
 
         //sad kad ovo imamo je jasno da nam ne treba gornja logika nego mozemo samo konstantno pristupit boji tog elementa
         $noseca_karta_boja = $karte_na_stolu[$najjaca_karta_na_stolu]['boja'];
