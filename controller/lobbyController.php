@@ -26,7 +26,6 @@ class lobbyController
 
         //u izborniku za stvaranje nove igre
         $name = $_SESSION['username'];
-        echo "jakov milinkovic";
         require_once __DIR__ . '/../view/create_game.php';
         //kad izademo iz ovoga idemo u game lobby
     }

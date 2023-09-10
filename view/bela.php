@@ -49,11 +49,19 @@
     </div>
 </div>
 
+<div id="top-adut">
+    <div class="textbox top" id="ally-name"></div>
+</div>
+<div id="left-adut">
+    <div class="textbox right" id="enemy-rt"></div>
+</div>
+<div id="right-adut">
+    <div class="textbox bottom" id="you"><?php echo($_SESSION['username']) ?></div>
+</div>
+<div id="bot-adut">
+    <div class="textbox left" id="enemy-lt"></div>
+</div>
 
-<div class="textbox top" id="ally-name"></div>
-<div class="textbox right" id="enemy-rt"></div>
-<div class="textbox bottom" id="you"><?php echo($_SESSION['username']) ?></div>
-<div class="textbox left" id="enemy-lt"></div>
 
 <div class="auzmis-button" id="auzmis">
     <button>auzmis</button>

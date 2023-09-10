@@ -968,16 +968,16 @@ function displayAdut() {
     let razlika = index_igraca - na_zvanju;
     let playerAdut = null;
     if (razlika == 0) {
-        playerAdut = document.getElementById('bot');
+        playerAdut = document.getElementById('bot-adut');
     }
     if (razlika == -1 || razlika == 3) {
-        playerAdut = document.getElementById('right');
+        playerAdut = document.getElementById('right-adut');
     }
     if (razlika == -3 || razlika == 1) {
-        playerAdut = document.getElementById('left');
+        playerAdut = document.getElementById('left-adut');
     }
     if (razlika == -2 || razlika == 2) {
-        playerAdut = document.getElementById('top');
+        playerAdut = document.getElementById('top-adut');
     }
 
     if(!playerAdut.contains(img)){
