@@ -50,7 +50,10 @@ class Igra implements JsonSerializable{
             $j_na_potezu = 1; //na_potezu(int)
             $j_game_type = 1; //1 - public, 0 - private
             $j_mjesa = 0; //mjesa(int)
-            $j_auzmes = 0; //auzmes(int)
+            $auzmes = [];   //zvanja(array int)
+            $auzmes[0] = 0;
+            $auzmes[1] = 0;
+            $j_auzmes = json_encode($auzmes);
             $j_na_zvanju = 0; //na_zvanju(int)
             $j_adut = '-';
             $j_imena_igraca = json_encode($this->imena_igraca);  //imena(array string)

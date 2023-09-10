@@ -69,7 +69,7 @@ try
 		'max_pobjeda int,' .
 		'na_potezu int NOT NULL,' .
 		'mjesa int NOT NULL,' .
-		'auzmes int NOT NULL,' .
+		'auzmes varchar(500) NOT NULL,' .
 		'na_zvanju int NOT NULL,' .
 		'adut varchar(1) NOT NULL,' .
 		'imena_igraca varchar(1000) NOT NULL,' .
