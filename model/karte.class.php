@@ -279,12 +279,12 @@ class Karte implements JsonSerializable
     //dobimo karte(od nekog igraca u ruci), druge karte(na stolu)
     //vraca array s dozvoljenim indeksima()
     public static function isLegalCard($karte_u_ruci, $karte_na_stolu, $adut, $prvi_bacio, $na_potezu){
-        $noseca_boja = '-';
+        $zadanja_boja = '-';
         //petlja samo za saznat nosecu boju
         $index = 0;
         foreach($karte_na_stolu as $karta){
             if($index == $prvi_bacio){
-                $noseca_boja = $karta['boja'];
+                $zadanja_boja = $karta['boja'];
                 break;
             }
             $index = ($index + 1) % 4;
@@ -300,88 +300,231 @@ class Karte implements JsonSerializable
         //sada biramo karte iz ruke koje smijemo baciti(indexe)
         $legal_move = [];
 
-        //dva slucaja
-        if($noseca_boja != $adut && $noseca_karta_boja == $adut){
-            //treba komentirat slucaj kada prva karta nije adut, ali je bacen adut
-            //tada se moze baciti bilo koja karta u donjoj boji a ako nema onda se baca jaci ili bilokoj adut
-            //bilokoja karta u boji
-            $index = 0;
-            foreach($karte_u_ruci as $karta){
-                if($karta['boja'] == $noseca_boja){
-                    $legal_move[] = $index;
+        //ako dolje nije adut
+            //ako je bacen adut
+                //moze bilokoja iz zadane boje
+                //ako ne onda jaci adut
+                //onda bilokoj adut
+                //bilokoja karta
+            //ako nije bacen adut
+                //jaca iz zadane boje
+                //bilokoja iz zadane boje
+                //bilokoji adut
+                //bilokoja karta
+        //ako je dolje
+            //bacen adut
+                //jaci adut
+                //bilokoji adut
+                //bilokoja karta
+
+
+        //preuredeno:
+
+        //ako je bacen adut
+            //ako dolje nije adut
+                //moze bilokoja iz zadane boje
+            //jaci adut
+        //ako nije bacen adut i adut nije zadan
+            //jaca iz zadane boje
+            //bilokoja iz zadane boje
+        //bilokoji adut
+        //bilokoja karta
+        if($noseca_karta_boja == $adut){
+            //ako dolje nije adut moze bilokoja iz zadane boje
+            if($zadanja_boja != $adut){
+                $index = 0;
+                foreach($karte_u_ruci as $karta){
+                    if($karta['boja'] == $zadanja_boja){
+                        $legal_move[] = $index;
+                    }
+                $index++;
                 }
-            $index++;
             }
             //jaci adut
+            //moze biti drugacije samo u slucaju
             if(count($legal_move) == 0){
                 $index = 0;
                 foreach($karte_u_ruci as $karta){
                     if($karta['boja'] == $adut){
-                        //TODO dodaj logiku za 10, i adut
-                        if($karta['vrijednost'] > $noseca_karta_vrijednost){
+                        //ako je najjaci decko break odmah
+                        if($noseca_karta_vrijednost == 4) break;
+                        //ako je najjaca deva moze jedino bit decko
+                        else if($noseca_karta_vrijednost == 2 && $karta['vrijednost'] == 4) break;
+                        //za decka u ruci
+                        else if($karta['vrijednost'] == 4) $legal_move[] = $index;
+                        //za devu u ruci
+                        else if($karta['vrijednost'] == 2 && $noseca_karta_vrijednost != 4) $legal_move[] = $index;
+                        //ak smo dosli dalje znamo da nisu deva i decko u igri
+                        //za desetku
+                        else if($karta['vrijednost'] == 3){
+                            if($noseca_karta_vrijednost != 7){
+                                $legal_move[] = $index;
+                            }
+                        }
+                        else if($noseca_karta_vrijednost == 3){
+                            if( $karta['vrijednost'] == 7){
+                                $legal_move[] = $index;
+                            }
+                        }
+                        else if($karta['vrijednost'] > $noseca_karta_vrijednost){
                             $legal_move[] = $index;
                         }
                     }
                 $index++;
                 }
             }
-            //bilokoj adut
-            if(count($legal_move) == 0){
-                $index = 0;
-                foreach($karte_u_ruci as $karta){
-                    if($karta['boja'] == $adut){
-                        $legal_move[] = $index;
-                    }
-                $index++;
-                }
-            }
-            //bilokoja karta
-            if(count($legal_move) == 0){
-                for($i = 0; $i < count($karte_u_ruci); $i++){
-                    $legal_move[] = $i;
-                }
-            }
         }
         else{
-            //prvi krug biramo samo jace karte
+            //jaca iz zadane boje(nema aduta u prici)
             $index = 0;
             foreach($karte_u_ruci as $karta){
-                if($karta['boja'] == $noseca_boja){
-                    //TODO dodaj logiku za 10, i adut
-                    if($karta['vrijednost'] > $noseca_karta_vrijednost){
+                if($karta['boja'] == $adut){
+                    //za desetku
+                    if($karta['vrijednost'] == 3){
+                        if($noseca_karta_vrijednost != 7){
+                            $legal_move[] = $index;
+                        }
+                    }
+                    else if($noseca_karta_vrijednost == 3){
+                        if( $karta['vrijednost'] == 7){
+                            $legal_move[] = $index;
+                        }
+                    }
+                    else if($karta['vrijednost'] > $noseca_karta_vrijednost){
                         $legal_move[] = $index;
                     }
                 }
             $index++;
             }
-            //ako je prazno znaci nema jacih, moze bilo koja u toj boji
+            //bilokoja iz zadane boje
             if(count($legal_move) == 0){
                 $index = 0;
                 foreach($karte_u_ruci as $karta){
-                    if($karta['boja'] == $noseca_boja){
+                    if($karta['boja'] == $zadanja_boja){
                         $legal_move[] = $index;
                     }
                 $index++;
-                }
-            }
-            //ako je idalje prazno znaci da nema te boje, sad granat prema tome je li ta boja adut ili ne
-            //noseca_boja nije adut znaci moze bilo koji adut
-            if(count($legal_move) == 0 && $noseca_boja != $adut){
-                $index = 0;
-                foreach($karte_u_ruci as $karta){
-                    if($karta['boja'] == $adut){
-                        $legal_move[] = $index;
-                    }
-                $index++;
-                }
-            }
-            //idalje prazno znaci moze bilokoja karta
-            if(count($legal_move) == 0){
-                for($i = 0; $i < count($karte_u_ruci); $i++){
-                    $legal_move[] = $i;
                 }
             }
         }
+        //bilokoji adut
+        if(count($legal_move) == 0){
+            $index = 0;
+            foreach($karte_u_ruci as $karta){
+                if($karta['boja'] == $adut){
+                    $legal_move[] = $index;
+                }
+            $index++;
+            }
+        }
+        //bilokoja karta
+        if(count($legal_move) == 0){
+            for($i = 0; $i < count($karte_u_ruci); $i++){
+                $legal_move[] = $i;
+            }
+        }
+
+        // //dva slucaja
+        // if($zadanja_boja != $adut && $noseca_karta_boja == $adut){
+        //     //treba komentirat slucaj kada prva karta nije adut, ali je bacen adut
+        //     //tada se moze baciti bilo koja karta u donjoj boji a ako nema onda se baca jaci ili bilokoj adut
+        //     //bilokoja karta u boji
+        //     $index = 0;
+        //     foreach($karte_u_ruci as $karta){
+        //         if($karta['boja'] == $zadanja_boja){
+        //             $legal_move[] = $index;
+        //         }
+        //     $index++;
+        //     }
+        //     //jaci adut
+        //     if(count($legal_move) == 0){
+        //         $index = 0;
+        //         foreach($karte_u_ruci as $karta){
+        //             if($karta['boja'] == $adut){
+        //                 //ako je najjaci decko break odmah
+        //                 if($noseca_karta_vrijednost == 4) break;
+        //                 //ako je najjaca deva moze jedino bit decko
+        //                 else if($noseca_karta_vrijednost == 2 && $karta['vrijednost'] == 4) break;
+        //                 //za decka u ruci
+        //                 else if($karta['vrijednost'] == 4) $legal_move[] = $index;
+        //                 //za devu u ruci
+        //                 else if($karta['vrijednost'] == 2 && $noseca_karta_vrijednost != 4) $legal_move[] = $index;
+        //                 //ak smo dosli dalje znamo da nisu deva i decko u igri
+        //                 //za desetku
+        //                 else if($karta['vrijednost'] == 3){
+        //                     if($noseca_karta_vrijednost != 7){
+        //                         $legal_move[] = $index;
+        //                     }
+        //                 }
+        //                 else if($noseca_karta_vrijednost == 3){
+        //                     if( $karta['vrijednost'] == 7){
+        //                         $legal_move[] = $index;
+        //                     }
+        //                 }
+        //                 else if($karta['vrijednost'] > $noseca_karta_vrijednost){
+        //                     $legal_move[] = $index;
+        //                 }
+        //             }
+        //         $index++;
+        //         }
+        //     }
+        //     //bilokoj adut
+        //     if(count($legal_move) == 0){
+        //         $index = 0;
+        //         foreach($karte_u_ruci as $karta){
+        //             if($karta['boja'] == $adut){
+        //                 $legal_move[] = $index;
+        //             }
+        //         $index++;
+        //         }
+        //     }
+        //     //bilokoja karta
+        //     if(count($legal_move) == 0){
+        //         for($i = 0; $i < count($karte_u_ruci); $i++){
+        //             $legal_move[] = $i;
+        //         }
+        //     }
+        // }
+        // else{
+        //     //prvi krug biramo samo jace karte
+        //     $index = 0;
+        //     foreach($karte_u_ruci as $karta){
+        //         if($karta['boja'] == $zadanja_boja){
+        //             //TODO dodaj logiku za 10, i adut
+        //             if($karta['vrijednost'] > $noseca_karta_vrijednost){
+        //                 $legal_move[] = $index;
+        //             }
+        //         }
+        //     $index++;
+        //     }
+        //     //ako je prazno znaci nema jacih, moze bilo koja u toj boji
+        //     if(count($legal_move) == 0){
+        //         $index = 0;
+        //         foreach($karte_u_ruci as $karta){
+        //             if($karta['boja'] == $zadanja_boja){
+        //                 $legal_move[] = $index;
+        //             }
+        //         $index++;
+        //         }
+        //     }
+        //     //ako je idalje prazno znaci da nema te boje, sad granat prema tome je li ta boja adut ili ne
+        //     //noseca_boja nije adut znaci moze bilo koji adut
+        //     if(count($legal_move) == 0 && $zadanja_boja != $adut){
+        //         $index = 0;
+        //         foreach($karte_u_ruci as $karta){
+        //             if($karta['boja'] == $adut){
+        //                 $legal_move[] = $index;
+        //             }
+        //         $index++;
+        //         }
+        //     }
+        //     //idalje prazno znaci moze bilokoja karta
+        //     if(count($legal_move) == 0){
+        //         for($i = 0; $i < count($karte_u_ruci); $i++){
+        //             $legal_move[] = $i;
+        //         }
+        //     }
+        // }
         return $legal_move;
     }
 
