@@ -965,7 +965,6 @@ function displayAdut() {
 
     img1.style.width = "50px";
     img1.style.height = "50px";
-    img1.style.backgroundColor = "transparent";
 
     let razlika = index_igraca - na_zvanju;
     let playerAdut = null;
