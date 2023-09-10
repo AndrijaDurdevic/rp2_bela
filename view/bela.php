@@ -56,7 +56,7 @@
 <div class="right">
     <div class="textbox right" id="enemy-rt"></div>
 </div>
-<div class="buttom">
+<div class="bottom">
     <div class="textbox bottom" id="you"><?php echo($_SESSION['username']) ?></div>
 </div>
 <div class="left">

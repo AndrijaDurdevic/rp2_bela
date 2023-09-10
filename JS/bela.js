@@ -37,6 +37,7 @@ var index_igraca;
 var username;
 var auzmes;
 var na_zvanju;
+var DEBUG = true;
 
 function removeNodeChildren(node) {
     if (node != null) {
@@ -577,7 +578,9 @@ function init() {
                     if (imena_igraca[index_igraca] == username) break;
                 }
                 console.log("izvrsena inicijalizacija, indeks igraca: " + index_igraca + ", karte na stolu: " + karte_stol);
-                DEBUGprintNumbers();
+                if (DEBUG == true){
+                    DEBUGprintNumbers();
+                }
                 if (adut != '-'){
                     displayAdut();
                 }
@@ -969,19 +972,18 @@ function displayAdut() {
     let razlika = index_igraca - na_zvanju;
     let playerAdut = null;
     if (razlika == 0) {
-        playerAdut = document.getElementById('you');
+        playerAdut = document.getElementById('bottom');
     }
     if (razlika == -1 || razlika == 3) {
-        playerAdut = document.getElementById('enemy-rt');
+        playerAdut = document.getElementById('right');
     }
     if (razlika == -3 || razlika == 1) {
-        playerAdut = document.getElementById('enemy-lt');
+        playerAdut = document.getElementById('left');
     }
     if (razlika == -2 || razlika == 2) {
-        playerAdut = document.getElementById('ally-name');
+        playerAdut = document.getElementById('top');
     }
     clearNodeChildren(playerAdut);
-    playerAdut.appendChild(img1);
     playerAdut.appendChild(img);
 }
 
