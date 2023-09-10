@@ -158,6 +158,26 @@
     left: 200px;
 }
 
+.bot-adut {
+    top: 700px;
+    left: 650px
+}
+
+.top-adut {
+    top: 100px;
+    left: 650px;
+}
+
+.right-adut {
+    top: 400px;
+    left: 1000px;
+}
+
+.left-adut {
+    top: 400px;
+    left: 200px;
+}
+
 .textbox.bottom {
     top: 700px;
     left: 650px
