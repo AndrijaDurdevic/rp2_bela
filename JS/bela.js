@@ -1003,6 +1003,11 @@ function displayAdut() {
 
 function undisplayAdut() {
     //TODO makni aduta ako postoji
+    playerAdut = document.getElementById('you');
+    playerAdut = document.getElementById('enemy-rt');
+    playerAdut = document.getElementById('enemy-lt');
+    playerAdut = document.getElementById('ally-name');
+
     return;
 }
 
