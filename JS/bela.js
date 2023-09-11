@@ -584,18 +584,19 @@ function init() {
                 if (adut != '-'){
                     displayAdut();
                 }
-                if (1){
+                if (0){
                     button = document.getElementById("auzmis-b");
                     button.removeEventListener("click", function(){});
                     button.remove();
                 }
                 if(faza == 3 || faza == 4){
+                    var button = document.createElement("auzmis-b");
+
                     button.textContent = "auzmis";
                     button.id = "auzmis-b";
                     document.getElementById("auzmis").appendChild(button);
-                    button.addEventListener("click", buttonClickHandler); // Optional: Add a click event handler
+                    button.addEventListener("click", function (){}); // Optional: Add a click event handler
 
-                    var button = document.getElementById("myButton");
                     button.addEventListener("click", function () {
                         //pozovi funkciju iz djeljenja koja dodjeli bodove ovisno postoji li auzmes
 
