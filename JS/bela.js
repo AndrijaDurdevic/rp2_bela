@@ -1045,10 +1045,16 @@ function displayZvanja(zvanja) {
 }
 
 function prikaziRezultatDjeljenja() {
-    mi = document.getElementById('mi');
-    vi = document.getElementById('vi');
+    let mi = document.getElementById('mi');
+    let vi = document.getElementById('vi');
     mi.textContent = rezultat_partije[0];
     vi.textContent = rezultat_partije[1];
+
+    let mii = document.getElementById('mi-igra');
+    let vii = document.getElementById('vi-igra');
+
+    mii.textContent = rezultat_igre[0];
+    vii.textContent = rezultat_igre[1];
 }
 
 

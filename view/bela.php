@@ -17,6 +17,10 @@
             <td id="mi">0</td>
             <td id="vi">0</td>
         </tr>
+        <tr>
+            <td id="mi-igra"></td>
+            <td id="vi-igra"></td>
+        </tr>
     </table>
     <table id="DEBUG-table"></table>
 </div>
