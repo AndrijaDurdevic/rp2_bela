@@ -584,6 +584,11 @@ function init() {
                 if (adut != '-'){
                     displayAdut();
                 }
+                //TODO maknut ako postoji
+                if($faza == 3 || $faza == 4){
+                    var button = document.getElementById("myButton");
+                    button.addEventListener("click", myFunction);
+                }
                 resolve(); // Resolve the promise to indicate success
             },
             error: function (xhr, status, error) {
