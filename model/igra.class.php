@@ -280,9 +280,8 @@ class Igra implements JsonSerializable{
     }
 
     static function leaveGame($id, $username){
-        Igra::leaveLobby($id, $username);
         Igra::leaveStartedGame($id, $username);
-
+        Igra::leaveLobby($id, $username);
     }
 
     static function leaveLobby($id, $username){
@@ -290,7 +289,7 @@ class Igra implements JsonSerializable{
         try
         {
             $db = DB::getConnection();
-            $st = $db->prepare( 'SELECT imena_igraca FROM lobby WHERE id=:id' );
+            $st = $db->prepare( 'SELECT broj_igraca, imena_igraca FROM lobby WHERE id=:id' );
             $st->execute( array( 'id' => $id ) );
         }
         catch( PDOException $e ) { exit( 'PDO error ' . $e->getMessage() ); }
@@ -298,6 +297,18 @@ class Igra implements JsonSerializable{
         $row = $st->fetch();
         if( $row === false )
             return false;
+        //jedini igrac pa izbrisi retke u bazama
+        if($row['broj_igraca'] == 1){
+            try {
+                $st = $db->prepare('DELETE FROM lobby WHERE id = :id');
+                $st->execute(array('id' => $id));
+                $st = $db->prepare('DELETE FROM games WHERE id = :id');
+                $st->execute(array('id' => $id));
+            } catch (PDOException $e) {
+                exit("PDO error [update lobby]: " . $e->getMessage());
+            }
+            return;
+        }
 
         $igraci = json_decode($row['imena_igraca']);
         for($i = 0; $i < 4; $i++){

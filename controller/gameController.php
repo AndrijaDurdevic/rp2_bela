@@ -51,7 +51,7 @@ class GameController
         $player_game_info['max_pobjeda'] = $game_info['max_pobjeda'];
         $player_game_info['na_potezu'] = $game_info['na_potezu'];
         $player_game_info['mjesa'] = $game_info['mjesa'];
-        $player_game_info['auzmes'] = $game_info['auzmes'];
+        //$player_game_info['auzmes'] = $game_info['auzmes'];
         $player_game_info['na_zvanju'] = $game_info['na_zvanju'];
         $player_game_info['adut'] = $game_info['adut'];
         $player_game_info['imena_igraca'] = json_decode($game_info['imena_igraca']);

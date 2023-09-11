@@ -596,13 +596,14 @@ class Dijeljenje implements JsonSerializable{
         $auzmes[] = 0;
         $auzmes[] = 0;
         $auzmes = json_encode($auzmes);
+        $karte = json_encode([]);
 
         try {
             $karte_na_stolu = json_encode(array_fill(0, 4, null));
             $db = DB::getConnection();
             //ne treba mjenjati na_zvanju brijem
-            $st = $db->prepare('UPDATE games SET na_potezu = (mjesa + 2) % 4, mjesa = (mjesa + 1) % 4, auzmes = :auzmes, adut = :adut, karte_na_stolu = :karte_na_stolu, rezultat_igre = :rezultat_igre, rezultat_partije = :rezultat_partije, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
-            $st->execute(array('id' => $id, 'auzmes' => $auzmes, 'adut' => $adut, 'karte_na_stolu' => $karte_na_stolu, 'rezultat_igre' => $rezultat_igre, 'rezultat_partije' => $rezultat_partije, 'rezultat_djeljenja' => $rezultat_djeljenja));
+            $st = $db->prepare('UPDATE games SET faza = 5, na_potezu = (mjesa + 2) % 4, mjesa = (mjesa + 1) % 4, auzmes = :auzmes, adut = :adut, karte_na_stolu = :karte_na_stolu, karte_0 = :karte_0, karte_1 = :karte_1, karte_2 = :karte_2, karte_3 = :karte_3, rezultat_igre = :rezultat_igre, rezultat_partije = :rezultat_partije, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
+            $st->execute(array('id' => $id, 'auzmes' => $auzmes, 'adut' => $adut, 'karte_na_stolu' => $karte_na_stolu, 'karte_0' => $karte, 'karte_1' => $karte, 'karte_2' => $karte, 'karte_3' => $karte, 'rezultat_igre' => $rezultat_igre, 'rezultat_partije' => $rezultat_partije, 'rezultat_djeljenja' => $rezultat_djeljenja));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
         }
@@ -684,7 +685,7 @@ class Dijeljenje implements JsonSerializable{
             $karte_na_stolu = json_encode(array_fill(0, 4, null));
             $db = DB::getConnection();
             //ne treba mjenjati na_zvanju brijem
-            $st = $db->prepare('UPDATE games SET na_potezu = (mjesa + 2) % 4, mjesa = (mjesa + 1) % 4, auzmes = :auzmes, adut = :adut, karte_na_stolu = :karte_na_stolu, rezultat_igre = :rezultat_igre, rezultat_partije = :rezultat_partije, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
+            $st = $db->prepare('UPDATE games SET faza = 5, na_potezu = (mjesa + 2) % 4, mjesa = (mjesa + 1) % 4, auzmes = :auzmes, adut = :adut, karte_na_stolu = :karte_na_stolu, rezultat_igre = :rezultat_igre, rezultat_partije = :rezultat_partije, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
             $st->execute(array('id' => $id, 'auzmes' => $auzmes, 'adut' => $adut, 'karte_na_stolu' => $karte_na_stolu, 'rezultat_igre' => $rezultat_igre, 'rezultat_partije' => $rezultat_partije, 'rezultat_djeljenja' => $rezultat_djeljenja));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
