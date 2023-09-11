@@ -812,7 +812,7 @@ function updateAdut() {
                 method: "POST",
                 dataType: "json",
                 success: function (response) {
-                    waitForAdut();
+                    playDjeljenje();
                 }
             });
     }
@@ -847,7 +847,7 @@ function waitPotez() {
                     init().then(function () {
                         displayCardsOnTable();
                         displayCardsInHand();
-                        waitPotez();
+                        playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u liniji 809");
                         console.error(error);

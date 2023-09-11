@@ -570,15 +570,18 @@ class Dijeljenje implements JsonSerializable{
         $rezultat_djeljenja[] = 0;
         $rezultat_djeljenja = json_encode($rezultat_djeljenja);
         //ako je netko dosegao maksimalni rezultat, treba i zvrsit partiju
+        $kraj_partije = false;
         $rezultat_igre = json_decode($row['rezultat_igre']);
         if($rezultat_partije[0] > $rezultat_partije[1]){
             if($rezultat_partije[0] >= $row['max_bodova']){
+                $kraj_partije = true;
                 $rezultat_igre[0]++;
                 $rezultat_partije[0] = 0;
                 $rezultat_partije[1] = 0;
             } 
         }
         else if($rezultat_partije[1] >= $row['max_bodova']){
+            $kraj_partije = true;
             $rezultat_igre[1]++;
             $rezultat_partije[0] = 0;
             $rezultat_partije[1] = 0;
@@ -596,14 +599,16 @@ class Dijeljenje implements JsonSerializable{
             $karte_na_stolu = json_encode(array_fill(0, 4, null));
             $db = DB::getConnection();
             //ne treba mjenjati na_zvanju brijem
-            $st = $db->prepare('UPDATE games SET faza = 5, na_potezu = (mjesa + 2) % 4, mjesa = (mjesa + 1) % 4, auzmes = :auzmes, adut = :adut, karte_na_stolu = :karte_na_stolu, rezultat_partije = :rezultat_partije, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
+            $st = $db->prepare('UPDATE games SET na_potezu = (mjesa + 2) % 4, mjesa = (mjesa + 1) % 4, auzmes = :auzmes, adut = :adut, karte_na_stolu = :karte_na_stolu, rezultat_partije = :rezultat_partije, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
             $st->execute(array('id' => $id, 'auzmes' => $auzmes, 'adut' => $adut, 'karte_na_stolu' => $karte_na_stolu, 'rezultat_partije' => $rezultat_partije, 'rezultat_djeljenja' => $rezultat_djeljenja));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
         }
-        $spil = new Spil();
-        $karte = Karte::shuffleCards($spil->getKarte());
-        Dijeljenje::dealCards($_SESSION['id'], $karte);
+        if($kraj_partije == false){
+            $spil = new Spil();
+            $karte = Karte::shuffleCards($spil->getKarte());
+            Dijeljenje::dealCards($_SESSION['id'], $karte);
+        }
     }
     static function endCircle($id) {
         try {
