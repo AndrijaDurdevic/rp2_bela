@@ -648,7 +648,7 @@ function DEBUGprintNumbers() {
     }
     addRow("zvanja:", zvanja);
     addRow("index_igraca:", index_igraca);
-    if (adut != '-') {
+    if (adut != '-'){
         addRow("adut", adut);
     }
     addRow('auzmes', auzmes);
@@ -949,21 +949,21 @@ function zavrsiKrug() {
 function zoviAuzmes() {
     //slicno kao zavrsi krug
     //prebacuje faza=4, karte_stol = [null,null,null,null], mjesa = (mjesa+1)%4, na_potezu = (mjesa+1+1)%4;
-    $.ajax({
-        url: "index.php?rt=game/zoviAuzmes",
-        data: {},
-        method: "POST",
-        dataType: "json",
-        success: function (response) {
-            console.log(response.message);
-            init().then(function () {
-                playDjeljenje();
-            }).catch(function (error) {
-                console.error(error);
-            });
-        }
-    });
-}
+        $.ajax({
+            url: "index.php?rt=game/zoviAuzmes",
+            data: {},
+            method: "POST",
+            dataType: "json",
+            success: function (response) {
+                console.log(response.message);
+                init().then(function () {
+                    playDjeljenje();
+                }).catch(function (error) {
+                    console.error(error);
+                });
+            }
+        });
+    }
 
 function krajBela() {
     return false;
@@ -995,8 +995,6 @@ function displayAdut() {
     }
     img.style.width = "50px";
     img.style.height = "50px";
-    img.style.backgroundColor = 'transparent';
-    img.style.marginLeft = "80px";
     //if(index_igraca_koji_zove == null)
     let razlika = index_igraca - na_zvanju;
     let playerAdut = null;
