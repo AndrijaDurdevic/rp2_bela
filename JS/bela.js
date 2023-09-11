@@ -37,6 +37,7 @@ var index_igraca;
 var username;
 var auzmes;
 var na_zvanju;
+var DEBUG = true;
 
 function removeNodeChildren(node) {
     if (node != null) {
@@ -576,14 +577,26 @@ function init() {
                 for (index_igraca = 0; index_igraca < 4; index_igraca++) {
                     if (imena_igraca[index_igraca] == username) break;
                 }
-                console.log("izvrsena inicijalizacija");
-                DEBUGprintNumbers();
+                console.log("izvrsena inicijalizacija, indeks igraca: " + index_igraca + ", karte na stolu: " + karte_stol);
+                if (DEBUG == true){
+                    DEBUGprintNumbers();
+                }
                 if (adut != '-'){
                     displayAdut();
                 }
-                //TODO maknut ako postoji
+                if (0){
+                    button = document.getElementById("auzmis-b");
+                    button.removeEventListener("click", function(){});
+                    button.remove();
+                }
                 if(faza == 3 || faza == 4){
-                    var button = document.getElementById("myButton");
+                    var button = document.createElement("auzmis-b");
+
+                    button.textContent = "auzmis";
+                    button.id = "auzmis-b";
+                    document.getElementById("auzmis").appendChild(button);
+                    button.addEventListener("click", function (){}); // Optional: Add a click event handler
+
                     button.addEventListener("click", function () {
                         //pozovi funkciju iz djeljenja koja dodjeli bodove ovisno postoji li auzmes
 
