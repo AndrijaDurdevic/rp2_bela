@@ -9,6 +9,7 @@ let cardsAtStart = [
     'images/7h.jpg', 'images/7t.jpg', 'images/7k.jpg', 'images/7p.jpg'];
 
 let adut = '-';
+let odaberi_adut;
 
 let adutOptions = ['images/herc.png', 'images/karo.png', 'images/pik.png', 'images/tref.png', 'images/pass.png'];
 let adutOptionsMus = ['images/herc.png', 'images/karo.png', 'images/pik.png', 'images/tref.png'];
@@ -282,21 +283,21 @@ function pickAdut() {
         image.addEventListener("click", function () {
             switch (image.id[7]) {
                 case 'h':
-                    adut = 'h';
+                    odaberi_adut = 'h';
                     break;
                 case 'k':
-                    adut = 'k';
+                    odaberi_adut = 'k';
                     break;
                 case 'p':
-                    if (image.id[8] == 'a') adut = '-';
-                    else adut = 'p';
+                    if (image.id[8] == 'a') odaberi_adut = '-';
+                    else odaberi_adut = 'p';
                     break;
                 case 't':
-                    adut = 't';
+                    odaberi_adut = 't';
                     break;
             }
-            //pickedAdut = true;
-            // console.log("zvanje: "+adut);
+            pickedAdut = true;
+            console.log("zvanje: "+odaberi_adut);
             updateAdut();
             document.getElementById("table").removeChild(container);
             document.getElementById("table").removeChild(text);
@@ -584,17 +585,26 @@ function init() {
                 if (adut != '-') {
                     displayAdut();
                 }
+                else {
+                    undisplayAdut();
+                }
 
                 let auzmis = document.getElementById("auzmis");
                 removeNodeChildren(auzmis);
 
                 if (faza == 3 || faza == 4) {
                     var button = document.createElement("button");
-
                     button.textContent = "auzmis";
                     document.getElementById("auzmis").appendChild(button);
                     button.addEventListener("click", function () {
-                        console.log("gumb za auzmes stisnut");
+                        console.log("gumb za auzmes");
+                        const ruka = document.getElementById("your-hand");
+                        const karte = ruka.children;
+                        for (let i = 0; i < karte.length; i++) {
+                            karte[i].removeEventListener("click", arguments.callee);
+                            karte[i].removeEventListener("mouseover", arguments.callee);
+                            karte[i].removeEventListener("mouseout", arguments.callee);
+                        }
                         zoviAuzmes();
                     });
 
@@ -661,14 +671,7 @@ function DEBUGprintNumbers() {
 
 
 function isPartijaOver() {
-    if (rezultat_igre[0] === max_pobjeda || rezultat_igre[1] === max_pobjeda) {
-        return true;
-    }
-    return false;
-}
-
-function isDjeljenjeOver() {
-    if (rezultat_djeljenja[0] >= max_bodova || rezultat_djeljenja[1] >= max_bodova) {
+    if (rezultat_igre[0] == max_pobjeda || rezultat_igre[1] == max_pobjeda) {
         return true;
     }
     return false;
@@ -717,7 +720,7 @@ function playDjeljenje() {
 }
 
 function updateAdut() {
-    switch (adut) {
+    switch (odaberi_adut) {
         case 'p':
             $.ajax({
                 url: "index.php?rt=game/setPik",
@@ -861,7 +864,8 @@ function waitPotez() {
                     //baci kartu
                     else {
                         init().then(function () {
-                            pickCard(); //display hands ima samo ispisivanje karata, ovdje se napravi da se neka moze kliknuti
+                            if(adut != '-') pickCard(); //display hands ima samo ispisivanje karata, ovdje se napravi da se neka moze kliknuti
+                            else playDjeljenje();
                         }).catch(function (error) {
                             console.log("greska u liniji 837");
                             console.error(error);
@@ -965,6 +969,7 @@ function odigrajBela() {
 }
 
 function displayAdut() {
+    //vjvr ne uvijek create nego getIfExits tip funkcije
     let img = document.createElement('img');
     if (adut == 'k') {
         img.src = "images/karo.png";
@@ -997,6 +1002,11 @@ function displayAdut() {
     }
     clearNodeChildren(playerAdut);
     playerAdut.appendChild(img);
+}
+
+function undisplayAdut() {
+    //TODO makni aduta ako postoji
+    return;
 }
 
 function displayPlayerNames() {
@@ -1048,6 +1058,7 @@ function prikaziRezultatDjeljenja() {
 $(document).ready(function () {
     init().then(function () {
         displayPlayerNames();
+        //playPartija();
         playDjeljenje();
     }).catch(function (error) {
         console.error(error);

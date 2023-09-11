@@ -533,7 +533,7 @@ class Dijeljenje implements JsonSerializable{
     static function callAuzmes($id) {
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('SELECT max_bodova, na_potezu, auzmes, rezultat_igre, rezultat_partije, rezultat_djeljenja FROM games WHERE id=:id');
+            $st = $db->prepare('SELECT max_bodova, max_pobjeda, na_potezu, auzmes, rezultat_igre, rezultat_partije, rezultat_djeljenja FROM games WHERE id=:id');
             $st->execute(array('id' => $id));
         } catch (PDOException $e) {
             exit('PDO error ' . $e->getMessage());
@@ -564,22 +564,30 @@ class Dijeljenje implements JsonSerializable{
         $rezultat_djeljenja = json_encode($rezultat_djeljenja);
         //ako je netko dosegao maksimalni rezultat, treba i zvrsit partiju
         $kraj_partije = false;
+        $kraj_igre = false;
         $rezultat_igre = json_decode($row['rezultat_igre']);
         if($rezultat_partije[0] > $rezultat_partije[1]){
             if($rezultat_partije[0] >= $row['max_bodova']){
                 $kraj_partije = true;
                 $rezultat_igre[0] = $rezultat_igre[1] + 1;
+                if($rezultat_igre[0]  == $row['max_pobjeda']){
+                    $kraj_igre = true;
+                }
                 $rezultat_partije[0] = 0;
                 $rezultat_partije[1] = 0;
-            } 
+            }
         }
         else if($rezultat_partije[1] >= $row['max_bodova']){
             $kraj_partije = true;
             $rezultat_igre[1] = $rezultat_igre[1] + 1;
+            if($rezultat_igre[1]  == $row['max_pobjeda']){
+                $kraj_igre = true;
+            }
             $rezultat_partije[0] = 0;
             $rezultat_partije[1] = 0;
         }
         $rezultat_partije = json_encode($rezultat_partije);
+        //provjerit je li to bila odlucujuca partija
         $rezultat_igre = json_encode($rezultat_igre);
 
         //ako tim koj je zvao nema vise, svi bodovi idu drugom
@@ -598,7 +606,7 @@ class Dijeljenje implements JsonSerializable{
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
         }
-        if($kraj_partije == false){
+        if($kraj_igre == false){
             $spil = new Spil();
             $karte = Karte::shuffleCards($spil->getKarte());
             Dijeljenje::dealCards($_SESSION['id'], $karte);
