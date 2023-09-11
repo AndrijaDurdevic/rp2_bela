@@ -559,7 +559,7 @@ class Dijeljenje implements JsonSerializable{
         //sad racunamo rezultat partije      
         $rezultat_partije = json_decode($row['rezultat_partije']);
         //ako je zvao tim koj ima vise pribrajaju se normalno
-        if($rezultat_djeljenja[$row['na_zvanju']] > $rezultat_djeljenja[($row['na_zvanju'] + 1) % 2]){
+        if($rezultat_djeljenja[$row['na_zvanju'] % 2] > $rezultat_djeljenja[($row['na_zvanju'] + 1) % 2]){
             $rezultat_partije[0] += $rezultat_djeljenja[0];
             $rezultat_partije[1] += $rezultat_djeljenja[1];
         }
