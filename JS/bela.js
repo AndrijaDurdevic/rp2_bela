@@ -586,10 +586,10 @@ function init() {
                 }
                 if (1){
                     button = document.getElementById("auzmis-b");
-                    button.removeEventListener("click");
+                    button.removeEventListener("click", function(){});
                     button.remove();
                 }
-                if($faza == 3 || $faza == 4){
+                if(faza == 3 || faza == 4){
                     button.textContent = "auzmis";
                     button.id = "auzmis-b";
                     document.getElementById("auzmis").appendChild(button);
