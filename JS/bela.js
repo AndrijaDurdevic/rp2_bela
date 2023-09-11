@@ -1066,6 +1066,7 @@ $(document).ready(function () {
         displayPlayerNames();
         displayCardsOnTable();
         displayCardsInHand();
+        prikaziRezultatDjeljenja();
         playDjeljenje();
     }).catch(function (error) {
         console.error(error);
