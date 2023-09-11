@@ -481,10 +481,7 @@ class Dijeljenje implements JsonSerializable{
         $karte_na_stolu = json_decode($row['karte_na_stolu']);
 
         //provjeri je li legalan potez
-        $debug_index = [];
-        $debug_index[] = $index_karte-1;
         $stari_auzmes = json_decode($row['auzmes'], true);
-        
         $auzmes = $stari_auzmes[$tim_igraca];
         if($karte_na_stolu[($index_igraca + 3) % 4] != null && $auzmes == 0){
             $prvi_bacio = ($index_igraca + 3) % 4;

@@ -37,7 +37,7 @@ var index_igraca;
 var username;
 var auzmes;
 var na_zvanju;
-var DEBUG = true;
+var DEBUG = false;
 
 function removeNodeChildren(node) {
     if (node != null) {
