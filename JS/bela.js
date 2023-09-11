@@ -1002,12 +1002,15 @@ function displayAdut() {
 }
 
 function undisplayAdut() {
-    //TODO makni aduta ako postoji
-    playerAdut = document.getElementById('you');
-    playerAdut = document.getElementById('enemy-rt');
-    playerAdut = document.getElementById('enemy-lt');
-    playerAdut = document.getElementById('ally-name');
+    let you = document.getElementById("you");
+    let ally = document.getElementById("ally-name");
+    let lt = document.getElementById("enemy-lt");
+    let rt = document.getElementById("enemy-rt");
 
+    clearNodeChildren(you);
+    clearNodeChildren(ally);
+    clearNodeChildren(rt);
+    clearNodeChildren(lt);
     return;
 }
 
