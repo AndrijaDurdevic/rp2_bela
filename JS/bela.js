@@ -787,7 +787,10 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"],
+                            [["images/7k.jpg", "images/8k.jpg"], "pero"]]);
+                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "pero"]]);
+
                         setTimeout(function () {
                         }, 3000);
                         playDjeljenje();
