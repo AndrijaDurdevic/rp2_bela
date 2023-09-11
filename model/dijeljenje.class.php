@@ -530,6 +530,78 @@ class Dijeljenje implements JsonSerializable{
             exit("PDO error [update games]: " . $e->getMessage());
         }
     }
+    static function callAuzmes($id) {
+        try {
+            $db = DB::getConnection();
+            $st = $db->prepare('SELECT max_bodova, na_potezu, auzmes, rezultat_igre, rezultat_partije, rezultat_djeljenja FROM games WHERE id=:id');
+            $st->execute(array('id' => $id));
+        } catch (PDOException $e) {
+            exit('PDO error ' . $e->getMessage());
+        }
+    
+        //nadi tko je pozvao
+        $row = $st->fetch();
+        if ($row === false) {
+            return null;
+        }
+        //sad mozemo dobrom timu pribrojati bodove
+        $rezultat_djeljenja = json_decode($row['rezultat_djeljenja']);
+        //saznaj tim od igraca koji je zvao
+        $tim_koji_je_pozvao = $row['na_potezu'] % 2;
+        $auzmes = json_decode($row['auzmes']);
+        if($auzmes[($tim_koji_je_pozvao + 1) % 2] == 1){
+            $rezultat_partije[$tim_koji_je_pozvao] += 162;
+            //TODO dodat zvanja
+        }
+        else{
+            $rezultat_partije[$tim_koji_je_pozvao] += 162;
+            //TODO dodat zvanja
+        }
+        $rezultat_djeljenja = [];
+        $rezultat_djeljenja[] = 0;
+        $rezultat_djeljenja[] = 0;
+        $rezultat_djeljenja = json_encode($rezultat_djeljenja);
+        //ako je netko dosegao maksimalni rezultat, treba i zvrsit partiju
+        $kraj_partije = false;
+        $rezultat_igre = json_decode($row['rezultat_igre']);
+        if($rezultat_partije[0] > $rezultat_partije[1]){
+            if($rezultat_partije[0] >= $row['max_bodova']){
+                $kraj_partije = true;
+                $rezultat_igre[0]++;
+                $rezultat_partije[0] = 0;
+                $rezultat_partije[1] = 0;
+            } 
+        }
+        else if($rezultat_partije[1] >= $row['max_bodova']){
+            $kraj_partije = true;
+            $rezultat_igre[1]++;
+            $rezultat_partije[0] = 0;
+            $rezultat_partije[1] = 0;
+        }
+        $rezultat_partije = json_encode($rezultat_partije);
+
+        //ako tim koj je zvao nema vise, svi bodovi idu drugom
+        $adut = '-';
+        $auzmes = [];
+        $auzmes[] = 0;
+        $auzmes[] = 0;
+        $auzmes = json_encode($auzmes);
+
+        try {
+            $karte_na_stolu = json_encode(array_fill(0, 4, null));
+            $db = DB::getConnection();
+            //ne treba mjenjati na_zvanju brijem
+            $st = $db->prepare('UPDATE games SET na_potezu = (mjesa + 2) % 4, mjesa = (mjesa + 1) % 4, auzmes = :auzmes, adut = :adut, karte_na_stolu = :karte_na_stolu, rezultat_partije = :rezultat_partije, rezultat_djeljenja = :rezultat_djeljenja WHERE id = :id');
+            $st->execute(array('id' => $id, 'auzmes' => $auzmes, 'adut' => $adut, 'karte_na_stolu' => $karte_na_stolu, 'rezultat_partije' => $rezultat_partije, 'rezultat_djeljenja' => $rezultat_djeljenja));
+        } catch (PDOException $e) {
+            exit("PDO error [update games]: " . $e->getMessage());
+        }
+        if($kraj_partije == false){
+            $spil = new Spil();
+            $karte = Karte::shuffleCards($spil->getKarte());
+            Dijeljenje::dealCards($_SESSION['id'], $karte);
+        }
+    }
     static function endDealing($id) {
         try {
             $db = DB::getConnection();
@@ -560,10 +632,12 @@ class Dijeljenje implements JsonSerializable{
         if($rezultat_djeljenja[$row['na_zvanju'] % 2] > $rezultat_djeljenja[($row['na_zvanju'] + 1) % 2]){
             $rezultat_partije[0] += $rezultat_djeljenja[0];
             $rezultat_partije[1] += $rezultat_djeljenja[1];
+            //TODO dodat zvanja(treba i neke uvjete o postignutim stihovima -- problem s praznim stihovima)
         }
         else{
             $rezultat_partije[($row['na_zvanju'] + 1) % 2] += $rezultat_djeljenja[0];
             $rezultat_partije[($row['na_zvanju'] + 1) % 2] += $rezultat_djeljenja[1];
+            //TODO dodat zvanja(treba i neke uvjete o postignutim stihovima -- problem s praznim stihovima)
         }
         $rezultat_djeljenja = [];
         $rezultat_djeljenja[] = 0;

@@ -216,7 +216,10 @@ class GameController
         //zavrsava partija i nekom idu svi bodovi
         //treba saznat koj tim je zvao i informacije o auzmesu
         //prema tome se dodjeljuju jednom timu svi bodovi
-        $message = sprintf("kao pozvali smo auzmes(nije jos implementirano");
+        //dodaj 1001 ako je prikladno
+        //pozovi zavrsi djeljenje(mozda bolje sve to ovdje)
+        Dijeljenje::callAuzmes($_SESSION['id']);
+        $message = sprintf("auzmes pozvan");
         echo json_encode(new Message(null, $message));
     }
 
