@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/karte.class.php';
+require_once __DIR__ . '/spil.class.php';
 
 
 class Dijeljenje implements JsonSerializable{
@@ -535,7 +536,7 @@ class Dijeljenje implements JsonSerializable{
     static function endDealing($id) {
         try {
             $db = DB::getConnection();
-            $st = $db->prepare('SELECT karte_na_stolu, na_zvanju, adut, rezultat_partije, rezultat_djeljenja FROM games WHERE id=:id');
+            $st = $db->prepare('SELECT max_bodova, karte_na_stolu, na_zvanju, adut, rezultat_igre, rezultat_partije, rezultat_djeljenja FROM games WHERE id=:id');
             $st->execute(array('id' => $id));
         } catch (PDOException $e) {
             exit('PDO error ' . $e->getMessage());
@@ -567,11 +568,28 @@ class Dijeljenje implements JsonSerializable{
             $rezultat_partije[($row['na_zvanju'] + 1) % 2] += $rezultat_djeljenja[0];
             $rezultat_partije[($row['na_zvanju'] + 1) % 2] += $rezultat_djeljenja[1];
         }
-        $rezultat_partije = json_encode($rezultat_partije);
         $rezultat_djeljenja = [];
         $rezultat_djeljenja[] = 0;
         $rezultat_djeljenja[] = 0;
         $rezultat_djeljenja = json_encode($rezultat_djeljenja);
+        //ako je netko dosegao maksimalni rezultat, treba i zvrsit partiju
+        $novo_djeljenje = false;
+        $rezultat_igre = json_decode($row['rezultat_igre']);
+        if($rezultat_partije[0] > $rezultat_partije[1]){
+            if($rezultat_partije[0] >= $row['max_bodova']){
+                $novo_djeljenje = true;
+                $rezultat_igre[0]++;
+                $rezultat_partije[0] = 0;
+                $rezultat_partije[1] = 0;
+            } 
+        }
+        else if($rezultat_partije[1] >= $row['max_bodova']){
+            $novo_djeljenje = true;
+            $rezultat_igre[1]++;
+            $rezultat_partije[0] = 0;
+            $rezultat_partije[1] = 0;
+        }
+        $rezultat_partije = json_encode($rezultat_partije);
 
         //ako tim koj je zvao nema vise, svi bodovi idu drugom
         $adut = '-';
@@ -588,6 +606,11 @@ class Dijeljenje implements JsonSerializable{
             $st->execute(array('id' => $id, 'auzmes' => $auzmes, 'adut' => $adut, 'karte_na_stolu' => $karte_na_stolu, 'rezultat_partije' => $rezultat_partije, 'rezultat_djeljenja' => $rezultat_djeljenja));
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
+        }
+        if($novo_djeljenje){
+            $spil = new Spil();
+            $karte = Karte::shuffleCards($spil->getKarte());
+            Dijeljenje::dealCards($_SESSION['id'], $karte);
         }
     }
     static function endCircle($id) {
