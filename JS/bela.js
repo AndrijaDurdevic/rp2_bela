@@ -1000,6 +1000,7 @@ function displayAdut() {
     }
     img.style.width = "50px";
     img.style.height = "50px";
+    img.style.marginLeft = "80px";
     //if(index_igraca_koji_zove == null)
     let razlika = index_igraca - na_zvanju;
     let playerAdut = null;
