@@ -578,29 +578,24 @@ function init() {
                     if (imena_igraca[index_igraca] == username) break;
                 }
                 console.log("izvrsena inicijalizacija, indeks igraca: " + index_igraca + ", karte na stolu: " + karte_stol);
-                if (DEBUG == true){
+                if (DEBUG == true) {
                     DEBUGprintNumbers();
                 }
-                if (adut != '-'){
+                if (adut != '-') {
                     displayAdut();
                 }
-                if (0){
-                    button = document.getElementById("auzmis-b");
-                    button.removeEventListener("click", function(){});
-                    button.remove();
-                }
-                if(faza == 3 || faza == 4){
+
+                let auzmis = document.getElementById("auzmis");
+                removeNodeChildren(auzmis);
+
+                if (faza == 3 || faza == 4) {
                     var button = document.createElement("auzmis-b");
 
                     button.textContent = "auzmis";
-                    button.id = "auzmis-b";
                     document.getElementById("auzmis").appendChild(button);
-                    button.addEventListener("click", function (){}); // Optional: Add a click event handler
-
                     button.addEventListener("click", function () {
-                        //pozovi funkciju iz djeljenja koja dodjeli bodove ovisno postoji li auzmes
+                    }); // Optional: Add a click event handler
 
-                    });
                 }
                 resolve(); // Resolve the promise to indicate success
             },
@@ -653,7 +648,7 @@ function DEBUGprintNumbers() {
     }
     addRow("zvanja:", zvanja);
     addRow("index_igraca:", index_igraca);
-    if (adut != '-'){
+    if (adut != '-') {
         addRow("adut", adut);
     }
     addRow('auzmes', auzmes);
@@ -954,21 +949,21 @@ function zavrsiKrug() {
 function zoviAuzmes() {
     //slicno kao zavrsi krug
     //prebacuje faza=4, karte_stol = [null,null,null,null], mjesa = (mjesa+1)%4, na_potezu = (mjesa+1+1)%4;
-        $.ajax({
-            url: "index.php?rt=game/zoviAuzmes",
-            data: {},
-            method: "POST",
-            dataType: "json",
-            success: function (response) {
-                console.log(response.message);
-                init().then(function () {
-                    playDjeljenje();
-                }).catch(function (error) {
-                    console.error(error);
-                });
-            }
-        });
-    }
+    $.ajax({
+        url: "index.php?rt=game/zoviAuzmes",
+        data: {},
+        method: "POST",
+        dataType: "json",
+        success: function (response) {
+            console.log(response.message);
+            init().then(function () {
+                playDjeljenje();
+            }).catch(function (error) {
+                console.error(error);
+            });
+        }
+    });
+}
 
 function krajBela() {
     return false;
@@ -1000,6 +995,7 @@ function displayAdut() {
     }
     img.style.width = "50px";
     img.style.height = "50px";
+    img.style.backgroundColor = 'transparent';
     img.style.marginLeft = "80px";
     //if(index_igraca_koji_zove == null)
     let razlika = index_igraca - na_zvanju;
