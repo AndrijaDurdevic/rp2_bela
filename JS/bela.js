@@ -594,7 +594,10 @@ function init() {
                     button.textContent = "auzmis";
                     document.getElementById("auzmis").appendChild(button);
                     button.addEventListener("click", function () {
+                        console.log("gumb za auzmes stisnut");
+                        zoviAuzmes();
                     });
+
                 }
                 resolve();
             },
@@ -685,7 +688,6 @@ function playDjeljenje() {
             waitForAdut();
             break;
         case 3:
-            console.log("iz playDjeljenje: " + karte_igrac);
             //napravi animaciju talona?
             console.log("faza 3 prikazi 8 karata");
             // displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
@@ -708,7 +710,7 @@ function playDjeljenje() {
             break;
         case 5:
             console.log("faza 5, kraj djeljenja");
-            //pribrajaju se bodovi, zavrsilo je djeljenje
+            //u slucaju da nitko nije dosegao ogranicenje partije, zapocni novu igru (sve moze u backend)
             return;
     }
 }
