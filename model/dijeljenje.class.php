@@ -546,6 +546,7 @@ class Dijeljenje implements JsonSerializable{
         }
         //sad mozemo dobrom timu pribrojati bodove
         $rezultat_djeljenja = json_decode($row['rezultat_djeljenja']);
+        $rezultat_partije = json_decode($row['rezultat_partije']);
         //saznaj tim od igraca koji je zvao
         $tim_koji_je_pozvao = $row['na_potezu'] % 2;
         $auzmes = json_decode($row['auzmes']);
