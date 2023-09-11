@@ -100,7 +100,7 @@ class lobbyController
                 echo json_encode(new Message($novi_raspored, $message));
                 return;
             }
-            usleep(100000);
+            usleep(1000000);
         }
     }
 
@@ -189,7 +189,7 @@ class lobbyController
                 echo json_encode(new Message($new_public_games, $message));
                 return;
             }
-            usleep(10000);
+            usleep(1000000);
         }
     }
 }
