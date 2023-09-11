@@ -212,6 +212,14 @@ class GameController
         return;
     }
 
+    function zoviAuzmes(){
+        //zavrsava partija i nekom idu svi bodovi
+        //treba saznat koj tim je zvao i informacije o auzmesu
+        //prema tome se dodjeljuju jednom timu svi bodovi
+        $message = sprintf("kao pozvali smo auzmes(nije jos implementirano");
+        echo json_encode(new Message(null, $message));
+    }
+
     function getHand() {
         $game_info = Dijeljenje::getPlayerCards($_SESSION['id']);
         $player_game_info = [];

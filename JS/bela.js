@@ -596,7 +596,10 @@ function init() {
                     button.addEventListener("click", buttonClickHandler); // Optional: Add a click event handler
 
                     var button = document.getElementById("myButton");
-                    button.addEventListener("click", myFunction);
+                    button.addEventListener("click", function () {
+                        //pozovi funkciju iz djeljenja koja dodjeli bodove ovisno postoji li auzmes
+
+                    });
                 }
                 resolve(); // Resolve the promise to indicate success
             },
@@ -947,6 +950,24 @@ function zavrsiKrug() {
     });
 }
 
+function zoviAuzmes() {
+    //slicno kao zavrsi krug
+    //prebacuje faza=4, karte_stol = [null,null,null,null], mjesa = (mjesa+1)%4, na_potezu = (mjesa+1+1)%4;
+        $.ajax({
+            url: "index.php?rt=game/zoviAuzmes",
+            data: {},
+            method: "POST",
+            dataType: "json",
+            success: function (response) {
+                console.log(response.message);
+                init().then(function () {
+                    playDjeljenje();
+                }).catch(function (error) {
+                    console.error(error);
+                });
+            }
+        });
+    }
 
 function krajBela() {
     return false;
