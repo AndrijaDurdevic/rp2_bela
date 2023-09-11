@@ -108,7 +108,7 @@ class GameController
                 echo json_encode(new Message($novo_stanje, $message));
                 return;
             }
-            usleep(10000);
+            usleep(100000);
         }
     }
 
@@ -139,7 +139,7 @@ class GameController
                 echo json_encode(new Message($novo_stanje, $message));
                 return;
             }
-            usleep(10000);
+            usleep(100000);
         }
     }
 
