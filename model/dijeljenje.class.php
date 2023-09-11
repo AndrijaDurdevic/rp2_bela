@@ -555,7 +555,7 @@ class Dijeljenje implements JsonSerializable{
             //TODO dodat zvanja
         }
         else{
-            $rezultat_partije[$tim_koji_je_pozvao] += 162;
+            $rezultat_partije[($tim_koji_je_pozvao + 1) % 2] += 162;
             //TODO dodat zvanja
         }
         $rezultat_djeljenja = [];
