@@ -1004,25 +1004,16 @@ function displayAdut() {
     let playerAdut = null;
     if (razlika == 0) {
         playerAdut = document.getElementById('you');
-        img.style.top = "700px";
-        img.style.height = "680px";
     }
     if (razlika == -1 || razlika == 3) {
         playerAdut = document.getElementById('enemy-rt');
-        img.style.top = "400px";
-        img.style.left = "1030px";
     }
     if (razlika == -3 || razlika == 1) {
         playerAdut = document.getElementById('enemy-lt');
-        img.style.top = "400px";
-        img.style.left = "680px";
     }
     if (razlika == -2 || razlika == 2) {
         playerAdut = document.getElementById('ally-name');
-        img.style.top = "100px";
-        img.style.left = "680px";
     }
-
     clearNodeChildren(playerAdut);
     playerAdut.appendChild(img);
 }
