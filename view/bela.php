@@ -56,7 +56,7 @@
 <div class="textbox left" id="enemy-lt"></div>
 
 <div class="auzmis-button" id="auzmis">
-    <button>auzmis</button>
+    <button id="auzmis-b">auzmis</button>
 </div>
 
 <div class="custom-div" id="adut-box"></div>

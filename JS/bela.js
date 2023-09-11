@@ -584,8 +584,17 @@ function init() {
                 if (adut != '-'){
                     displayAdut();
                 }
-                //TODO maknut ako postoji
+                if (1){
+                    button = document.getElementById("auzmis-b");
+                    button.removeEventListener("click");
+                    button.remove();
+                }
                 if($faza == 3 || $faza == 4){
+                    button.textContent = "auzmis";
+                    button.id = "auzmis-b";
+                    document.getElementById("auzmis").appendChild(button);
+                    button.addEventListener("click", buttonClickHandler); // Optional: Add a click event handler
+
                     var button = document.getElementById("myButton");
                     button.addEventListener("click", myFunction);
                 }
