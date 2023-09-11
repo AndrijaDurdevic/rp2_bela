@@ -663,6 +663,7 @@ class Dijeljenje implements JsonSerializable{
             $rezultat_partije[1] = 0;
         }
         $rezultat_partije = json_encode($rezultat_partije);
+        $rezultat_igre = json_encode($rezultat_igre);
 
         //ako tim koj je zvao nema vise, svi bodovi idu drugom
         $adut = '-';
