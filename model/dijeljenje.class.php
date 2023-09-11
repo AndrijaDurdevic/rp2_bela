@@ -570,18 +570,15 @@ class Dijeljenje implements JsonSerializable{
         $rezultat_djeljenja[] = 0;
         $rezultat_djeljenja = json_encode($rezultat_djeljenja);
         //ako je netko dosegao maksimalni rezultat, treba i zvrsit partiju
-        $novo_djeljenje = false;
         $rezultat_igre = json_decode($row['rezultat_igre']);
         if($rezultat_partije[0] > $rezultat_partije[1]){
             if($rezultat_partije[0] >= $row['max_bodova']){
-                $novo_djeljenje = true;
                 $rezultat_igre[0]++;
                 $rezultat_partije[0] = 0;
                 $rezultat_partije[1] = 0;
             } 
         }
         else if($rezultat_partije[1] >= $row['max_bodova']){
-            $novo_djeljenje = true;
             $rezultat_igre[1]++;
             $rezultat_partije[0] = 0;
             $rezultat_partije[1] = 0;
@@ -604,11 +601,9 @@ class Dijeljenje implements JsonSerializable{
         } catch (PDOException $e) {
             exit("PDO error [update games]: " . $e->getMessage());
         }
-        if($novo_djeljenje){
-            $spil = new Spil();
-            $karte = Karte::shuffleCards($spil->getKarte());
-            Dijeljenje::dealCards($_SESSION['id'], $karte);
-        }
+        $spil = new Spil();
+        $karte = Karte::shuffleCards($spil->getKarte());
+        Dijeljenje::dealCards($_SESSION['id'], $karte);
     }
     static function endCircle($id) {
         try {
