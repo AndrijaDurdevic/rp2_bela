@@ -568,18 +568,19 @@ class Dijeljenje implements JsonSerializable{
         if($rezultat_partije[0] > $rezultat_partije[1]){
             if($rezultat_partije[0] >= $row['max_bodova']){
                 $kraj_partije = true;
-                $rezultat_igre[0]++;
+                $rezultat_igre[0] = $rezultat_igre[1] + 1;
                 $rezultat_partije[0] = 0;
                 $rezultat_partije[1] = 0;
             } 
         }
         else if($rezultat_partije[1] >= $row['max_bodova']){
             $kraj_partije = true;
-            $rezultat_igre[1]++;
+            $rezultat_igre[1] = $rezultat_igre[1] + 1;
             $rezultat_partije[0] = 0;
             $rezultat_partije[1] = 0;
         }
         $rezultat_partije = json_encode($rezultat_partije);
+        $rezultat_igre = json_encode($rezultat_igre);
 
         //ako tim koj je zvao nema vise, svi bodovi idu drugom
         $adut = '-';
@@ -662,6 +663,7 @@ class Dijeljenje implements JsonSerializable{
             $rezultat_partije[1] = 0;
         }
         $rezultat_partije = json_encode($rezultat_partije);
+        $rezultat_igre = json_encode($rezultat_igre);
 
         //ako tim koj je zvao nema vise, svi bodovi idu drugom
         $adut = '-';
