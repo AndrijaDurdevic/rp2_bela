@@ -589,7 +589,7 @@ function init() {
                 removeNodeChildren(auzmis);
 
                 if (faza == 3 || faza == 4) {
-                    var button = document.createElement("auzmis-b");
+                    var button = document.createElement("button");
 
                     button.textContent = "auzmis";
                     document.getElementById("auzmis").appendChild(button);
