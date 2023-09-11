@@ -599,7 +599,7 @@ function init() {
                     });
 
                 }
-                resolve(); // Resolve the promise to indicate success
+                resolve();
             },
             error: function (xhr, status, error) {
                 console.log("greska u init");
@@ -1066,6 +1066,7 @@ $(document).ready(function () {
         displayPlayerNames();
         displayCardsOnTable();
         displayCardsInHand();
+        prikaziRezultatDjeljenja();
         playDjeljenje();
     }).catch(function (error) {
         console.error(error);
