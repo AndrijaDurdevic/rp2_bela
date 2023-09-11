@@ -36,7 +36,7 @@ var karte_igrac = [];
 var zvanja;
 var index_igraca;
 var username;
-var auzmes;
+//var auzmes;
 var na_zvanju;
 var DEBUG = true;
 
@@ -571,7 +571,7 @@ function init() {
                 karte_stol = response.object['karte_stol'];
                 karte_igrac = response.object['karte_igrac'];
                 username = response.object['username'];
-                auzmes = response.object['auzmes'];
+                //auzmes = response.object['auzmes'];
                 na_zvanju = response.object['na_zvanju'];
                 adut = response.object['adut'];
 
@@ -666,7 +666,7 @@ function DEBUGprintNumbers() {
     if (adut != '-'){
         addRow("adut", adut);
     }
-    addRow('auzmes', auzmes);
+    //addRow('auzmes', auzmes);
 }
 
 
@@ -730,9 +730,9 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
-                        setTimeout(function () {
-                        }, 3000);
+                        // displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        // setTimeout(function () {
+                        // }, 3000);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u setPik");
@@ -750,9 +750,9 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
-                        setTimeout(function () {
-                        }, 3000);
+                        // displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        // setTimeout(function () {
+                        // }, 3000);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u setKaro");
@@ -770,9 +770,9 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
-                        setTimeout(function () {
-                        }, 3000);
+                        // displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        // setTimeout(function () {
+                        // }, 3000);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u setTref");
@@ -790,12 +790,9 @@ function updateAdut() {
                 success: function (response) {
                     console.log(response.message);
                     init().then(function () {
-                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"],
-                            [["images/7k.jpg", "images/8k.jpg"], "pero"]]);
-                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "pero"]]);
-
-                        setTimeout(function () {
-                        }, 3000);
+                        // displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        // setTimeout(function () {
+                        // }, 3000);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.log("greska u herc");
@@ -899,9 +896,9 @@ function waitForAdut() {
                 } else {
                     console.log("zakljucili smo da se promjenila faza");
                     init().then(function () {
-                        displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
-                        setTimeout(function () {
-                        }, 3000);
+                        // displayZvanja([[["images/7k.jpg", "images/8k.jpg"], "jakov"]]);
+                        // setTimeout(function () {
+                        // }, 3000);
                         playDjeljenje();
                     }).catch(function (error) {
                         console.error(error);
