@@ -594,10 +594,9 @@ function init() {
                     button.textContent = "auzmis";
                     document.getElementById("auzmis").appendChild(button);
                     button.addEventListener("click", function () {
-                    }); // Optional: Add a click event handler
-
+                    });
                 }
-                resolve(); // Resolve the promise to indicate success
+                resolve();
             },
             error: function (xhr, status, error) {
                 console.log("greska u init");
