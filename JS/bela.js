@@ -582,7 +582,7 @@ function init() {
                     displayAdut();
                 }
                 //TODO maknut ako postoji
-                if($faza == 3 || $faza == 4){
+                if(faza == 3 || faza == 4){
                     var button = document.getElementById("myButton");
                     button.addEventListener("click", function () {
                         //pozovi funkciju iz djeljenja koja dodjeli bodove ovisno postoji li auzmes
